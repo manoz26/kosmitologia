@@ -87,7 +87,18 @@ export function CinematicScrollHero() {
   /* Once the copy has faded, its links must not catch clicks. */
   const copyPointer = useTransform(copyOpacity, (o) => (o < 0.15 ? "none" : "auto"));
   const cueOpacity = useTransform(scrollYProgress, (p) => 1 - clamp01(p / 0.06));
-  const blendOpacity = useTransform(scrollYProgress, (p) => clamp01((p - 0.78) / 0.22));
+  /* The footage reaches its last frame at 85% and holds. Over the end of the
+     pin the stage's lower part is masked away, so the page's own (fixed)
+     λαχανί backdrop shows through and the film dissolves into Ανακοινώσεις
+     with no seam. (A gradient to a fixed colour left a visible edge, because
+     the backdrop behind it is a gradient too; fading the whole stage left an
+     empty screen before the next section.) Smoothstep, so it eases in/out. */
+  const stageMask = useTransform(scrollYProgress, (p) => {
+    const t = clamp01((p - 0.8) / 0.2);
+    if (t === 0) return "none";
+    const solid = 100 - 48 * t * t * (3 - 2 * t);
+    return `linear-gradient(to bottom, #000 ${solid.toFixed(1)}%, transparent 100%)`;
+  });
 
   /* ── Touch device or reduced motion: static poster, normal height, no
      scrub. This is the crash guard — phones never mount the frame canvas, so
@@ -111,8 +122,11 @@ export function CinematicScrollHero() {
   }
 
   return (
-    <section ref={containerRef} className="relative h-[250vh] w-full bg-[#0a0a0a]">
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+    <section ref={containerRef} className="relative h-[250vh] w-full">
+      <motion.div
+        style={{ maskImage: stageMask, WebkitMaskImage: stageMask }}
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0a0a0a]"
+      >
         {/* Poster-first scroll-scrubbed footage */}
         <ScrollFilm progress={scrollYProgress} {...film} />
 
@@ -138,13 +152,7 @@ export function CinematicScrollHero() {
           <ChevronDown size={20} className="mx-auto animate-bounce text-white/80" />
         </motion.div>
 
-        {/* Blend the dark footage into the λαχανί page below at the very end */}
-        <motion.div
-          style={{ opacity: blendOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#EEF3DE]"
-          aria-hidden
-        />
-      </div>
+      </motion.div>
     </section>
   );
 }
