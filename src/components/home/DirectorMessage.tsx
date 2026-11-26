@@ -25,7 +25,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 
 import { directorMessage, program } from "@/data/program";
 import { initialsOf } from "@/data/faculty";
-import { photos } from "@/data/photos";
+import { photoOf } from "@/data/photos";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { useReduced } from "./lib/hooks";
 import { ZigZag } from "./lib/ZigZag";
@@ -85,7 +85,7 @@ function Signature() {
     <div className="flex flex-col gap-5 sm:flex-row sm:items-end lg:flex-col lg:items-stretch">
       {/* The portrait (src/data/photos.ts → director); initials until there is
           one. On desktop it fills the width of the left column. */}
-      {photos.director.src ? (
+      {photoOf("director") ? (
         <PhotoSlot
           photo="director"
           drift={false}

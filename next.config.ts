@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* Empty photo frames (src/data/photos.ts) show on the dev server and on
+     Vercel previews, never on the production site. */
+  env: {
+    NEXT_PUBLIC_SHOW_EMPTY_SLOTS: process.env.VERCEL_ENV === "production" ? "0" : "1",
+  },
   /* Pages merged in the 5-page architecture (docs/protasi-anadiamorfosis.md,
      Αλλαγή 1): the old URLs keep working and land on the new section. */
   async redirects() {

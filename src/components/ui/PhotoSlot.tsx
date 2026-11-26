@@ -3,8 +3,9 @@
 /* ══════════════════════════════════════════════════════════════════════════
    PhotoSlot / PhotoBand — the site's photo frames
    ──────────────────────────────────────────────────────────────────────────
-   A frame takes its photo from src/data/photos.ts by key. Until that entry
-   has a `src`, the frame shows a placeholder — a hatched λαχανί field with
+   A frame takes its photo from src/data/photos.ts by key. Until that frame
+   has a library photo, it shows a placeholder (only on the dev server and
+   Vercel previews; production renders nothing) — a hatched λαχανί field with
    crop marks, saying which photo belongs there and what size it needs — so
    the layout is final today and the photos drop in later without touching
    any component.
@@ -26,9 +27,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ImagePlus } from "lucide-react";
 
-import { photos, type PhotoKey } from "@/data/photos";
+import { photos, photoOf, showEmptySlots, type PhotoKey } from "@/data/photos";
 import { isTouchDevice } from "@/lib/perf";
 import { cn } from "@/lib/utils";
 import { useMounted, useReduced } from "@/components/home/lib/hooks";
@@ -52,11 +52,11 @@ function CropMarks() {
   );
 }
 
-function PlaceholderLabel({ label, hint }: { label: string; hint: string }) {
+function PlaceholderLabel({ label, hint, slot }: { label: string; hint: string; slot: number }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-white/75 text-ihu-green-dark ring-1 ring-ihu-green-dark/15">
-        <ImagePlus size={18} strokeWidth={1.8} />
+      <span className="flex h-10 min-w-10 shrink-0 items-center justify-center bg-white/75 px-2 text-sm font-bold text-ihu-green-dark ring-1 ring-ihu-green-dark/15">
+        Θ{slot}
       </span>
       <div className="min-w-0">
         <p className="text-sm font-bold leading-snug text-ihu-green-dark">{label}</p>
@@ -66,7 +66,7 @@ function PlaceholderLabel({ label, hint }: { label: string; hint: string }) {
   );
 }
 
-function Placeholder({ label, hint, contained }: { label: string; hint: string; contained: boolean }) {
+function Placeholder({ label, hint, slot, contained }: { label: string; hint: string; slot: number; contained: boolean }) {
   return (
     <div aria-hidden className="absolute inset-0 bg-[#E1EAC0]">
       <div
@@ -85,12 +85,12 @@ function Placeholder({ label, hint, contained }: { label: string; hint: string; 
       {contained ? (
         <div className="absolute inset-x-0 bottom-0">
           <div className="section-container px-4 pb-8 md:pb-10">
-            <PlaceholderLabel label={label} hint={hint} />
+            <PlaceholderLabel label={label} hint={hint} slot={slot} />
           </div>
         </div>
       ) : (
         <div className="absolute bottom-0 left-0 p-7 md:p-8">
-          <PlaceholderLabel label={label} hint={hint} />
+          <PlaceholderLabel label={label} hint={hint} slot={slot} />
         </div>
       )}
     </div>
@@ -119,6 +119,7 @@ export function PhotoSlot({
   children?: React.ReactNode;
 }) {
   const spec = photos[key];
+  const photo = photoOf(key);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReduced();
   const mounted = useMounted();
@@ -127,25 +128,28 @@ export function PhotoSlot({
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, (p) => `${(0.5 - clamp01(p)) * 2 * DRIFT}%`);
 
+  /* An empty frame takes no space on the production site. */
+  if (!photo && !showEmptySlots) return null;
+
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
-      {spec.src ? (
+      {photo ? (
         <motion.div
           className={cn("absolute inset-x-0", moving ? "-inset-y-[8%]" : "inset-y-0")}
           style={moving ? { y } : undefined}
         >
           <Image
-            src={spec.src}
-            alt={spec.alt}
+            src={photo.src}
+            alt={photo.alt}
             fill
             sizes={sizes}
             priority={priority}
             className="object-cover"
-            style={spec.position ? { objectPosition: spec.position } : undefined}
+            style={{ objectPosition: ("focus" in spec && spec.focus) || photo.focus || "50% 50%" }}
           />
         </motion.div>
       ) : (
-        <Placeholder label={spec.label} hint={spec.hint} contained={contained} />
+        <Placeholder label={spec.label} hint={spec.hint} slot={spec.slot} contained={contained} />
       )}
       {children}
     </div>
@@ -179,6 +183,7 @@ export function PhotoBand({
   className?: string;
   frameClassName?: string;
 }) {
+  if (!photoOf(photo) && !showEmptySlots) return null;
   return (
     <figure className={cn("relative w-full", className)}>
       <PhotoSlot photo={photo} contained className={cn("w-full", frameClassName)} />
