@@ -53,3 +53,7 @@ node_modules/
 
 # skill script caches
 __pycache__/
+
+# step screenshots and photo originals (anavathmisi)
+/_shots
+/_source
