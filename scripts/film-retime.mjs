@@ -18,7 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { framesIn, motionOf } from "./film-motion.mjs";
+import { motionOf } from "./film-motion.mjs";
 
 const [dense, out, nArg = "120", wArg = "1280"] = process.argv.slice(2);
 if (!dense || !out) {
