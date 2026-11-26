@@ -24,6 +24,9 @@ const navLinks: NavLink[] = [
   { href: "/epikoinonia", label: "Επικοινωνία" },
 ];
 
+/* Pages whose top is a dark photo or footage. */
+const DARK_TOP = ["/", "/light", "/programma", "/eggrafes", "/sxetika", "/nea", "/epikoinonia"];
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -39,11 +42,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* The home heroes (/ and /light) are dark footage. While the bar is still
+  /* The home heroes (/ and /light), and the subpages whose header puts the
+     title on a photo, are dark at the top. While the bar is still
      transparent on top of them the slate links vanish into the picture, so it
      switches to light-on-dark; the moment it turns into the glass bar it goes
      back to the normal palette. */
-  const overDark = !scrolled && (pathname === "/" || pathname === "/light");
+  const overDark = !scrolled && DARK_TOP.includes(pathname);
 
   return (
     <header

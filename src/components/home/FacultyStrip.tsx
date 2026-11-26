@@ -5,8 +5,8 @@
    ──────────────────────────────────────────────────────────────────────────
    A quiet strip of eight teachers: the Συντονιστική Επιτροπή (study guide
    σ.1) plus one teacher from each partner institution, so the breadth of the
-   faculty reads at a glance. Initials stand in for portraits until the client
-   sends photos (docs/protasi-anadiamorfosis.md, Αλλαγή 5). No ranks are shown —
+   faculty reads at a glance. A portrait where we have one, initials for the
+   rest (Μάνος, Βήμα 1); the Director always first. No ranks are shown —
    the study guide and faculty.ts disagree on them (see program.ts).
 
    Unlike the zig-zag sections around it, the strip is a compact block in the
@@ -14,7 +14,8 @@
    not stuck to one side"). The full list is on /sxetika#didaskontes.
    ══════════════════════════════════════════════════════════════════════════ */
 
-import { faculty, facultyInstitutionsText, initialsOf } from "@/data/faculty";
+import { faculty, facultyInstitutionsText, facultyPhoto, initialsOf } from "@/data/faculty";
+import { Portrait } from "@/components/ui/Portrait";
 import { committee } from "@/data/program";
 import { Reveal, SectionHeading } from "./lib/primitives";
 
@@ -22,6 +23,7 @@ interface Person {
   name: string;
   institution: string;
   role?: string;
+  photo?: { src: string; size: number };
 }
 
 /* faculty.ts stores "Επώνυμο Όνομα"; the strip reads "Όνομα Επώνυμο". */
@@ -34,12 +36,13 @@ const committeePeople: Person[] = committee.map((m) => ({
   name: m.name,
   role: m.role === "Μέλος" ? "Συντονιστική Επιτροπή" : `${m.role} ΠΜΣ`,
   institution: faculty.find((f) => f.email === m.email)?.institution ?? "ΔιΠΑΕ",
+  photo: facultyPhoto(m.email),
 }));
 
 /* One teacher from each partner institution (first in alphabetical order). */
 const partnerPeople: Person[] = ["ΑΠΘ", "ΠΑΔΑ", "UNIC"].flatMap((inst) => {
   const f = faculty.find((p) => p.institution === inst);
-  return f ? [{ name: displayName(f.name), institution: f.institution }] : [];
+  return f ? [{ name: displayName(f.name), institution: f.institution, photo: f.photo }] : [];
 });
 
 const people = [...committeePeople, ...partnerPeople];
@@ -65,12 +68,7 @@ export function FacultyStrip() {
             {people.map((p, i) => (
               <Reveal key={p.name} as="li" delay={(i % 4) * 0.06} direction="up">
                 <div className="flex h-full items-center gap-3 rounded-2xl glass-lachani p-3.5">
-                  <span
-                    aria-hidden
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-ihu-green to-ihu-green-dark font-heading text-sm font-bold text-white shadow-md"
-                  >
-                    {initialsOf(p.name)}
-                  </span>
+                  <Portrait photo={p.photo} name={p.name} initials={initialsOf(p.name)} size={56} />
                   <div className="min-w-0">
                     <p className="font-heading text-sm font-bold leading-snug text-text-primary">{p.name}</p>
                     <p className="mt-0.5 text-xs text-text-secondary">{p.institution}</p>

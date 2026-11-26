@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Clock, Bus, TrainFront, Car } from "lucide-react";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { contactInfo } from "@/data/navigation";
 import { contact } from "@/data/program";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -160,14 +161,15 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Map */}
+          {/* Map, and the campus entrance beside it (Θ23) */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <motion.div
             id="map"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="mt-6 h-72 overflow-hidden border border-border-soft bg-white shadow-sm"
+            className="h-72 overflow-hidden border border-border-soft bg-white shadow-sm"
           >
             <iframe
               src={contactInfo.mapEmbedUrl}
@@ -180,6 +182,10 @@ export function ContactSection() {
               title="Χάρτης ΔιΠΑΕ"
             />
           </motion.div>
+          <PhotoSlot photo="epikoinoniaMap" drift={false} sizes="(min-width: 1024px) 28vw, 100vw" className="h-72 w-full">
+            <span className="absolute bottom-3 left-3 bg-white/90 px-2 py-1 text-xs text-text-secondary">Πανεπιστημιούπολη Σίνδου</span>
+          </PhotoSlot>
+          </div>
 
           {/* Access Info */}
           <motion.div

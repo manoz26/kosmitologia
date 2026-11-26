@@ -22,6 +22,7 @@ export default function NeaPage() {
           title="Νέα &"
           highlight="Ανακοινώσεις"
           intro="Προκηρύξεις, εκδηλώσεις και τα τελευταία νέα του προγράμματος και της κοινότητάς μας."
+          photo="neaHeader"
         />
 
         <NewsSection />

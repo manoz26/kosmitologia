@@ -20,6 +20,7 @@
      • DirectorMessage ..... a short letter from the director (draft, program.ts)
      • FacultyStrip ........ «Διδάσκοντες», a compact centred block (→ /sxetika#didaskontes)
      • ApplySteps .......... how to apply in 3 steps (→ /eggrafes)
+   Between the announcements and the programme: a full-width lab photo.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import type { Metadata } from "next";
@@ -33,6 +34,7 @@ import { GraduateCareers } from "@/components/home/GraduateCareers";
 import { DirectorMessage } from "@/components/home/DirectorMessage";
 import { FacultyStrip } from "@/components/home/FacultyStrip";
 import { ApplySteps } from "@/components/home/ApplySteps";
+import { PhotoBand } from "@/components/ui/PhotoSlot";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -50,6 +52,8 @@ export default function Home() {
       <div className="relative z-0">
         <CinematicScrollHero />
         <LatestAnnouncements />
+        {/* The lab, full width (Βήμα 1: «σε όλο το πλάτος») */}
+        <PhotoBand photo="homeWide" frameClassName="h-[clamp(320px,70vh,760px)]" />
         <StudyAtAGlance />
         <GraduateCareers />
         <DirectorMessage />

@@ -58,6 +58,7 @@ export function EggrafesContent() {
         title="Εγγραφές &"
         highlight="Αιτήσεις"
         intro="Ημερομηνίες υποβολής, έντυπο αίτησης και απαραίτητα δικαιολογητικά για το ΠΜΣ Κοσμητολογία."
+        photo="eggrafesHeader"
       />
 
       {/* DATES (7) & APPLICATION FORM (5) */}

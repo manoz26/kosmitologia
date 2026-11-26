@@ -43,7 +43,7 @@ export interface LibraryPhoto {
 const SINDOS = "Πανεπιστημιούπολη Σίνδου";
 const DIPAE = "δημοσιευμένη από το ΔΙΠΑΕ" as const;
 
-export const library = {
+const libraryEntries = {
   /* ── Σίνδος (ihu.gr) ─────────────────────────────────────────────── */
   amfitheatro: {
     src: "/photos/amfitheatro.jpg", n: 3, width: 1920, height: 596,
@@ -156,7 +156,8 @@ export const library = {
   },
 } satisfies Record<string, LibraryPhoto>;
 
-export type LibraryKey = keyof typeof library;
+export type LibraryKey = keyof typeof libraryEntries;
+export const library: Record<LibraryKey, LibraryPhoto> = libraryEntries;
 
 /* ── The frames ────────────────────────────────────────────────────────── */
 
@@ -174,6 +175,11 @@ export interface PhotoSpec {
 }
 
 export const photos = {
+  /* Home — the wide photo right after the scroll film */
+  homeWide: {
+    slot: 1, photo: "pagkos",
+    label: "Φαρδιά φωτογραφία εργαστηρίου", hint: "Οριζόντια, τουλάχιστον 2400 × 1200 px",
+  },
   /* Home — beside «Ανακοινώσεις» (right third) */
   homeEvents: {
     slot: 7, photo: "seminario", focus: "60% 50%",
@@ -201,10 +207,68 @@ export const photos = {
   },
   /* /programma — «Ο ρυθμός των σπουδών» (right third) */
   labPractice: {
-    slot: 11, photo: "paroysiasi",
-    label: "Φωτογραφία αίθουσας ή αμφιθεάτρου", hint: "Κάθετη ή τετράγωνη, τουλάχιστον 1200 × 1500 px",
+    slot: 9, photo: "dyo-foitites",
+    label: "Φωτογραφία εργαστηριακής άσκησης", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
+  },
+  /* /programma — wide band before «Πού οδηγεί» */
+  programmaWide: {
+    slot: 11, photo: "amfitheatro",
+    label: "Φαρδιά φωτογραφία αμφιθεάτρου", hint: "Πανοραμική, τουλάχιστον 2400 × 800 px",
+  },
+  /* /eggrafes — header */
+  eggrafesHeader: {
+    slot: 12, photo: "ypodochi",
+    label: "Φωτογραφία φοιτητών σε εκδήλωση", hint: "Οριζόντια, τουλάχιστον 2400 × 1400 px",
+  },
+  /* /sxetika — beside «Το Τμήμα και το Ίδρυμα» */
+  sxetikaDetail: {
+    slot: 16, photo: "gonia",
+    label: "Λεπτομέρεια κτιρίου", hint: "Κάθετη 4:5, τουλάχιστον 1000 × 1250 px",
+  },
+  /* /nea — header */
+  neaHeader: {
+    slot: 20, photo: "paroysiasi",
+    label: "Φωτογραφία εκδήλωσης", hint: "Οριζόντια, τουλάχιστον 2400 × 1400 px",
+  },
+  /* /epikoinonia — header */
+  epikoinoniaHeader: {
+    slot: 22, photo: "dromos",
+    label: "Φωτογραφία της Πανεπιστημιούπολης", hint: "Οριζόντια, τουλάχιστον 2400 × 1400 px",
+  },
+  /* /epikoinonia — beside the map */
+  epikoinoniaMap: {
+    slot: 23, photo: "eisodos",
+    label: "Φωτογραφία εισόδου", hint: "Οριζόντια 4:3, τουλάχιστον 1200 × 900 px",
+  },
+  /* Every page — thin strip above the footer */
+  footer: {
+    slot: 24, photo: "thermi-soyroypo",
+    label: "Λεπτή φωτογραφία υποσέλιδου", hint: "Πανοραμική, τουλάχιστον 2400 × 600 px",
+  },
+  /* 404 */
+  notFound: {
+    slot: 25, photo: "peyka",
+    label: "Φωτογραφία της Πανεπιστημιούπολης", hint: "Οριζόντια 16:9, τουλάχιστον 1600 × 900 px",
+  },
+  /* Home — beside «Επαγγελματική αποκατάσταση» (placed in Βήμα 4) */
+  homeCareers: {
+    slot: 3, photo: "foititria-portreto",
+    label: "Φωτογραφία φοιτήτριας στο εργαστήριο", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
+  },
+  /* Home — beside «Αίτηση» (placed in Βήμα 4) */
+  homeApply: {
+    slot: 5, photo: "eisodos",
+    label: "Φωτογραφία εισόδου", hint: "Κάθετη ή τετράγωνη, τουλάχιστον 1200 × 1500 px",
   },
 } satisfies Record<string, PhotoSpec>;
+
+/* Photo sets for <PhotoGallery/> (layout «mosaic»: the first one is large). */
+export const galleries = {
+  /* /sxetika, after the campus map — Θ15 */
+  sindos: ["ktirio-gkazon", "dromos", "peyka", "esties"],
+  /* /sxetika, «Η ζωή στο ΠΜΣ» — Θ17/Θ18 */
+  community: ["omada", "foititria-portreto", "dyo-foitites", "ypodochi"],
+} satisfies Record<string, LibraryKey[]>;
 
 export type PhotoKey = keyof typeof photos;
 

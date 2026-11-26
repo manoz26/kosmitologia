@@ -21,6 +21,7 @@ export default function EpikoinoniaPage() {
           eyebrow="Γραμματεία ΠΜΣ"
           title="Επικοινωνία"
           intro="Τηλέφωνο, email, διεύθυνση και ωράριο της Γραμματείας, με οδηγίες πρόσβασης στην Πανεπιστημιούπολη."
+          photo="epikoinoniaHeader"
         />
 
         <ContactSection />

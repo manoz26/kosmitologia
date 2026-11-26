@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, FileQuestion } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
 export default function NotFound() {
   return (
     <PageShell title="404 - Σφάλμα" subtitle="Η σελίδα δεν βρέθηκε">
       <div className="section-container px-4 py-24 flex flex-col items-center justify-center text-center">
-        <div className="w-24 h-24 bg-primary/5 text-primary rounded-md flex items-center justify-center mb-8">
-          <FileQuestion size={48} />
-        </div>
+        <PhotoSlot photo="notFound" drift={false} sizes="(min-width: 768px) 48rem, 100vw" className="mb-10 aspect-[16/9] w-full max-w-3xl" />
         
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-text-primary mb-6">
           Ουπς! Η σελίδα χάθηκε...

@@ -3,8 +3,8 @@
 /* ══════════════════════════════════════════════════════════════════════════
    LabShowcase3D
    ──────────────────────────────────────────────────────────────────────────
-   The laboratories & infrastructure. A pointer-tilting 3D photo stack (real
-   campus photos floating at different Z depths) beside a list of lab
+   The laboratories & infrastructure. A pointer-tilting 3D photo stack (the client's
+   lab photos, src/data/photos.ts, floating at different Z depths) beside a list of lab
    capabilities. Scroll parallax drifts the stack for added depth.
    ══════════════════════════════════════════════════════════════════════════ */
 
@@ -13,6 +13,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 import { labFeatures } from "./lib/data";
+import { library } from "@/data/photos";
 import { Icon, Reveal, SectionHeading, Chip, TiltCard } from "./lib/primitives";
 import { useReduced } from "./lib/hooks";
 
@@ -71,7 +72,7 @@ export function LabShowcase3D() {
                 className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border-4 border-white shadow-2xl"
                 style={{ transform: "translate(-50%,-50%) translateZ(20px)" }}
               >
-                <Image src="/images/lab.png" alt="Εργαστήριο Κοσμητολογίας" fill className="object-cover" sizes="(max-width:768px) 80vw, 36vw" />
+                <Image src={library.pagkos.src} alt={library.pagkos.alt} fill className="object-cover" style={{ objectPosition: library.pagkos.focus }} sizes="(max-width:768px) 80vw, 36vw" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ihu-green-dark/30 to-transparent" />
               </div>
 
@@ -80,7 +81,7 @@ export function LabShowcase3D() {
                 className="absolute right-0 top-2 h-32 w-44 overflow-hidden rounded-2xl border-4 border-white shadow-xl"
                 style={{ transform: "translateZ(80px)" }}
               >
-                <Image src="/images/IMG_1827.jpeg" alt="Φοιτητές στο εργαστήριο" fill className="object-cover" sizes="180px" />
+                <Image src={library.foititria.src} alt={library.foititria.alt} fill className="object-cover" style={{ objectPosition: library.foititria.focus }} sizes="180px" />
               </div>
 
               {/* floating accent photo bottom-left */}
@@ -88,7 +89,7 @@ export function LabShowcase3D() {
                 className="absolute bottom-2 left-0 h-36 w-48 overflow-hidden rounded-2xl border-4 border-white shadow-xl"
                 style={{ transform: "translateZ(110px)" }}
               >
-                <Image src="/images/IMG_1830.jpeg" alt="Στιγμιότυπο από το ΠΜΣ" fill className="object-cover" sizes="200px" />
+                <Image src={library.organo.src} alt={library.organo.alt} fill className="object-cover" style={{ objectPosition: library.organo.focus }} sizes="200px" />
               </div>
 
               {/* glass stat chip */}

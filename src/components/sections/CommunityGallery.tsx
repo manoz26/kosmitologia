@@ -1,49 +1,18 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import Image from "next/image";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Users, Heart, MessageCircleHeart, X, ZoomIn } from "lucide-react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Users, Heart, MessageCircleHeart } from "lucide-react";
+
+import { galleries } from "@/data/photos";
+import { PhotoGallery } from "@/components/ui/PhotoGallery";
 
 import { GradientText, SectionHeading } from "@/components/home/lib/primitives";
-
-const ROW_1_IMAGES = [
-  "/images/IMG_1825.jpeg",
-  "/images/IMG_1826.jpeg",
-  "/images/IMG_1827.jpeg",
-  "/images/IMG_1828.jpeg",
-  "/images/IMG_1829.jpeg",
-];
-
-const ROW_2_IMAGES = [
-  "/images/IMG_1830.jpeg",
-  "/images/IMG_1831.jpeg",
-  "/images/IMG_1832.jpeg",
-  "/images/IMG_1834.jpeg",
-  "/images/IMG_1835.jpeg",
-];
-
-// Duplicate arrays to create an infinite scroll effect — exactly two copies,
-// because the lh-marquee keyframes translate the track by -50% per loop.
-const SCROLL_ROW_1 = [...ROW_1_IMAGES, ...ROW_1_IMAGES];
-const SCROLL_ROW_2 = [...ROW_2_IMAGES, ...ROW_2_IMAGES];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export function CommunityGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  
-  // Prevent scrolling when modal is open
-  useEffect(() => {
-    if (selectedImage) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => { document.body.style.overflow = "unset"; };
-  }, [selectedImage]);
-
   // Parallax effect on scroll for the whole section
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -59,43 +28,6 @@ export function CommunityGallery() {
       ref={containerRef}
       className="relative w-full py-24 md:py-32 overflow-hidden bg-transparent"
     >
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 cursor-zoom-out"
-          >
-            <button 
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors border border-white/20"
-            >
-              <X size={24} />
-            </button>
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl aspect-[4/3] md:aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={selectedImage}
-                alt="Ενισχυμένη προβολή κοινότητας"
-                fill
-                className="object-contain bg-black/50"
-                sizes="100vw"
-                quality={100}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Abstract Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-ihu-green/15 blur-[120px]" />
@@ -148,77 +80,10 @@ export function CommunityGallery() {
         </motion.div>
       </div>
 
-      {/* Marquee Galleries — pure CSS marquee (as in MarqueeStrip) so the
-          hover-pause actually works and the loop stays butter-smooth. */}
-      <div className="relative z-10 w-full flex flex-col gap-6 md:gap-8 pb-10">
-
-        {/* Left Gradient Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#E6EFC6]/90 to-transparent z-20 pointer-events-none" />
-
-        {/* Right Gradient Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#E6EFC6]/90 to-transparent z-20 pointer-events-none" />
-
-        {/* Row 1 - Scrolling Right to Left */}
-        <div className="relative flex overflow-hidden group/row">
-          <div className="flex gap-6 md:gap-8 pr-6 md:pr-8 min-w-max shrink-0 animate-lh-marquee [animation-play-state:running] group-hover/row:[animation-play-state:paused]">
-            {SCROLL_ROW_1.map((src, index) => (
-              <div 
-                key={`row1-${index}`} 
-                onClick={() => setSelectedImage(src)}
-                className="relative w-[280px] h-[200px] md:w-[400px] md:h-[280px] overflow-hidden shadow-md flex-shrink-0 border-4 border-white transform transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:z-30 cursor-zoom-in group/card"
-              >
-                <div className="absolute inset-0 bg-ihu-green/20 opacity-0 group-hover/card:opacity-30 transition-opacity duration-300 z-10 mix-blend-overlay" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 z-10 flex items-end justify-center pb-6">
-                  <div className="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2 text-white transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300">
-                    <ZoomIn size={18} />
-                    <span className="text-sm font-medium">Μεγέθυνση</span>
-                  </div>
-                </div>
-                <Image
-                  src={src}
-                  alt="Στιγμιότυπο από τη ζωή στο ΠΜΣ Κοσμητολογίας"
-                  fill
-                  sizes="(max-width: 768px) 280px, 400px"
-                  className="object-cover transition-transform duration-700 group-hover/card:scale-110"
-                  placeholder="blur"
-                  blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 - Scrolling Left to Right */}
-        <div className="relative flex overflow-hidden group/row">
-          <div className="flex gap-6 md:gap-8 pr-6 md:pr-8 min-w-max shrink-0 animate-lh-marquee-rev [animation-play-state:running] group-hover/row:[animation-play-state:paused]">
-            {SCROLL_ROW_2.map((src, index) => (
-              <div 
-                key={`row2-${index}`} 
-                onClick={() => setSelectedImage(src)}
-                className="relative w-[280px] h-[200px] md:w-[400px] md:h-[280px] overflow-hidden shadow-md flex-shrink-0 border-4 border-white transform transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:z-30 cursor-zoom-in group/card"
-              >
-                <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover/card:opacity-30 transition-opacity duration-300 z-10 mix-blend-overlay" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 z-10 flex items-end justify-center pb-6">
-                  <div className="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2 text-white transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-300">
-                    <ZoomIn size={18} />
-                    <span className="text-sm font-medium">Μεγέθυνση</span>
-                  </div>
-                </div>
-                <Image
-                  src={src}
-                  alt="Στιγμιότυπο από τη ζωή στο ΠΜΣ Κοσμητολογίας"
-                  fill
-                  sizes="(max-width: 768px) 280px, 400px"
-                  className="object-cover transition-transform duration-700 group-hover/card:scale-110"
-                  placeholder="blur"
-                  blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* The photos: one large and three small (Μάνος, Βήμα 1: «2»). */}
+      <div className="section-container relative z-10 px-4">
+        <PhotoGallery layout="mosaic" photos={galleries.community} />
       </div>
-
     </section>
   );
 }

@@ -6,8 +6,8 @@
    Replaces the old /didaskotes page (CommitteeSection + FacultySection) with
    one compact block: the Συντονιστική Επιτροπή as a row of names with their
    role (study guide σ.1), then every teacher as a small glass card with
-   institution and email. Initials stand in for portraits until the client
-   sends photos (Αλλαγή 5). Data: src/data/faculty.ts, src/data/program.ts.
+   institution and email, with a portrait where we have one and initials for
+   the rest (Μάνος, Βήμα 1); the Director first. Data: src/data/faculty.ts, src/data/program.ts.
 
    It sits right under the milestones on /sxetika (moved from /programma on
    07/10/2026, client's choice) and spans the same full row as they do. It
@@ -18,10 +18,16 @@
 import { Mail } from "lucide-react";
 
 import { faculty, facultyAnchor, facultyInstitutionsText } from "@/data/faculty";
+import { Portrait } from "@/components/ui/Portrait";
 import { committee } from "@/data/program";
 import { Reveal, SectionHeading } from "./lib/primitives";
 
 const institutions = new Set(faculty.map((f) => f.institution)).size;
+
+/* Alphabetical, but the Director always first (Μάνος, Βήμα 1: «ο Νάσος να
+   φαίνεται πάντα πρώτος»). */
+const DIRECTOR = committee.find((m) => m.role === "Διευθυντής")?.email;
+const ordered = [...faculty].sort((a, b) => Number(b.email === DIRECTOR) - Number(a.email === DIRECTOR));
 
 export function FacultyDirectory() {
   return (
@@ -69,16 +75,11 @@ export function FacultyDirectory() {
 
         {/* Everyone */}
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {faculty.map((f, i) => (
+          {ordered.map((f, i) => (
             <Reveal key={f.email} as="li" delay={(i % 4) * 0.05} direction="up">
               {/* The id is where the site search lands for this teacher. */}
               <div id={facultyAnchor(f)} className="flex h-full scroll-mt-28 items-start gap-3 rounded-2xl glass-lachani p-4">
-                <span
-                  aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-ihu-green to-ihu-green-dark font-heading text-sm font-bold text-white"
-                >
-                  {f.initials}
-                </span>
+                <Portrait photo={f.photo} name={f.name} initials={f.initials} size={64} />
                 <div className="min-w-0">
                   <p className="font-heading text-sm font-bold leading-snug text-text-primary">{f.name}</p>
                   <p className="mt-0.5 text-xs text-text-secondary">

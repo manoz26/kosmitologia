@@ -157,13 +157,14 @@ export function PhotoSlot({
 }
 
 /* The photo in the free third of a <ZigZag/> section: as tall as the
-   section's content on desktop (a portrait crop), a 16:10 frame on phones. */
+   section's content on desktop, so no gap opens under it (Μάνος, Βήμα 1:
+   «όσο ψηλή είναι το κείμενο»); a 4:3 frame on phones, under the text. */
 export function AsidePhoto({ photo }: { photo: PhotoKey }) {
   return (
     <PhotoSlot
       photo={photo}
       sizes="(min-width: 1024px) 30vw, 100vw"
-      className="aspect-[16/10] w-full lg:aspect-auto lg:h-full lg:min-h-[26rem]"
+      className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[26rem]"
     />
   );
 }

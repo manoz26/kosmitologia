@@ -84,13 +84,14 @@ function Signature() {
   return (
     <div className="flex flex-col gap-5 sm:flex-row sm:items-end lg:flex-col lg:items-stretch">
       {/* The portrait (src/data/photos.ts → director); initials until there is
-          one. On desktop it fills the width of the left column. */}
+          one. The only portrait we have is 212 px wide, so the frame stays at
+          half that: sharp on a 2x screen. A larger one is asked of the client. */}
       {photoOf("director") ? (
         <PhotoSlot
           photo="director"
           drift={false}
-          sizes="(min-width: 1024px) 320px, 176px"
-          className="aspect-[4/5] w-40 shrink-0 shadow-[0_24px_50px_-28px_rgba(63,79,24,0.7)] sm:w-44 lg:w-full"
+          sizes="106px"
+          className="aspect-[212/232] w-[106px] shrink-0"
         />
       ) : (
         <span

@@ -14,6 +14,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { identityHighlights } from "./lib/data";
 import { Icon, Reveal, SectionHeading, TiltCard } from "./lib/primitives";
 import { Leaf3D, Molecule3D } from "./lib/cosmetic3d";
+import { library, photos } from "@/data/photos";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -59,6 +61,15 @@ export function IdentitySection() {
               γνωστικό αντικείμενο της Αισθητικής & Κοσμητολογίας. Πάνω σε αυτή τη
               διπλή βάση, διατροφή και επιστήμη του δέρματος, στηρίζεται το ΠΜΣ.
             </p>
+          </Reveal>
+          {/* A detail of the campus under the copy (Θ16) */}
+          <Reveal delay={0.28}>
+            <figure className="mt-10 max-w-sm">
+              <PhotoSlot photo="sxetikaDetail" sizes="(min-width: 1024px) 24rem, 100vw" className="aspect-[4/5] w-full" />
+              {photos.sxetikaDetail.photo && (
+                <figcaption className="mt-3 text-sm text-text-secondary">{library[photos.sxetikaDetail.photo].caption}</figcaption>
+              )}
+            </figure>
           </Reveal>
         </div>
 

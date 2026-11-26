@@ -19,6 +19,8 @@ import { SpecializationTracks3D } from "@/components/home/SpecializationTracks3D
 import { ProgramRhythm3D } from "@/components/home/ProgramRhythm3D";
 import { CareerPaths3D } from "@/components/home/CareerPaths3D";
 import { program } from "@/data/program";
+import { library } from "@/data/photos";
+import { PhotoBand } from "@/components/ui/PhotoSlot";
 
 const { specializations, courses, ects, semesters } = program;
 
@@ -39,7 +41,6 @@ export default function ProgrammaPage() {
           title="Σπουδές"
           intro="Δύο ειδικεύσεις με κοινό κορμό, πώς διεξάγεται το πρόγραμμα και πού οδηγεί. Κάθε μάθημα ανοίγει με τα επίσημα στοιχεία του Οδηγού Σπουδών."
           photo="classroom"
-          photoCaption="Τα μαθήματα γίνονται διά ζώσης, στις εγκαταστάσεις του Τμήματος στη Σίνδο."
         />
 
         {/* The two specialisations as a branching, scroll-driven, clickable path */}
@@ -49,6 +50,13 @@ export default function ProgrammaPage() {
         <ProgramRhythm3D />
 
         {/* Where it leads (was /karieres) */}
+        {/* The amphitheatre, full width, at its panoramic ratio */}
+        <PhotoBand
+          photo="programmaWide"
+          caption={library.amfitheatro.caption}
+          frameClassName="aspect-[16/9] sm:aspect-[1920/596]"
+        />
+
         <CareerPaths3D />
       </div>
     </div>

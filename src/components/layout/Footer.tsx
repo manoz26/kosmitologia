@@ -3,9 +3,19 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 
 import { contact, program, telHref } from "@/data/program";
+import { photoOf } from "@/data/photos";
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
 export function Footer() {
+  const strip = photoOf("footer");
   return (
+    <>
+    {/* A thin photo strip above the footer, on every page (Θ24) */}
+    <PhotoSlot photo="footer" drift={false} sizes="100vw" contained className="h-[clamp(150px,16vw,280px)] w-full">
+      {strip?.caption && (
+        <span className="section-container absolute inset-x-0 bottom-3 block px-4 text-xs text-white/85">{strip.caption}</span>
+      )}
+    </PhotoSlot>
     <footer className="bg-[#F4F7ED] pt-16 pb-8 relative overflow-hidden border-t-[8px] border-secondary">
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-96 h-96 blob-blue opacity-50 pointer-events-none rounded-md hidden"></div>
       
@@ -62,7 +72,15 @@ export function Footer() {
         <p className="text-text-muted text-sm text-center md:text-left">
           &copy; {new Date().getFullYear()} ΠΜΣ Κοσμητολογία, ΔΙΠΑΕ. Με την επιφύλαξη παντός δικαιώματος.
         </p>
+        {/* Credit for the University's campus photos (Μάνος, Βήμα 1: one line here) */}
+        <p className="text-sm text-text-secondary text-center md:text-right">
+            Φωτογραφίες Πανεπιστημιούπολης:{" "}
+            <a href="https://www.ihu.gr/" className="underline-offset-2 hover:text-ihu-green-dark hover:underline">
+              Διεθνές Πανεπιστήμιο της Ελλάδος
+            </a>
+        </p>
       </div>
     </footer>
+    </>
   );
 }
