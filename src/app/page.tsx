@@ -16,7 +16,7 @@
      • CinematicScrollHero . scroll-scrub film opener — the one <h1> + 2 CTAs
      • LatestAnnouncements . «Ανακοινώσεις»: admissions call + latest news (→ /nea)
      • StudyAtAGlance ...... «Πρόγραμμα σπουδών»: 2 specialisations & key numbers (→ /programma)
-     • GraduateCareers ..... «Επαγγελματική αποκατάσταση»: the career compass (→ /programma#karieres)
+     • CareerIndex ......... «Επαγγελματική αποκατάσταση»: five directions + a photo (→ /programma#karieres)
      • DirectorMessage ..... a short letter from the director (draft, program.ts)
      • FacultyStrip ........ «Διδάσκοντες», a compact centred block (→ /sxetika#didaskontes)
      • ApplySteps .......... how to apply in 3 steps (→ /eggrafes)
@@ -31,7 +31,7 @@ import { HomeChrome } from "@/components/home/HomeChrome";
 import { CinematicScrollHero } from "@/components/home/CinematicScrollHero";
 import { LatestAnnouncements } from "@/components/home/LatestAnnouncements";
 import { StudyAtAGlance } from "@/components/home/StudyAtAGlance";
-import { GraduateCareers } from "@/components/home/GraduateCareers";
+import { CareerIndex } from "@/components/home/CareerIndex";
 import { DirectorMessage } from "@/components/home/DirectorMessage";
 import { FacultyStrip } from "@/components/home/FacultyStrip";
 import { ApplySteps } from "@/components/home/ApplySteps";
@@ -65,7 +65,7 @@ export default function Home() {
         {/* The lab, full width (Βήμα 1: «σε όλο το πλάτος») */}
         <PhotoBand photo="homeWide" frameClassName="h-[clamp(320px,70vh,760px)]" />
         <StudyAtAGlance />
-        <GraduateCareers />
+        <CareerIndex />
         <DirectorMessage />
         <FacultyStrip />
         <ApplySteps />

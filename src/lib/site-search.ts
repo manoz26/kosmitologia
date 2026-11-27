@@ -16,7 +16,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { announcements, cycleLabel, formatPublished, latestAdmissions } from "@/data/announcements";
-import { careerPaths, employerGroups } from "@/data/careers";
+import { careerPaths } from "@/data/careers";
 import { courses, specializations, type Course } from "@/data/courses";
 import { faculty, facultyAnchor, facultyInstitutionsText } from "@/data/faculty";
 import { faqItems } from "@/data/faq";
@@ -333,16 +333,8 @@ function buildEntries(): SearchEntry[] {
   }));
 
   const careers: SearchEntry[] = [
-    /* The same five directions live twice — the home's horseshoe (sectors)
-       and the paths on /programma (roles, skills) — so the hint says where. */
-    ...employerGroups.map<SearchEntry>((g) => ({
-      id: `e-${g.pathId}`,
-      kind: "career",
-      title: g.title,
-      hint: `Αρχική · ${g.sectors.join(" · ")}`,
-      href: "/#apofoitoi",
-      keywords: [g.blurb, ...(careerPaths.find((p) => p.id === g.pathId)?.roles ?? [])].join(" "),
-    })),
+    /* Since Βήμα 4 the home (CareerIndex) and /programma show the same five
+       paths; the details live on /programma, so the results point there. */
     ...careerPaths.map<SearchEntry>((p) => ({
       id: `cp-${p.id}`,
       kind: "career",

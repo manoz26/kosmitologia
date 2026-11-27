@@ -17,7 +17,7 @@
    Τμήματος», always «Πανεπιστημιούπολη Σίνδου». 44–45 are Θέρμη.
    ══════════════════════════════════════════════════════════════════════════ */
 
-export type Consent = "δημοσιευμένη από το ΔΙΠΑΕ" | "αρχείο πελάτη" | "εκκρεμεί";
+export type Consent = "δημοσιευμένη από το ΔΙΠΑΕ" | "αρχείο πελάτη" | "εκκρεμεί" | "ελεύθερη άδεια";
 
 export interface LibraryPhoto {
   /** Path under public/. */
@@ -42,6 +42,7 @@ export interface LibraryPhoto {
 
 const SINDOS = "Πανεπιστημιούπολη Σίνδου";
 const DIPAE = "δημοσιευμένη από το ΔΙΠΑΕ" as const;
+const FREE = "ελεύθερη άδεια" as const;
 
 const libraryEntries = {
   /* ── Σίνδος (ihu.gr) ─────────────────────────────────────────────── */
@@ -146,6 +147,35 @@ const libraryEntries = {
     src: "/photos/dyo-foitites.jpg", n: 58, width: 1440, height: 1920,
     alt: "Δύο φοιτήτριες με λευκές ποδιές στο εργαστήριο",
     source: "αρχείο πελάτη", faces: true, consent: "εκκρεμεί", focus: "50% 45%",
+  },
+
+  /* ── Δωρεάν φωτογραφίες (Βήμα 4, «Επαγγελματική αποκατάσταση») ─────
+     Ο Μάνος ζήτησε (27/11/2026) φωτογραφίες ανά κατεύθυνση καριέρας «και
+     από το ίντερνετ, δωρεάν». Unsplash/Pexels License: δωρεάν, και για
+     εμπορική χρήση, χωρίς υποχρέωση αναφοράς. Καμία μάρκα δεν φαίνεται. */
+  pipeta: {
+    src: "/photos/pipeta.jpg", n: 63, width: 1600, height: 2315,
+    alt: "Σταγονόμετρο αφήνει μια σταγόνα σε σκουρόχρωμο γυάλινο μπουκαλάκι",
+    source: "https://www.pexels.com/photo/vitamina-c-27271453/ (Pexels License)",
+    faces: false, consent: FREE, focus: "50% 60%",
+  },
+  mpoukalia: {
+    src: "/photos/mpoukalia.jpg", n: 64, width: 1600, height: 1069,
+    alt: "Γυάλινα μπουκαλάκια και βάζα καλλυντικών σε ξύλινη επιφάνεια",
+    source: "https://unsplash.com/photos/eT_X8q80_3g (Unsplash License)",
+    faces: false, consent: FREE,
+  },
+  therapeia: {
+    src: "/photos/therapeia.jpg", n: 65, width: 1600, height: 1067,
+    alt: "Θεραπεία προσώπου με συσκευή, από χέρια με γάντια",
+    source: "https://unsplash.com/photos/HtXyytr9304 (Unsplash License)",
+    faces: true, consent: FREE,
+  },
+  proionta: {
+    src: "/photos/proionta.jpg", n: 66, width: 1600, height: 1956,
+    alt: "Μπουκαλάκια και σωληνάρια καλλυντικών σε ροζ φόντο",
+    source: "https://unsplash.com/photos/sCFL6R7loQk (Unsplash License)",
+    faces: false, consent: FREE,
   },
 
   /* ── Πορτρέτα (nutr.ihu.gr/el/staff/) ───────────────────────────── */

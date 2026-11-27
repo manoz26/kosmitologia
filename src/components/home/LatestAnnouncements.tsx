@@ -26,7 +26,7 @@ import {
   latestAdmissions as call,
   type AdmissionsStatus,
 } from "@/data/announcements";
-import { formatDate, formatDateLong } from "@/data/program";
+import { formatDateLong, formatDateShort } from "@/data/program";
 import { useAdmissionsStatus } from "@/lib/use-admissions-status";
 import { AsidePhoto } from "@/components/ui/PhotoSlot";
 import { Reveal, SectionHeading, StatusTag, buttonClass } from "./lib/primitives";
@@ -44,7 +44,8 @@ const STATUS_LABEL: Record<AdmissionsStatus, string> = {
 };
 
 /* ── The admissions call: a night-green block (Βήμα 3), no gradient, no
-   watermark, no progress bar — the two dates and the state say it all. ── */
+   watermark, no progress bar. Βήμα 4 (Μάνος, «2»): the window as one big
+   line («20 Αυγ – 15 Σεπ 2026»), the state as a tag, one plain sentence. ── */
 function AdmissionsCard() {
   const status = useAdmissionsStatus();
 
@@ -63,44 +64,32 @@ function AdmissionsCard() {
     );
   }
 
-  const opens = formatDateLong(call.admissions.opens);
-  const closes = formatDateLong(call.admissions.closes);
-  const headline =
-    status === "open"
-      ? `Οι αιτήσεις είναι ανοιχτές έως ${closes}`
-      : status === "closed"
-        ? `Οι αιτήσεις έκλεισαν στις ${closes}`
-        : status === "upcoming"
-          ? `Οι αιτήσεις ανοίγουν ${opens}`
-          : `Αιτήσεις: ${opens} – ${closes}`;
+  const w = call.admissions;
+  const note =
+    status === "closed"
+      ? `Οι αιτήσεις έκλεισαν. ${NEXT_CYCLE_NOTE}`
+      : status === "open"
+        ? `Ανοιχτές έως ${formatDateLong(w.closes)}. ${call.text}`
+        : call.text;
 
   return (
     <article className="night flex h-full flex-col bg-night p-7 text-night-ink md:p-10">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <span className="text-label font-semibold text-hero-lime">
-          Κύκλος σπουδών {cycleLabel(call.admissions)}
-        </span>
-        <span className="text-label text-night-ink/60">{formatPublished(call.published)}</span>
+        <span className="text-label font-semibold text-hero-lime">Αιτήσεις, κύκλος {cycleLabel(w)}</span>
         {status && (
           <StatusTag className="ml-auto bg-hero-lime text-night">{STATUS_LABEL[status]}</StatusTag>
         )}
       </div>
 
-      <h3 className="mt-5 font-display text-title font-normal md:text-[2rem] md:leading-tight">{headline}</h3>
+      {/* The window, big and on one line (Βήμα 4: «μεγάλη ημερομηνία») */}
+      <h3 className="mt-7 font-display text-[clamp(1.85rem,2.7vw,2.9rem)] font-light leading-none tabular-nums sm:whitespace-nowrap">
+        <span className="sr-only">Αιτήσεις: </span>
+        <time dateTime={w.opens}>{formatDateShort(w.opens)}
+          {w.opens.slice(0, 4) !== w.closes.slice(0, 4) && ` ${w.opens.slice(0, 4)}`}</time> –{" "}
+        <time dateTime={w.closes}>{formatDateShort(w.closes)}</time> {w.closes.slice(0, 4)}
+      </h3>
 
-      {/* The window: both dates, as plain text */}
-      <dl className="mt-7 flex gap-12">
-        <div>
-          <dt className="text-label text-night-ink/60">Έναρξη</dt>
-          <dd className="mt-1 text-body font-semibold tabular-nums">{formatDate(call.admissions.opens)}</dd>
-        </div>
-        <div>
-          <dt className="text-label text-night-ink/60">Λήξη</dt>
-          <dd className="mt-1 text-body font-semibold tabular-nums">{formatDate(call.admissions.closes)}</dd>
-        </div>
-      </dl>
-
-      {status === "closed" && <p className="mt-5 text-small text-night-ink/75">{NEXT_CYCLE_NOTE}</p>}
+      <p className="mt-5 max-w-md text-small text-night-ink/75">{note}</p>
 
       <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 pt-9">
         <Link href="/eggrafes" className={buttonClass({ onNight: true })}>
@@ -121,18 +110,14 @@ function AdmissionsCard() {
 /* ── The newest other announcements: plain rows under one 2px rule ── */
 function NewsList() {
   return (
-    <ul className="rule-card flex h-full flex-col gap-7">
+    <ul className="flex h-full flex-col">
       {latestNews.map((n) => (
-        <li key={n.id}>
+        <li key={n.id} className="border-t-2 border-ihu-green-dark py-5">
           <Link href={`/nea#${n.id}`} className="group block">
-            <span className="flex flex-wrap gap-x-3 text-label">
-              <span className="text-text-secondary">{formatPublished(n.published)}</span>
-              <span className="font-semibold text-ihu-green-dark">{n.tag}</span>
-            </span>
-            <span className="mt-1.5 block text-body font-semibold leading-snug text-text-primary decoration-1 underline-offset-4 group-hover:underline">
+            <span className="text-label text-text-secondary">{formatPublished(n.published)}</span>
+            <span className="mt-1.5 block font-display text-[1.3rem] font-normal leading-snug text-text-primary decoration-1 underline-offset-4 group-hover:underline">
               {n.title}
             </span>
-            <span className="mt-1 line-clamp-2 text-small text-text-secondary">{n.text}</span>
           </Link>
         </li>
       ))}
