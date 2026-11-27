@@ -13,7 +13,7 @@
 
 import { AsidePhoto } from "@/components/ui/PhotoSlot";
 import { learningFormats } from "./lib/data";
-import { Icon, Reveal, SectionHeading } from "./lib/primitives";
+import { Reveal, SectionHeading } from "./lib/primitives";
 import { GlowOrb } from "./lib/decorations";
 import { ZigZag } from "./lib/ZigZag";
 
@@ -25,24 +25,17 @@ export function ProgramRhythm3D() {
       <ZigZag side="left" className="relative z-10" aside={<AsidePhoto photo="labPractice" />}>
         <SectionHeading
           label="Πώς λειτουργεί"
-          labelIcon="clock"
-          title="Θεωρία και"
-          highlight="εργαστήριο"
+          title="Θεωρία και εργαστήριο"
           description="Διά ζώσης μαθήματα και πρακτική άσκηση στα εργαστήρια του Τμήματος."
         />
 
         {/* learning formats */}
-        <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
+        <div className="mt-12 grid gap-x-12 gap-y-10 md:mt-14 md:grid-cols-2">
           {learningFormats.map((format, i) => (
             <Reveal key={format.title} delay={i * 0.08} direction="up" className="h-full">
-              <div className="flex h-full items-start gap-4 rounded-3xl glass-lachani-deep p-6 md:p-7">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/55 text-ihu-green-dark ring-1 ring-ihu-green-dark/10">
-                  <Icon name={format.icon} size={22} />
-                </span>
-                <div>
-                  <h3 className="font-heading text-lg font-bold text-text-primary">{format.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">{format.description}</p>
-                </div>
+              <div className="rule-card h-full">
+                <h3 className="font-display text-title font-normal text-text-primary">{format.title}</h3>
+                <p className="mt-2 text-body text-text-secondary">{format.description}</p>
               </div>
             </Reveal>
           ))}

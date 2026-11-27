@@ -239,50 +239,31 @@ export const staggerChild: Variants = {
    ──────────────────────────────────────────── */
 
 export function SectionLabel({
-  icon,
   children,
   className,
 }: {
+  /** Ignored since Βήμα 3 (no icons next to labels); kept so callers compile. */
   icon?: IconKey;
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-ihu-green-dark/15 bg-white/70 px-4 py-1.5 text-sm font-semibold text-ihu-green-dark",
-        className,
-      )}
-    >
-      {icon && <Icon name={icon} size={14} />}
-      {children}
-    </span>
-  );
+  return <span className={cn("text-label font-semibold text-ihu-green-dark", className)}>{children}</span>;
 }
 
 /* ────────────────────────────────────────────
-   Gradient text
+   Gradient text — since Βήμα 3 (27/11/2026) no title word is coloured: the
+   component stays so callers compile, and renders the text as is.
    ──────────────────────────────────────────── */
 
 export function GradientText({
   children,
   className,
-  variant = "lachani",
 }: {
   children: React.ReactNode;
   className?: string;
   variant?: "lachani" | "fresh";
 }) {
-  return (
-    <span
-      className={cn(
-        variant === "fresh" ? "text-gradient-fresh" : "text-gradient-lachani",
-        className,
-      )}
-    >
-      {children}
-    </span>
-  );
+  return <span className={className}>{children}</span>;
 }
 
 /* ────────────────────────────────────────────
@@ -298,18 +279,18 @@ export function GradientText({
    that depends on it renders different markup on the server and on the
    hydrating client (a hydration mismatch). The media query also holds from
    the very first paint; `!` beats the inline transform framer writes. */
-export function HeadingRule({ className }: { className?: string }) {
+export function HeadingRule({ className, onNight = false }: { className?: string; onNight?: boolean }) {
   return (
     <div aria-hidden className={cn("relative h-[3px] w-full", className)}>
       <motion.span
-        className="absolute inset-x-0 top-[1px] h-px origin-left bg-ihu-green-dark/20 motion-reduce:transform-none!"
+        className={cn("absolute inset-x-0 top-[1px] h-px origin-left motion-reduce:transform-none!", onNight ? "bg-night-ink/20" : "bg-ihu-green-dark/20")}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       />
       <motion.span
-        className="absolute left-0 top-0 h-[3px] w-12 origin-left bg-ihu-green-dark motion-reduce:transform-none!"
+        className={cn("absolute left-0 top-0 h-[3px] w-12 origin-left motion-reduce:transform-none!", onNight ? "bg-hero-lime" : "bg-ihu-green-dark")}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, margin: "-60px" }}
@@ -319,27 +300,62 @@ export function HeadingRule({ className }: { className?: string }) {
   );
 }
 
-/* A text link with an arrow — the "see all" of a section. */
+/* A text link with an arrow — the "see all" of a section. Underlined
+   (Βήμα 3, β2), so it reads as a link without a box. */
 export function ArrowLink({
   href,
   children,
   className,
+  onNight = false,
 }: {
   href: string;
   children: React.ReactNode;
   className?: string;
+  onNight?: boolean;
 }) {
   return (
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 text-sm font-bold text-ihu-green-dark underline-offset-[6px] transition-colors hover:text-text-primary hover:underline",
+        "group inline-flex items-center gap-2 text-small font-semibold underline decoration-1 underline-offset-[6px] transition-colors",
+        onNight ? "text-hero-lime hover:text-night-ink" : "text-ihu-green-dark hover:text-text-primary",
         className,
       )}
     >
       {children}
       <ArrowRight size={16} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
     </Link>
+  );
+}
+
+/* The site's buttons (Βήμα 3, β2): a rectangle with a small 6px curve, no
+   shadow. "primary" is filled; "secondary" has a thin outline. On a night
+   section the primary turns lime and the outline cream. */
+export function buttonClass({
+  kind = "primary",
+  onNight = false,
+  className,
+}: { kind?: "primary" | "secondary"; onNight?: boolean; className?: string } = {}) {
+  return cn(
+    "group inline-flex w-fit items-center gap-2 rounded-md px-6 py-3 text-small font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    kind === "primary"
+      ? onNight
+        ? "bg-hero-lime text-night hover:bg-night-ink"
+        : "bg-ihu-green-dark text-white hover:bg-text-primary"
+      : onNight
+        ? "border border-night-ink/40 text-night-ink hover:border-night-ink"
+        : "border border-ihu-green-dark/35 bg-white/60 text-ihu-green-dark hover:border-ihu-green-dark",
+    className,
+  );
+}
+
+/* State, the one thing that still gets a tag (Βήμα 3, δ3): «Έκλεισαν»,
+   «Ανοιχτές». A small filled rectangle — everything else is plain text. */
+export function StatusTag({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={cn("inline-block bg-ihu-green-dark px-2.5 py-1 text-label font-semibold leading-none text-white", className)}>
+      {children}
+    </span>
   );
 }
 
@@ -359,8 +375,12 @@ export function SectionHeading({
   action,
   align = "split",
   className,
+  onNight = false,
 }: {
+  /** On a night-green section (`bg-night`): cream title, lime label. */
+  onNight?: boolean;
   label?: string;
+  /** Ignored since Βήμα 3 (no icons next to labels); kept so callers compile. */
   labelIcon?: IconKey;
   title: React.ReactNode;
   highlight?: React.ReactNode;
@@ -373,17 +393,18 @@ export function SectionHeading({
   const heading = (
     <h2
       className={cn(
-        "font-heading font-extrabold tracking-[-0.022em] text-text-primary",
+        "font-display font-light tracking-[-0.01em]",
+        onNight ? "text-night-ink" : "text-text-primary",
         align === "split"
-          ? "text-[2.15rem] leading-[1.04] md:text-5xl lg:text-[3.4rem]"
-          : "text-3xl leading-[1.08] md:text-[2.75rem]",
+          ? "text-[2.4rem] leading-[1.06] md:text-5xl lg:text-headline"
+          : "text-[2.25rem] leading-[1.08] md:text-[2.75rem]",
       )}
     >
       {title}
       {highlight && (
         <>
           {title ? " " : null}
-          <GradientText>{highlight}</GradientText>
+          {highlight}
         </>
       )}
     </h2>
@@ -394,7 +415,7 @@ export function SectionHeading({
       <div className={cn("mx-auto max-w-3xl text-center", className)}>
         {label && (
           <Reveal direction="up">
-            <SectionLabel icon={labelIcon}>{label}</SectionLabel>
+            <SectionLabel>{label}</SectionLabel>
           </Reveal>
         )}
         <Reveal direction="up" delay={0.06} className="mt-5">
@@ -402,7 +423,7 @@ export function SectionHeading({
         </Reveal>
         {description && (
           <Reveal direction="up" delay={0.12}>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-body text-text-secondary">
               {description}
             </p>
           </Reveal>
@@ -412,26 +433,23 @@ export function SectionHeading({
   }
 
   const intro = description && (
-    <p className="max-w-xl text-base leading-relaxed text-text-secondary md:text-[1.0625rem]">{description}</p>
+    <p className={cn("max-w-xl text-body", onNight ? "text-night-ink/75" : "text-text-secondary")}>{description}</p>
   );
 
   return (
     <div className={cn("relative", className)}>
-      <HeadingRule />
+      <HeadingRule onNight={onNight} />
       <div className="flex min-h-5 items-center justify-between gap-6 pt-4">
         {label ? (
           <Reveal direction="up">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-ihu-green-dark">
-              {labelIcon && <Icon name={labelIcon} size={15} />}
-              {label}
-            </span>
+            <span className={cn("text-label font-semibold", onNight ? "text-hero-lime" : "text-ihu-green-dark")}>{label}</span>
           </Reveal>
         ) : (
           <span />
         )}
         {action && (
           <Reveal direction="up" delay={0.1} className="hidden md:block">
-            <ArrowLink href={action.href}>{action.label}</ArrowLink>
+            <ArrowLink href={action.href} onNight={onNight}>{action.label}</ArrowLink>
           </Reveal>
         )}
       </div>
@@ -462,7 +480,7 @@ export function SectionHeading({
 
       {action && (
         <Reveal direction="up" delay={0.14} className="mt-5 md:hidden">
-          <ArrowLink href={action.href}>{action.label}</ArrowLink>
+          <ArrowLink href={action.href} onNight={onNight}>{action.label}</ArrowLink>
         </Reveal>
       )}
     </div>
@@ -499,26 +517,17 @@ export function GlassPanel({
    Chip
    ──────────────────────────────────────────── */
 
+/* Since Βήμα 3 (δ3) a "chip" is plain text: no pill, no ring. Only state
+   gets a tag — see StatusTag. */
 export function Chip({
   children,
   className,
-  accent,
 }: {
   children: React.ReactNode;
   className?: string;
   accent?: string;
 }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-white/55 px-3 py-1 text-[11px] font-semibold text-ihu-green-dark ring-1 ring-ihu-green-dark/10 backdrop-blur-sm",
-        className,
-      )}
-      style={accent ? { color: accent, boxShadow: `inset 0 0 0 1px ${accent}33` } : undefined}
-    >
-      {children}
-    </span>
-  );
+  return <span className={cn("text-small text-text-secondary", className)}>{children}</span>;
 }
 
 /* ────────────────────────────────────────────
@@ -605,15 +614,14 @@ export function ParallaxLayer({
 }
 
 /* ────────────────────────────────────────────
-   IconBadge — the recurring gradient icon square
+   IconBadge — since Βήμα 3 no gradient square: just the line icon in the
+   deep green, for the few callers left (live sections drop it entirely).
    ──────────────────────────────────────────── */
 
 export function IconBadge({
   icon,
   size = "md",
   className,
-  from = "#879D42",
-  to = "#5F712A",
   style,
 }: {
   icon: IconKey;
@@ -623,13 +631,9 @@ export function IconBadge({
   to?: string;
   style?: React.CSSProperties;
 }) {
-  const dims = size === "sm" ? "h-10 w-10" : size === "lg" ? "h-16 w-16" : "h-12 w-12";
-  const iconSize = size === "sm" ? 18 : size === "lg" ? 28 : 22;
+  const iconSize = size === "sm" ? 18 : size === "lg" ? 26 : 22;
   return (
-    <span
-      className={cn("flex items-center justify-center rounded-2xl text-white shadow-lg", dims, className)}
-      style={{ background: `linear-gradient(140deg, ${from}, ${to})`, ...style }}
-    >
+    <span className={cn("inline-flex shrink-0 text-ihu-green-dark", className)} style={style}>
       <Icon name={icon} size={iconSize} />
     </span>
   );

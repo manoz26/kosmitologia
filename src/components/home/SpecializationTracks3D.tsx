@@ -17,7 +17,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 import {
   courses,
@@ -30,26 +30,10 @@ import {
 import { useHashTarget } from "@/lib/use-hash-target";
 import { Icon, Reveal, SectionHeading } from "./lib/primitives";
 import { Aurora, GlowOrb } from "./lib/decorations";
-import type { IconKey } from "./lib/data";
 import { useReduced } from "./lib/hooks";
 
 /* #mathima-<code> opens that course (the site search links here). */
 const COURSE_HASH = "mathima-";
-
-/* Map the course icon strings onto the shared IconKey set. */
-const COURSE_ICON: Record<string, IconKey> = {
-  search: "search",
-  microscope: "microscope",
-  briefcase: "briefcase",
-  "flask-conical": "flask",
-  sparkles: "sparkles",
-  leaf: "leaf",
-  scale: "scale",
-  "test-tubes": "test-tubes",
-  "heart-pulse": "heart-pulse",
-  apple: "apple",
-  "graduation-cap": "graduation",
-};
 
 const SEM_LABEL: Record<number, string> = { 1: "Α' Εξάμηνο", 2: "Β' Εξάμηνο", 3: "Γ' Εξάμηνο" };
 const SEM_NUMERAL: Record<number, string> = { 1: "Α", 2: "Β", 3: "Γ" };
@@ -57,10 +41,6 @@ const SEM_NUMERAL: Record<number, string> = { 1: "Α", 2: "Β", 3: "Γ" };
 const CORE_FROM = "#6E7C1E";
 const CORE_TO = "#B9D84A";
 const CORE_ACCENT = "#5F712A";
-
-function iconOf(course: Course): IconKey {
-  return COURSE_ICON[course.icon] ?? "sparkles";
-}
 
 function specMeta(id: "preparation" | "dermatology") {
   return specializations.find((s) => s.id === id)!;
@@ -78,29 +58,15 @@ function SharedCard({ course, onOpen }: { course: Course; onOpen: (c: Course) =>
         onClick={() => onOpen(course)}
         className="group relative flex w-full items-center gap-4 overflow-hidden rounded-3xl glass-lachani px-5 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:ring-1 hover:ring-ihu-green/30 md:px-6"
       >
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow"
-          style={{ background: `linear-gradient(140deg, ${CORE_FROM}, ${CORE_TO})` }}
-        >
-          <Icon name={iconOf(course)} size={22} />
-        </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-ihu-green/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ihu-green-dark">
-              {course.code}
-            </span>
-            <span className="rounded-full bg-white/60 px-2 py-0.5 text-[10px] font-bold text-ihu-green-dark">
-              {course.ects} ECTS
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-ihu-green-dark/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-              <Icon name="check" size={11} /> Κοινό
-            </span>
-          </div>
-          <h4 className="mt-1 font-heading text-[15px] font-bold leading-snug text-text-primary">{course.nameGr}</h4>
+          <p className="flex flex-wrap gap-x-3 text-label text-text-secondary">
+            <span>{course.code}</span>
+            <span>{course.ects} ECTS</span>
+            <span className="font-semibold text-ihu-green-dark">κοινό μάθημα</span>
+          </p>
+          <h4 className="mt-1 text-body font-semibold leading-snug text-text-primary">{course.nameGr}</h4>
         </div>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ihu-green text-white shadow transition-transform duration-300 group-hover:translate-x-0.5">
-          <span className="text-lg leading-none">›</span>
-        </span>
+        <ArrowRight size={18} aria-hidden className="shrink-0 text-ihu-green-dark transition-transform duration-300 group-hover:translate-x-0.5" />
       </button>
     </Reveal>
   );
@@ -129,35 +95,20 @@ function ForkCard({
         style={{ boxShadow: `0 22px 55px -30px ${meta.glow}` }}
       >
         {/* accent header band */}
-        <div className="relative overflow-hidden p-5" style={{ background: `linear-gradient(140deg, ${meta.from}, ${meta.to})` }}>
-          <div className="pointer-events-none absolute -inset-y-2 -left-1/3 w-1/2 -skew-x-12 bg-white/25 blur-md opacity-0 transition-opacity duration-700 group-hover:animate-lh-sheen group-hover:opacity-100" />
-          <div className="flex items-center justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md">
-              <Icon name={iconOf(course)} size={20} />
-            </span>
-            <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-black/20 px-2 text-xs font-black text-white backdrop-blur-md">
-              {meta.numeral}
-            </span>
-          </div>
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white/85">
-            Μόνο στην Ειδίκευση {meta.numeral}
-          </p>
+        <div className="relative overflow-hidden px-5 py-3.5" style={{ background: meta.to }}>
+          <p className="text-label font-semibold text-white">Μόνο στην Ειδίκευση {meta.numeral}</p>
         </div>
         {/* body */}
         <div className="flex flex-1 flex-col p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-ihu-green/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ihu-green-dark">
-              {course.code}
-            </span>
-            <span className="rounded-full bg-white/60 px-2 py-0.5 text-[10px] font-bold text-ihu-green-dark">
-              {course.ects} ECTS
-            </span>
-          </div>
-          <h4 className="mt-2 font-heading text-[15px] font-bold leading-snug text-text-primary">{course.nameGr}</h4>
-          <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-text-secondary">{course.description}</p>
-          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold" style={{ color: meta.accent }}>
+          <p className="flex flex-wrap gap-x-3 text-label text-text-secondary">
+            <span>{course.code}</span>
+            <span>{course.ects} ECTS</span>
+          </p>
+          <h4 className="mt-2 text-body font-semibold leading-snug text-text-primary">{course.nameGr}</h4>
+          <p className="mt-2 line-clamp-3 text-small text-text-secondary">{course.description}</p>
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-label font-semibold text-ihu-green-dark">
             Στοιχεία μαθήματος
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+            <ArrowRight size={14} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </span>
         </div>
       </button>
@@ -184,16 +135,14 @@ function ForkBlock({
     <div className="relative">
       {/* divergence label + splitter */}
       <Reveal direction="up" className="relative z-10 mx-auto mb-6 flex w-fit flex-col items-center">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ihu-green-dark shadow-lg ring-1 ring-ihu-green-dark/10">
+        <span className="flex h-8 w-8 items-center justify-center text-ihu-green-dark">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 20V12" />
             <path d="M12 12C12 8 9 6 5 5" />
             <path d="M12 12C12 8 15 6 19 5" />
           </svg>
         </span>
-        <span className="mt-2 rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ihu-green-dark ring-1 ring-ihu-green-dark/10 backdrop-blur-md">
-          Εδώ διαφοροποιείται η ειδίκευση
-        </span>
+        <span className="mt-1 text-label font-semibold text-ihu-green-dark">Εδώ διαφοροποιείται η ειδίκευση</span>
       </Reveal>
 
       {/* the two diverging lanes */}
@@ -237,15 +186,12 @@ function ForkBlock({
 function SemesterMarker({ semester, ects }: { semester: number; ects: number }) {
   return (
     <Reveal direction="up" className="relative z-10 mx-auto flex w-fit items-center gap-4">
-      <span
-        className="flex h-16 w-16 items-center justify-center rounded-2xl font-heading text-2xl font-black text-white shadow-xl ring-4 ring-[#cfe07f]/40"
-        style={{ background: `linear-gradient(140deg, ${CORE_FROM}, ${CORE_TO})` }}
-      >
+      <span className="flex h-16 w-16 items-center justify-center bg-ihu-green-dark font-display text-title font-light text-white">
         {SEM_NUMERAL[semester]}
       </span>
       <div>
-        <h3 className="font-heading text-xl font-bold text-text-primary">{SEM_LABEL[semester]}</h3>
-        <p className="text-sm font-semibold text-ihu-green-dark">{ects} ECTS</p>
+        <h3 className="font-display text-title font-normal text-text-primary">{SEM_LABEL[semester]}</h3>
+        <p className="text-small font-semibold text-ihu-green-dark">{ects} ECTS</p>
       </div>
     </Reveal>
   );
@@ -270,26 +216,15 @@ function SplitBanner() {
               >
                 <div className="relative overflow-hidden p-6" style={{ background: `linear-gradient(140deg, ${s.from}, ${s.to})` }}>
                   <div className="pointer-events-none absolute -inset-y-2 -left-1/3 w-1/2 -skew-x-12 bg-white/20 blur-md animate-lh-sheen" />
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md">
-                      <Icon name={s.icon as IconKey} size={26} />
-                    </span>
-                    <span className="font-heading text-4xl font-black text-white/90">{s.numeral}</span>
-                  </div>
-                  <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white/80">Ειδίκευση {s.numeral}</p>
+                  <p className="text-label font-semibold text-white/85">Ειδίκευση {s.numeral}</p>
                   <h3 className="mt-1 font-heading text-lg font-bold leading-snug text-white">{s.nameGr}</h3>
                   <p className="mt-1 text-xs italic text-white/80">{s.nameEn}</p>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-sm leading-relaxed text-text-secondary">{s.tagline}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-white/60 px-3 py-1 text-[11px] font-bold text-ihu-green-dark ring-1 ring-ihu-green-dark/10">
-                      {count} μαθήματα
-                    </span>
-                    <span className="rounded-full bg-white/60 px-3 py-1 text-[11px] font-bold text-ihu-green-dark ring-1 ring-ihu-green-dark/10">
-                      {ects} ECTS
-                    </span>
-                  </div>
+                  <p className="mt-4 text-small font-semibold text-ihu-green-dark">
+                    {count} μαθήματα, {ects} ECTS
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -299,7 +234,7 @@ function SplitBanner() {
 
       {/* central fork glyph joining the two */}
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ihu-green-dark shadow-xl ring-1 ring-ihu-green-dark/10">
+        <span className="flex h-14 w-14 items-center justify-center bg-ihu-green-dark text-white">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 4v6" />
             <path d="M12 10c0 4-3 6-7 7" />
@@ -366,27 +301,16 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
           >
             <X size={18} />
           </button>
-          <div className="flex flex-wrap items-center gap-2 pr-10">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md">
-              <Icon name={iconOf(course)} size={18} />
-            </span>
-            <span className="rounded-full bg-black/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white/90 backdrop-blur-md">
-              {course.code}
-            </span>
-            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-              {SEM_LABEL[course.semester]}
-            </span>
-            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-              {course.ects} ECTS
-            </span>
-            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-              {course.type}
-            </span>
-          </div>
-          <h3 className="mt-3 font-heading text-xl font-extrabold leading-tight text-white md:text-2xl">{course.nameGr}</h3>
-          <p className="mt-0.5 text-sm italic text-white/80">{course.nameEn}</p>
-          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/15 px-3 py-1 text-[11px] font-bold text-white/90 backdrop-blur-md">
-            {course.stream === "core" ? "Κοινό και στις δύο ειδικεύσεις" : `Ειδίκευση ${meta!.numeral} · ${meta!.nameGr}`}
+          <p className="flex flex-wrap gap-x-3 pr-10 text-label font-semibold text-white/85">
+            <span>{course.code}</span>
+            <span>{SEM_LABEL[course.semester]}</span>
+            <span>{course.ects} ECTS</span>
+            <span>{course.type}</span>
+          </p>
+          <h3 className="mt-3 font-display text-title font-normal text-white">{course.nameGr}</h3>
+          <p className="mt-0.5 text-small italic text-white/80">{course.nameEn}</p>
+          <p className="mt-2.5 text-label font-semibold text-white/90">
+            {course.stream === "core" ? "Κοινό και στις δύο ειδικεύσεις" : `Ειδίκευση ${meta!.numeral}: ${meta!.nameGr}`}
           </p>
         </div>
 
@@ -395,7 +319,7 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
           <p className="text-sm leading-relaxed text-text-secondary">{course.description}</p>
 
           {course.content && course.content.length > 0 && (
-            <Block title="Περιεχόμενο μαθήματος" icon="layers" accent={accent}>
+            <Block title="Περιεχόμενο μαθήματος" accent={accent}>
               <ul className="space-y-1.5">
                 {course.content.map((c) => (
                   <li key={c} className="flex items-start gap-2 text-sm text-text-primary/90">
@@ -408,7 +332,7 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
           )}
 
           {course.outcomes && course.outcomes.length > 0 && (
-            <Block title="Μαθησιακά αποτελέσματα" icon="target" accent={accent}>
+            <Block title="Μαθησιακά αποτελέσματα" accent={accent}>
               <ul className="space-y-1.5">
                 {course.outcomes.map((o) => (
                   <li key={o} className="flex items-start gap-2 text-sm text-text-primary/90">
@@ -421,32 +345,19 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
           )}
 
           {course.skills && course.skills.length > 0 && (
-            <Block title="Δεξιότητες" icon="sparkles" accent={accent}>
-              <div className="flex flex-wrap gap-2">
-                {course.skills.map((s) => (
-                  <span key={s} className="rounded-full bg-white/55 px-3 py-1 text-xs font-medium text-text-primary ring-1 ring-ihu-green-dark/10">
-                    {s}
-                  </span>
-                ))}
-              </div>
+            <Block title="Δεξιότητες" accent={accent}>
+              <p className="text-small text-text-primary/90">{course.skills.join(", ")}</p>
             </Block>
           )}
 
           {course.professors && course.professors.length > 0 && (
-            <Block title="Διδάσκοντες" icon="users" accent={accent}>
-              <div className="flex flex-wrap gap-2">
-                {course.professors.map((p) => (
-                  <span key={p} className="inline-flex items-center gap-1.5 rounded-full bg-white/55 px-3 py-1 text-xs font-medium text-text-primary ring-1 ring-ihu-green-dark/10">
-                    <Icon name="users" size={13} className="text-ihu-green" />
-                    {p}
-                  </span>
-                ))}
-              </div>
+            <Block title="Διδάσκοντες" accent={accent}>
+              <p className="text-small text-text-primary/90">{course.professors.join(", ")}</p>
             </Block>
           )}
 
           {course.books && course.books.length > 0 && (
-            <Block title="Ενδεικτική βιβλιογραφία" icon="book" accent={accent}>
+            <Block title="Ενδεικτική βιβλιογραφία" accent={accent}>
               <ul className="space-y-1.5">
                 {course.books.map((b) => (
                   <li key={b} className="flex items-start gap-2 text-sm text-text-secondary">
@@ -459,7 +370,7 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
           )}
 
           {course.assessment && (
-            <Block title="Τρόπος αξιολόγησης" icon="scale" accent={accent}>
+            <Block title="Τρόπος αξιολόγησης" accent={accent}>
               <p className="text-sm text-text-primary/90">{course.assessment}</p>
             </Block>
           )}
@@ -472,19 +383,16 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
 
 function Block({
   title,
-  icon,
   accent,
   children,
 }: {
   title: string;
-  icon: IconKey;
   accent: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="mt-5 border-t border-ihu-green-dark/10 pt-5">
-      <p className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide" style={{ color: accent }}>
-        <Icon name={icon} size={14} />
+      <p className="mb-2.5 text-label font-semibold" style={{ color: accent }}>
         {title}
       </p>
       {children}
@@ -523,9 +431,7 @@ export function SpecializationTracks3D() {
       <div className="section-container relative z-10 px-4">
         <SectionHeading
           label="Δύο Κατευθύνσεις"
-          labelIcon="layers"
-          title="Ένα πρόγραμμα,"
-          highlight="δύο ειδικεύσεις"
+          title="Ένα πρόγραμμα, δύο ειδικεύσεις"
           description="Το πρόγραμμα ξεκινά με κοινό κορμό και, σε κάθε εξάμηνο, διακλαδώνεται σε δύο ειδικεύσεις. Η διαδρομή αποτυπώνεται με την κύλιση και κάθε μάθημα ανοίγει για αναλυτικά στοιχεία."
         />
 
@@ -567,9 +473,8 @@ export function SpecializationTracks3D() {
 
             {/* merge note */}
             <Reveal direction="up" className="relative z-10 mx-auto w-fit">
-              <p className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-sm font-semibold text-ihu-green-dark ring-1 ring-ihu-green-dark/10 backdrop-blur-md">
-                <Icon name="graduation" size={16} />
-                …και οι δύο δρόμοι καταλήγουν στη διπλωματική εργασία.
+              <p className="bg-surface/80 px-4 py-2 text-small font-semibold text-ihu-green-dark">
+                Και οι δύο δρόμοι καταλήγουν στη διπλωματική εργασία.
               </p>
             </Reveal>
           </div>

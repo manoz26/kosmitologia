@@ -47,7 +47,7 @@ export function LachaniPageHeader({
       <div className="relative mt-8 border-t border-ihu-green-dark/20 pt-8 md:mt-10 md:pt-10">
         <span aria-hidden className="absolute -top-px left-0 h-[3px] w-12 bg-ihu-green-dark" />
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-          <h1 className="font-heading text-[2.6rem] font-extrabold leading-[1] tracking-[-0.03em] text-text-primary sm:text-6xl lg:col-span-7 lg:text-7xl">
+          <h1 className="font-display text-[2.75rem] font-light leading-[1.02] tracking-[-0.01em] text-text-primary sm:text-6xl lg:col-span-7 lg:text-display">
             {title}
             {highlight && (
               <>
@@ -124,7 +124,7 @@ function PhotoHeader({
           </div>
           <div className="section-container mt-auto w-full px-4 pb-10 md:pb-14">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-              <h1 className="font-heading text-[2.8rem] font-light leading-[1] tracking-[-0.025em] text-white sm:text-6xl lg:col-span-8 lg:text-[5.5rem]">
+              <h1 className="font-display text-[2.75rem] font-light leading-[1.02] tracking-[-0.01em] text-white sm:text-6xl lg:col-span-8 lg:text-display">
                 {pageName}
               </h1>
               {(eyebrow || intro) && (

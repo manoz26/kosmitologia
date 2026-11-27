@@ -19,7 +19,7 @@ import { ExternalLink, Navigation } from "lucide-react";
 
 import { program } from "@/data/program";
 import { campusFacts } from "./lib/data";
-import { Icon, Reveal, SectionHeading } from "./lib/primitives";
+import { Icon, Reveal, SectionHeading, buttonClass } from "./lib/primitives";
 import { GlowOrb } from "./lib/decorations";
 import { useInViewOnce } from "./lib/hooks";
 
@@ -79,14 +79,14 @@ export function CampusMap3D() {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-ihu-green-dark px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
+                className={buttonClass({ className: "justify-center" })}
               >
                 <Navigation size={16} /> Οδηγίες πρόσβασης
                 <ExternalLink size={14} className="opacity-70" />
               </Link>
               <Link
                 href="/epikoinonia"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-ihu-green-dark/25 bg-white/55 px-6 py-3 text-sm font-bold text-ihu-green-dark backdrop-blur-md transition-all hover:bg-white/80"
+                className={buttonClass({ kind: "secondary", className: "justify-center" })}
               >
                 Στοιχεία επικοινωνίας
               </Link>

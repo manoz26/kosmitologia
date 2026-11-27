@@ -16,7 +16,7 @@ import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 
 import { formatEuro, officialDocuments, program, requiredDocuments } from "@/data/program";
-import { Reveal, SectionHeading } from "./lib/primitives";
+import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
 import { ZigZag } from "./lib/ZigZag";
 
 const supportingDocs = requiredDocuments.filter((d) => !d.optional && d.id !== "aitisi").length;
@@ -40,32 +40,25 @@ const steps = [
 /* The numbers + the way in — the right third, level with the last step */
 function ApplyPanel() {
   return (
-    <div className="flex flex-col edge-top glass-lachani-deep p-6 md:p-7">
-      <dl className="grid grid-cols-2 gap-4">
+    <div className="rule-card flex flex-col">
+      <dl className="grid grid-cols-2 gap-6">
         <div>
-          <dt className="text-xs text-text-secondary">Δίδακτρα (συνολικά)</dt>
-          <dd className="mt-1 font-heading text-3xl font-extrabold text-ihu-green-dark">
+          <dt className="text-small text-text-secondary">Δίδακτρα (συνολικά)</dt>
+          <dd className="mt-1 font-display text-[2.75rem] font-light leading-none text-ihu-green-dark">
             {formatEuro(program.tuition.value)}
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-text-secondary">Θέσεις</dt>
-          <dd className="mt-1 font-heading text-3xl font-extrabold text-ihu-green-dark">{program.intake.value}</dd>
+          <dt className="text-small text-text-secondary">Θέσεις</dt>
+          <dd className="mt-1 font-display text-[2.75rem] font-light leading-none text-ihu-green-dark">{program.intake.value}</dd>
         </div>
       </dl>
-      <div className="mt-7 flex flex-col gap-3 border-t border-ihu-green-dark/12 pt-7">
-        <Link
-          href="/eggrafes"
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-ihu-green-dark px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
-        >
+      <div className="mt-8 flex flex-col gap-3">
+        <Link href="/eggrafes" className={buttonClass({ className: "w-full justify-center" })}>
           Υποβολή αίτησης
           <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
-        <a
-          href={form.href}
-          download
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-ihu-green-dark/25 bg-white/60 px-6 py-3 text-sm font-bold text-ihu-green-dark transition-colors hover:bg-white/80"
-        >
+        <a href={form.href} download className={buttonClass({ kind: "secondary", className: "w-full justify-center" })}>
           <Download size={16} />
           Έντυπο αίτησης ({form.format})
         </a>
@@ -89,23 +82,22 @@ export function ApplySteps() {
       >
         <SectionHeading
           label="Εισαγωγή"
-          labelIcon="calendar"
-          title="Διαδικασία"
-          highlight="αίτησης"
+          title="Διαδικασία αίτησης"
           description="Δεκτοί γίνονται πτυχιούχοι ΑΕΙ όλων των επιστημονικών κλάδων, και όσοι εκκρεμεί μόνο η ορκωμοσία τους."
         />
 
         {/* The three steps */}
-        <ol className="mt-10 space-y-4 md:mt-12">
+        <ol className="mt-12 space-y-10 md:mt-14">
           {steps.map((s, i) => (
             <Reveal key={s.title} as="li" delay={i * 0.08} direction="up">
-              <div className="flex gap-4 rounded-3xl glass-lachani p-5 md:p-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ihu-green-dark font-heading text-sm font-extrabold text-white">
+              {/* A real sequence, so the number stays — as a figure, not a circle */}
+              <div className="rule-card flex gap-6">
+                <span aria-hidden className="w-8 shrink-0 font-display text-[2.75rem] font-light leading-none text-ihu-green-dark">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="font-heading text-base font-bold text-text-primary">{s.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-text-secondary">{s.text}</p>
+                  <h3 className="font-display text-title font-normal text-text-primary">{s.title}</h3>
+                  <p className="mt-2 max-w-xl text-body text-text-secondary">{s.text}</p>
                 </div>
               </div>
             </Reveal>

@@ -29,13 +29,13 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { careerPaths, careerStats, employerGroups, type EmployerGroup } from "@/data/careers";
 import { program } from "@/data/program";
 import { isTouchDevice } from "@/lib/perf";
 import { cn } from "@/lib/utils";
-import { Icon, Reveal, SectionHeading, TiltCard } from "./lib/primitives";
+import { Reveal, SectionHeading, TiltCard, buttonClass } from "./lib/primitives";
 import { useMounted, useReduced } from "./lib/hooks";
 import { ZigZag } from "./lib/ZigZag";
 
@@ -258,15 +258,8 @@ function Compass({
             : "0 18px 40px -20px rgba(63,82,22,0.6)",
         }}
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white shadow-lg lg:h-11 lg:w-11">
-          <GraduationCap size={21} />
-        </span>
-        <span className="mt-2 font-heading text-[15px] font-extrabold leading-tight text-text-primary">
-          Κοσμητολογία
-        </span>
-        <span className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-ihu-green">
-          ΠΜΣ · {program.ects.value} ECTS
-        </span>
+        <span className="font-display text-title font-normal leading-tight text-text-primary">Κοσμητολογία</span>
+        <span className="mt-1 text-label text-text-secondary">ΠΜΣ, {program.ects.value} ECTS</span>
       </div>
     </div>
   );
@@ -276,8 +269,7 @@ function Compass({
    A career direction — every card the same
    ──────────────────────────────────────────── */
 
-function CareerCard({ group, index, active }: { group: EmployerGroup; index: number; active: boolean }) {
-  const grad = (deg: number) => `linear-gradient(${deg}deg, ${group.from}, ${group.to})`;
+function CareerCard({ group, active }: { group: EmployerGroup; active: boolean }) {
   return (
     <TiltCard
       max={6}
@@ -286,7 +278,6 @@ function CareerCard({ group, index, active }: { group: EmployerGroup; index: num
       style={{ boxShadow: active ? `0 30px 60px -30px ${group.accent}` : "0 0 0 0 transparent" }}
     >
       <div className="relative flex h-full flex-col p-6">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: grad(90) }} />
         {/* the active card's glow — inside the rounded clip */}
         <div
           aria-hidden
@@ -297,45 +288,20 @@ function CareerCard({ group, index, active }: { group: EmployerGroup; index: num
           }}
         />
 
-        <div className="flex items-start justify-between">
-          <span
-            className={cn(
-              "flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg transition-transform duration-500",
-              active && "-rotate-6 scale-110",
-            )}
-            style={{ background: grad(140) }}
-          >
-            <Icon name={group.icon} size={21} />
-          </span>
-          <span
-            className="font-heading text-[1.75rem] font-black leading-none tabular-nums transition-colors duration-500"
-            style={{ color: active ? `${group.accent}cc` : "rgba(95,113,42,0.15)" }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
+        <h3 className="font-display text-title font-normal text-text-primary">{group.title}</h3>
 
-        <h3 className="mt-4 font-heading text-lg font-bold leading-snug text-text-primary">{group.title}</h3>
-
-        <ul className="mt-4 divide-y divide-ihu-green-dark/10 border-y border-ihu-green-dark/10">
+        <ul className="mt-4 space-y-1.5">
           {group.sectors.map((s) => (
-            <li key={s} className="flex items-center gap-3 py-2 text-[13.5px] font-semibold text-text-primary">
+            <li key={s} className="flex items-center gap-3 text-small font-semibold text-text-primary">
               <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: group.accent }} />
               {s}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
-          {rolesOf(group).map((role) => (
-            <span
-              key={role}
-              className="rounded-full bg-lachani-mist/80 px-2.5 py-1 text-[11px] font-semibold text-ihu-green-dark ring-1 ring-ihu-green-dark/10"
-            >
-              {role}
-            </span>
-          ))}
-        </div>
+        <p className="mt-auto pt-5 text-small text-text-secondary">
+          <span className="font-semibold text-text-primary">Ενδεικτικοί ρόλοι:</span> {rolesOf(group).join(", ")}
+        </p>
       </div>
     </TiltCard>
   );
@@ -597,7 +563,7 @@ function CareerCompass() {
               className="absolute -top-[30px] left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-white shadow ring-2 ring-ihu-green lg:hidden"
             />
             <Reveal direction="up" delay={0.15 + i * 0.1} className="h-full">
-              <CareerCard group={group} index={i} active={i === activeIndex} />
+              <CareerCard group={group} active={i === activeIndex} />
             </Reveal>
           </li>
         ))}
@@ -614,9 +580,7 @@ export function GraduateCareers() {
       <ZigZag side="full" className="relative z-10">
         <SectionHeading
           label="Καριέρα"
-          labelIcon="briefcase"
-          title="Επαγγελματική"
-          highlight="αποκατάσταση"
+          title="Επαγγελματική αποκατάσταση"
           description="Πέντε κατευθύνσεις, από τη βιομηχανία και την έρευνα έως την κλινική πράξη και την επιχειρηματικότητα."
         />
 
@@ -624,22 +588,19 @@ export function GraduateCareers() {
 
         {/* The two numbers the department kept + the way to the full paths */}
         <Reveal delay={0.1} direction="up" className="mx-auto mt-10 max-w-6xl lg:mt-12">
-          <div className="flex flex-col items-start justify-between gap-6 edge-top glass-lachani-deep px-6 py-5 md:flex-row md:items-center md:px-9">
-            <dl className="flex items-center gap-8 sm:gap-10">
-              {stats.map((s, i) => (
-                <div key={s.label} className={cn("flex items-center gap-3", i > 0 && "border-l border-ihu-green-dark/15 pl-8 sm:pl-10")}>
-                  <dd className="font-heading text-3xl font-extrabold tabular-nums text-ihu-green-dark">
+          <div className="rule-card flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <dl className="flex items-center gap-10 sm:gap-14">
+              {stats.map((s) => (
+                <div key={s.label} className="flex items-center gap-3">
+                  <dd className="font-display text-[2.75rem] font-light leading-none tabular-nums text-ihu-green-dark">
                     {s.value}
                     {s.suffix}
                   </dd>
-                  <dt className="max-w-[7rem] text-xs font-semibold leading-snug text-text-secondary">{s.label}</dt>
+                  <dt className="max-w-[7rem] text-label leading-snug text-text-secondary">{s.label}</dt>
                 </div>
               ))}
             </dl>
-            <Link
-              href="/programma#karieres"
-              className="group inline-flex items-center gap-2 rounded-full bg-ihu-green-dark px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
-            >
+            <Link href="/programma#karieres" className={buttonClass()}>
               Μονοπάτια σταδιοδρομίας
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
             </Link>

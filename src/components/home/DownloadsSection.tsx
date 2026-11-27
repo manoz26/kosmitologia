@@ -48,7 +48,7 @@ export function DownloadsSection() {
                     <span className="text-xs font-semibold text-text-secondary">
                       {doc.format} · {doc.size}
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-ihu-green-dark px-5 py-2.5 text-sm font-bold text-white shadow transition-all group-hover:gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-md bg-ihu-green-dark px-5 py-2.5 text-small font-semibold text-white transition-colors group-hover:bg-text-primary">
                       <Download size={15} />
                       Λήψη
                     </span>

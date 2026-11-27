@@ -15,7 +15,7 @@ import { ArrowRight, FileText } from "lucide-react";
 
 import { formatEuro, program } from "@/data/program";
 import { admissionSteps, evaluationCriteria, otherCriteria } from "./lib/data";
-import { Icon, Reveal, SectionHeading } from "./lib/primitives";
+import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
 
 function Timeline() {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,14 +40,12 @@ function Timeline() {
         {admissionSteps.map((step, i) => (
           <Reveal as="li" key={step.index} delay={i * 0.05} direction="right" className="relative flex gap-5">
             <div className="relative z-10 shrink-0">
+              {/* Βήμα 3: the step number on the rail, in a plain square — no icon tile, no badge */}
               <span
-                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white shadow-lg ring-4 ring-[#cfe07f]/40"
-                style={{ transform: "translateZ(0)" }}
+                aria-hidden
+                className="flex h-14 w-14 items-center justify-center bg-ihu-green-dark font-display text-title font-light text-white md:h-16 md:w-16"
               >
-                <Icon name={step.icon} size={24} />
-              </span>
-              <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-black text-ihu-green-dark shadow">
-                {step.index}
+                {Number(step.index)}
               </span>
             </div>
             <div className="flex-1 rounded-2xl glass-lachani p-5">
@@ -89,14 +87,9 @@ function CriteriaPanel() {
         ))}
       </div>
 
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-ihu-green-dark">Συνεκτιμώνται επίσης</p>
-      <ul className="mt-2.5 flex flex-wrap gap-2">
-        {otherCriteria.map((label) => (
-          <li key={label} className="rounded-full bg-white/60 px-3 py-1 text-xs font-medium text-text-primary">
-            {label}
-          </li>
-        ))}
-      </ul>
+      <p className="mt-6 text-small text-text-secondary">
+        <span className="font-semibold text-text-primary">Συνεκτιμώνται επίσης:</span> {otherCriteria.join(", ")}.
+      </p>
 
       <div className="mt-7 grid grid-cols-3 gap-3 border-t border-ihu-green-dark/10 pt-6 text-center">
         {[
@@ -106,7 +99,7 @@ function CriteriaPanel() {
         ].map((f) => (
           <div key={f.label}>
             <p className="font-heading text-2xl font-extrabold text-ihu-green-dark">{f.value}</p>
-            <p className="mt-0.5 text-[11px] text-text-secondary">{f.label}</p>
+            <p className="mt-0.5 text-label text-text-secondary">{f.label}</p>
           </div>
         ))}
       </div>
@@ -114,14 +107,14 @@ function CriteriaPanel() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link
           href="/eggrafes"
-          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ihu-green-dark px-5 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
+          className={buttonClass({ className: "w-auto flex-1 justify-center" })}
         >
           Υποβολή αίτησης
           <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
         <a
           href="/aitisi.docx"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-ihu-green-dark/25 bg-white/55 px-5 py-3 text-sm font-bold text-ihu-green-dark backdrop-blur-md transition-all hover:bg-white/80"
+          className={buttonClass({ kind: "secondary", className: "w-auto flex-1 justify-center" })}
         >
           <FileText size={16} /> Έντυπο αίτησης
         </a>
@@ -136,9 +129,7 @@ export function AdmissionTimeline3D() {
       <div className="section-container relative z-10 px-4">
         <SectionHeading
           label="Εισαγωγή"
-          labelIcon="graduation"
-          title="Πέντε βήματα"
-          highlight="προς την εγγραφή"
+          title="Πέντε βήματα προς την εγγραφή"
           description="Από την πρόσκληση εκδήλωσης ενδιαφέροντος μέχρι την έναρξη των μαθημάτων — μια ξεκάθαρη, χωρίς εξετάσεις διαδικασία."
         />
 

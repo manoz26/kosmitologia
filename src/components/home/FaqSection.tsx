@@ -15,7 +15,7 @@ import { Plus, HelpCircle, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHashTarget } from "@/lib/use-hash-target";
 import { faqItems } from "@/data/faq";
-import { Reveal, SectionHeading } from "./lib/primitives";
+import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
 
 function FaqRow({
   id,
@@ -99,7 +99,7 @@ export function FaqSection() {
                 <p className="mt-3 text-sm text-text-secondary">Η Γραμματεία του ΠΜΣ είναι στη διάθεσή σας.</p>
                 <Link
                   href="/epikoinonia"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-ihu-green-dark px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
+                  className={buttonClass({ className: "mt-5" })}
                 >
                   <Mail size={16} /> Επικοινωνία
                 </Link>

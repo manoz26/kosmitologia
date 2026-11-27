@@ -232,7 +232,18 @@ function buildHyaluronan() {
 const MOL = buildHyaluronan();
 
 /* ── the component ─────────────────────────────────────────────────────── */
-export function MoleculeViewer({ calm = false, className }: { calm?: boolean; className?: string }) {
+export function MoleculeViewer({
+  calm = false,
+  framed = true,
+  className,
+}: {
+  calm?: boolean;
+  /** false (Βήμα 3, live /sxetika): no tinted frame, no wash, no pills —
+      the model sits straight on the page with a plain text label. The /light
+      drafts keep the framed default. */
+  framed?: boolean;
+  className?: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReduced();
@@ -269,7 +280,7 @@ export function MoleculeViewer({ calm = false, className }: { calm?: boolean; cl
       wash.addColorStop(0, "rgba(200,226,94,0.26)");
       wash.addColorStop(1, "rgba(200,226,94,0)");
       ctx.fillStyle = wash;
-      ctx.fillRect(0, 0, w, h);
+      if (framed) ctx.fillRect(0, 0, w, h);
 
       const sinY = Math.sin(cur.ry);
       const cosY = Math.cos(cur.ry);
@@ -439,29 +450,39 @@ export function MoleculeViewer({ calm = false, className }: { calm?: boolean; cl
       wrap.removeEventListener("pointerup", up);
       wrap.removeEventListener("pointercancel", up);
     };
-  }, [calm, reduced]);
+  }, [calm, reduced, framed]);
 
   return (
     <div
       ref={wrapRef}
       className={cn(
-        "relative aspect-[4/3] w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl bg-gradient-to-br from-[#FBFDF2] via-[#F3F8E1] to-[#E9F1CE] active:cursor-grabbing",
+        "relative aspect-[4/3] w-full cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing",
+        framed && "rounded-2xl bg-gradient-to-br from-[#FBFDF2] via-[#F3F8E1] to-[#E9F1CE]",
         className,
       )}
     >
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ihu-green-dark/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-        Υαλουρονικό οξύ
-      </span>
-      <span className="pointer-events-none absolute left-3 top-[2.35rem] text-[9px] font-medium text-ihu-green-dark/70">
-        επαναλαμβανόμενη δισακχαριτική μονάδα
-      </span>
+      {framed ? (
+        <>
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ihu-green-dark/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+          Υαλουρονικό οξύ
+        </span>
+        <span className="pointer-events-none absolute left-3 top-[2.35rem] text-[9px] font-medium text-ihu-green-dark/70">
+          επαναλαμβανόμενη δισακχαριτική μονάδα
+        </span>
 
-      <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-ihu-green-dark shadow-sm ring-1 ring-ihu-green-dark/10 backdrop-blur-sm">
-        <Move3d size={12} />
-        σύρσιμο για περιστροφή
-      </span>
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-ihu-green-dark shadow-sm ring-1 ring-ihu-green-dark/10 backdrop-blur-sm">
+          <Move3d size={12} />
+          σύρσιμο για περιστροφή
+        </span>
+        </>
+      ) : (
+        <span className="pointer-events-none absolute left-0 top-0 text-label font-semibold text-text-primary">
+          Υαλουρονικό οξύ
+          <span className="block font-normal text-text-secondary">επαναλαμβανόμενη δισακχαριτική μονάδα</span>
+        </span>
+      )}
     </div>
   );
 }

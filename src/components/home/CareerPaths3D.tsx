@@ -1,135 +1,111 @@
 "use client";
 
 /* ══════════════════════════════════════════════════════════════════════════
-   CareerPaths3D — scroll-driven "rising platform" of 3D flip cards
+   CareerPaths3D — scroll-driven "rising platform" of flipping career columns
    ──────────────────────────────────────────────────────────────────────────
    Career destinations live on a 3D platform that is tilted away from the
    viewer. As the section scrolls up into view the whole platform *rises and
-   levels out* (rotateX → 0) while each card lifts from depth with a stagger —
-   a motion deliberately different from the horizontal cover-flow used for the
-   faculty. Each card keeps its signature hover/focus flip to reveal concrete
-   roles and hiring sectors. Live data from @/data/careers, re-tinted to λαχανί.
+   levels out* (rotateX → 0) while each column lifts from depth with a
+   stagger. Each column keeps its hover/focus flip: the front says what the
+   path is and its typical roles, the back the skills and where the jobs are.
+   Βήμα 3 (27/11/2026, επιλογή «3 κομψή»): a night-green section, Literata
+   titles, no cards — type and air only. Both faces share one grid cell, so
+   a column is exactly as tall as its content (no empty space).
+   Live data from @/data/careers.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Rotate3d } from "lucide-react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 import { careerPaths, careerStats, type CareerPath } from "@/data/careers";
-import { Icon, SectionHeading } from "./lib/primitives";
+import { SectionHeading, buttonClass } from "./lib/primitives";
 import { useReduced } from "./lib/hooks";
-import type { IconKey } from "./lib/data";
 
-const CAREER_ICON: Record<string, IconKey> = {
-  "flask-conical": "flask",
-  factory: "factory",
-  "heart-handshake": "heart-handshake",
-  rocket: "rocket",
-  "graduation-cap": "graduation",
-};
-
-/* Re-tint every theme to a λαχανί shade so nothing clashes with the canvas. */
-const THEME: Record<CareerPath["colorTheme"], { from: string; to: string; accent: string }> = {
-  blue: { from: "#5E9A4E", to: "#9FCB4C", accent: "#5E9A4E" },
-  green: { from: "#7E9636", to: "#B9D84A", accent: "#879D42" },
-  emerald: { from: "#3E7A4E", to: "#7FC79A", accent: "#3E9466" },
-  indigo: { from: "#6E7C1E", to: "#C8E25E", accent: "#9DAE2E" },
-  slate: { from: "#5F712A", to: "#A5BA5F", accent: "#5F712A" },
-};
-
-function FlipCard({ path, index }: { path: CareerPath; index: number }) {
-  const theme = THEME[path.colorTheme];
-  const iconKey = CAREER_ICON[path.icon] ?? "rocket";
-  const grad = (deg: number) => `linear-gradient(${deg}deg, ${theme.from}, ${theme.to})`;
+function FlipColumn({ path }: { path: CareerPath }) {
+  const face = "[grid-area:1/1] flex flex-col [backface-visibility:hidden]";
   return (
-    <div className="group h-[27rem] [perspective:1600px]" tabIndex={0}>
-      <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
+    <div
+      className="group h-full rounded-sm outline-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-hero-lime focus-visible:ring-offset-8 focus-visible:ring-offset-night"
+      tabIndex={0}
+      aria-label={`${path.title}: δεξιότητες και τομείς απασχόλησης`}
+    >
+      <div className="grid h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)] motion-reduce:transition-none">
         {/* Front — what the path is + its typical roles */}
-        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl glass-lachani p-6 shadow-[0_18px_40px_-24px_rgba(63,82,22,0.45)] [backface-visibility:hidden]">
-          <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: grad(90) }} />
-          <div className="flex items-start justify-between">
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg"
-              style={{ background: grad(140) }}
-            >
-              <Icon name={iconKey} size={24} />
-            </div>
-            <span className="font-heading text-3xl font-black tabular-nums text-ihu-green-dark/15">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <h3 className="mt-4 font-heading text-xl font-bold leading-snug text-text-primary">{path.title}</h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">{path.shortDescription}</p>
-          <div className="mt-auto pt-4">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted">Ενδεικτικοί ρόλοι</p>
-              <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: theme.accent }}>
-                <Rotate3d size={13} /> Περισσότερα
-              </span>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {path.roles.map((role) => (
-                <span key={role} className="rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-text-primary ring-1 ring-ihu-green-dark/10">
-                  {role}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className={face}>
+          <h3 className="font-display text-title font-normal text-night-ink">{path.title}</h3>
+          <p className="mt-3 text-small text-night-ink/70">{path.shortDescription}</p>
+          <p className="mt-4 text-small text-night-ink/70">
+            <span className="font-semibold text-night-ink">Ενδεικτικοί ρόλοι:</span> {path.roles.join(", ")}
+          </p>
+          <p className="mt-auto inline-flex items-center gap-1.5 pt-5 text-label font-semibold text-hero-lime">
+            Δεξιότητες και τομείς <ArrowRight size={14} aria-hidden />
+          </p>
         </div>
 
         {/* Back — the skills it needs and where the jobs are */}
-        <div
-          className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl p-7 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
-          style={{ background: grad(150) }}
-        >
-          <div className="pointer-events-none absolute -inset-y-2 -left-1/3 w-1/2 -skew-x-12 bg-white/15 blur-md animate-lh-sheen" />
-          <h3 className="font-heading text-lg font-bold">{path.title}</h3>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-white/75">Δεξιότητες</p>
-          <ul className="mt-2 space-y-1.5">
-            {path.skills.map((skill) => (
-              <li key={skill} className="flex items-center gap-2 text-sm font-medium">
-                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-white/80" /> {skill}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-auto pt-4 text-xs font-semibold uppercase tracking-wider text-white/75">Τομείς απασχόλησης</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {path.opportunities.map((opp) => (
-              <span key={opp} className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium ring-1 ring-white/25">
-                {opp}
-              </span>
-            ))}
-          </div>
+        <div className={`${face} [transform:rotateY(180deg)]`}>
+          <h3 className="font-display text-title font-normal text-night-ink">{path.title}</h3>
+          <p className="mt-3 text-small text-night-ink/70">
+            <span className="font-semibold text-night-ink">Δεξιότητες:</span> {path.skills.join(", ")}.
+          </p>
+          <p className="mt-3 text-small text-night-ink/70">
+            <span className="font-semibold text-night-ink">Τομείς απασχόλησης:</span> {path.opportunities.join(", ")}.
+          </p>
         </div>
       </div>
     </div>
   );
 }
 
-/* ── Per-card lift: each tile rises out of depth with a stagger ── */
-function CardRiser({
+/* The sixth column: the career numbers (15+ / 12+) and the way in. */
+function StatsColumn() {
+  return (
+    <div className="flex h-full flex-col justify-center">
+      <dl className="grid grid-cols-2 gap-6">
+        {careerStats
+          .filter((s) => s.suffix === "+")
+          .map((s) => (
+            <div key={s.label}>
+              <dd className="font-display text-[3.75rem] font-light leading-none text-hero-lime">
+                {s.value}
+                {s.suffix}
+              </dd>
+              <dt className="mt-2 text-small text-night-ink/70">{s.label}</dt>
+            </div>
+          ))}
+      </dl>
+      <p className="mt-6 text-small text-night-ink/70">
+        Ρόλοι σε Ε&Α, βιομηχανία, κλινική πράξη και αγορά, σε κλάδους εργοδοτών με τους οποίους συνεργάζεται το πρόγραμμα.
+      </p>
+      <Link href="/eggrafes" className={buttonClass({ onNight: true, className: "mt-7" })}>
+        Υποβολή αίτησης
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </div>
+  );
+}
+
+/* ── Per-column lift: each one rises out of depth with a stagger ── */
+function ColumnRiser({
   progress,
   index,
   total,
+  still,
   children,
 }: {
   progress: MotionValue<number>;
   index: number;
   total: number;
+  still: boolean;
   children: React.ReactNode;
 }) {
   const start = (index / total) * 0.4;
   const end = start + 0.55;
-  const z = useTransform(progress, [start, end], [-260, 0], { clamp: true });
-  const y = useTransform(progress, [start, end], [70, 0], { clamp: true });
-  const opacity = useTransform(progress, [start, Math.min(1, start + 0.3)], [0, 1], { clamp: true });
+  const z = useTransform(progress, [start, end], still ? [0, 0] : [-260, 0], { clamp: true });
+  const y = useTransform(progress, [start, end], still ? [0, 0] : [70, 0], { clamp: true });
+  const opacity = useTransform(progress, [start, Math.min(1, start + 0.3)], still ? [1, 1] : [0, 1], { clamp: true });
   return (
     <motion.div style={{ z, y, opacity }} className="[transform-style:preserve-3d] will-change-transform">
       {children}
@@ -150,58 +126,32 @@ export function CareerPaths3D() {
   const rotateX = useTransform(smooth, [0, 1], reduced ? [0, 0] : [32, 0]);
   const platformY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [60, 0]);
   const platformOpacity = useTransform(smooth, [0, 0.4], [reduced ? 1 : 0.2, 1]);
+  const total = careerPaths.length + 1;
 
   return (
-    <section id="karieres" className="relative w-full overflow-hidden py-24 md:py-32">
+    <section id="karieres" className="night relative w-full overflow-hidden bg-night py-24 md:py-32">
       <div className="section-container relative z-10 px-4">
         <SectionHeading
+          onNight
           label="Καριέρα"
-          labelIcon="trending"
-          title="Πέντε μονοπάτια"
-          highlight="σταδιοδρομίας"
-          description="Το προφίλ των αποφοίτων μας αντιστοιχεί σε σύγχρονα, άρτια εκπαιδευμένα στελέχη — έτοιμα για τον ιδιωτικό και τον δημόσιο τομέα."
+          title="Πέντε μονοπάτια σταδιοδρομίας"
+          description="Το προφίλ των αποφοίτων αντιστοιχεί σε σύγχρονα, άρτια εκπαιδευμένα στελέχη, για τον ιδιωτικό και τον δημόσιο τομέα."
         />
 
         {/* the raked 3D platform */}
         <div ref={ref} className="mt-16 [perspective:1500px] [perspective-origin:50%_0%]">
           <motion.div
             style={{ rotateX, y: platformY, opacity: platformOpacity, transformOrigin: "50% 15%" }}
-            className="grid grid-cols-1 gap-6 [transform-style:preserve-3d] sm:grid-cols-2 lg:grid-cols-3"
+            className="grid grid-cols-1 gap-x-12 gap-y-16 [transform-style:preserve-3d] sm:grid-cols-2 lg:grid-cols-3"
           >
             {careerPaths.map((path, i) => (
-              <CardRiser key={path.id} progress={smooth} index={i} total={careerPaths.length + 1}>
-                <FlipCard path={path} index={i} />
-              </CardRiser>
+              <ColumnRiser key={path.id} progress={smooth} index={i} total={total} still={reduced}>
+                <FlipColumn path={path} />
+              </ColumnRiser>
             ))}
-
-            {/* Sixth tile: the career numbers (15+ / 12+) and the way in */}
-            <CardRiser progress={smooth} index={careerPaths.length} total={careerPaths.length + 1}>
-              <div className="flex h-[27rem] flex-col justify-center edge-top glass-lachani-deep p-8 text-left">
-                <dl className="grid grid-cols-2 gap-4">
-                  {careerStats
-                    .filter((s) => s.suffix === "+")
-                    .map((s) => (
-                      <div key={s.label}>
-                        <dd className="font-heading text-4xl font-extrabold text-ihu-green-dark">
-                          {s.value}
-                          {s.suffix}
-                        </dd>
-                        <dt className="mt-1 text-xs leading-snug text-text-secondary">{s.label}</dt>
-                      </div>
-                    ))}
-                </dl>
-                <p className="mt-5 text-sm leading-relaxed text-text-secondary">
-                  Ρόλοι σε Ε&Α, βιομηχανία, κλινική πράξη και αγορά, σε κλάδους εργοδοτών με τους οποίους συνεργάζεται το πρόγραμμα.
-                </p>
-                <Link
-                  href="/eggrafes"
-                  className="group mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-ihu-green-dark px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3"
-                >
-                  Υποβολή αίτησης
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </CardRiser>
+            <ColumnRiser progress={smooth} index={careerPaths.length} total={total} still={reduced}>
+              <StatsColumn />
+            </ColumnRiser>
           </motion.div>
         </div>
       </div>

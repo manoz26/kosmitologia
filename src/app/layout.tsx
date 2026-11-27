@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Open_Sans } from "next/font/google";
+import { Open_Sans, Literata } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Navbar } from "@/components/layout/Navbar";
@@ -14,6 +14,15 @@ import "./globals.css";
 const openSans = Open_Sans({
   subsets: ["latin", "latin-ext", "greek", "greek-ext"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// Titles: Literata, a calm text serif with full Greek (ω/ώ checked, Βήμα 3,
+// 27/11/2026 — chosen by eye from Noto Serif Display / GFS Didot / Literata).
+// Exposed as the `font-display` utility (globals.css).
+const literata = Literata({
+  subsets: ["latin", "latin-ext", "greek", "greek-ext"],
+  variable: "--font-literata",
   display: "swap",
 });
 
@@ -84,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="el" className={openSans.variable}>
+    <html lang="el" className={`${openSans.variable} ${literata.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased bg-gradient-to-b from-[#EEF4DC] via-[#F1F6E4] to-[#F4F7ED]">
         <script
           type="application/ld+json"

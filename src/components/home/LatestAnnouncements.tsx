@@ -5,33 +5,31 @@
    ──────────────────────────────────────────────────────────────────────────
    The first thing after the hero is what the Secretariat has announced
    (client feedback 06/10/2026: a clear «Ανακοινώσεις» heading over the
-   admissions card). Left: the latest admissions call — cycle, live status,
-   its window as a two-date bar, the way in. Right: the newest of the other
-   announcements as calendar rows. The full list is /nea; the home page shows
+   admissions card). Left: the latest admissions call — cycle, status, its
+   two dates, the way in — on a night-green block. Right: the newest of the
+   other announcements as plain rows (Βήμα 3: no pills, no calendar leaves). The full list is /nea; the home page shows
    the news only here.
 
    Everything comes from src/data/announcements.ts — dates are never typed by
    hand, and with no call the card only says that the Secretariat announces
-   them. The live status and the bar fill appear after hydration, so a stale
+   them. The status appears after hydration, so a stale
    build can't show a wrong status.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import {
   announcements,
   cycleLabel,
   formatPublished,
   latestAdmissions as call,
-  publishedParts,
   type AdmissionsStatus,
 } from "@/data/announcements";
 import { formatDate, formatDateLong } from "@/data/program";
-import { useAdmissionsProgress, useAdmissionsStatus } from "@/lib/use-admissions-status";
+import { useAdmissionsStatus } from "@/lib/use-admissions-status";
 import { AsidePhoto } from "@/components/ui/PhotoSlot";
-import { Reveal, SectionHeading } from "./lib/primitives";
+import { Reveal, SectionHeading, StatusTag, buttonClass } from "./lib/primitives";
 import { ZigZag } from "./lib/ZigZag";
 
 const NEXT_CYCLE_NOTE = "Τις ημερομηνίες του επόμενου κύκλου θα τις ανακοινώσει η Γραμματεία.";
@@ -39,34 +37,26 @@ const NEXT_CYCLE_NOTE = "Τις ημερομηνίες του επόμενου �
 /* The call has its own card, so the list shows the others. */
 const latestNews = announcements.filter((a) => a.id !== call?.id).slice(0, 3);
 
-const STATUS_CHIP: Record<AdmissionsStatus, { label: string; dot: string; live?: boolean }> = {
-  open: { label: "Ανοιχτές", dot: "#C8E25E", live: true },
-  upcoming: { label: "Ανοίγουν σύντομα", dot: "#F2D46B" },
-  closed: { label: "Έκλεισαν", dot: "rgba(255,255,255,0.6)" },
+const STATUS_LABEL: Record<AdmissionsStatus, string> = {
+  open: "Ανοιχτές",
+  upcoming: "Ανοίγουν σύντομα",
+  closed: "Έκλεισαν",
 };
 
-const DEEP_GREEN = "linear-gradient(145deg, #4F6321 0%, #5F712A 55%, #6B8230 100%)";
-
-/* ── The admissions call ── */
+/* ── The admissions call: a night-green block (Βήμα 3), no gradient, no
+   watermark, no progress bar — the two dates and the state say it all. ── */
 function AdmissionsCard() {
   const status = useAdmissionsStatus();
-  const progress = useAdmissionsProgress();
 
   if (!call) {
     return (
-      <article
-        className="relative flex h-full flex-col justify-center overflow-hidden p-7 text-white md:p-9"
-        style={{ background: DEEP_GREEN }}
-      >
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#cfe38a]">Αιτήσεις</p>
-        <h3 className="mt-2 font-heading text-2xl font-extrabold leading-tight">
+      <article className="night flex h-full flex-col justify-center bg-night p-7 text-night-ink md:p-10">
+        <p className="text-label font-semibold text-hero-lime">Αιτήσεις</p>
+        <h3 className="mt-3 font-display text-title font-normal">
           Τις ημερομηνίες των αιτήσεων τις ανακοινώνει η Γραμματεία
         </h3>
-        <Link
-          href="/eggrafes"
-          className="group mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#cfe38a] px-6 py-3 text-sm font-bold text-ihu-green-dark shadow-lg transition-all hover:gap-3 hover:bg-white"
-        >
-          Δικαιολογητικά & αίτηση
+        <Link href="/eggrafes" className={buttonClass({ onNight: true, className: "mt-8" })}>
+          Δικαιολογητικά και αίτηση
           <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </article>
@@ -83,95 +73,43 @@ function AdmissionsCard() {
         : status === "upcoming"
           ? `Οι αιτήσεις ανοίγουν ${opens}`
           : `Αιτήσεις: ${opens} – ${closes}`;
-  const chip = status ? STATUS_CHIP[status] : null;
 
   return (
-    <article
-      className="relative flex h-full flex-col overflow-hidden p-7 text-white shadow-[0_30px_60px_-30px_rgba(63,82,22,0.75)] md:p-10"
-      style={{ background: DEEP_GREEN }}
-    >
-      {/* soft light + watermark — still, purely decorative */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(110% 80% at 100% 0%, rgba(255,255,255,0.18), transparent 55%)" }}
-      />
-      <CalendarDays
-        aria-hidden
-        size={230}
-        strokeWidth={1}
-        className="pointer-events-none absolute -bottom-12 -right-10 text-white/[0.06]"
-      />
-
-      <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] ring-1 ring-white/25">
-          {call.tag}
+    <article className="night flex h-full flex-col bg-night p-7 text-night-ink md:p-10">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <span className="text-label font-semibold text-hero-lime">
+          Κύκλος σπουδών {cycleLabel(call.admissions)}
         </span>
-        <span className="text-xs font-medium text-white/70">{formatPublished(call.published)}</span>
-        {chip && (
-          <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-black/15 px-3 py-1 text-xs font-bold ring-1 ring-white/20">
-            <span className="relative flex h-2 w-2">
-              {chip.live && (
-                <span
-                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none"
-                  style={{ background: chip.dot }}
-                />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: chip.dot }} />
-            </span>
-            {chip.label}
-          </span>
+        <span className="text-label text-night-ink/60">{formatPublished(call.published)}</span>
+        {status && (
+          <StatusTag className="ml-auto bg-hero-lime text-night">{STATUS_LABEL[status]}</StatusTag>
         )}
       </div>
 
-      <p className="relative mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#cfe38a]">
-        Κύκλος σπουδών {cycleLabel(call.admissions)}
-      </p>
-      <h3 className="relative mt-2 font-heading text-2xl font-extrabold leading-tight md:text-[1.75rem]">
-        {headline}
-      </h3>
+      <h3 className="mt-5 font-display text-title font-normal md:text-[2rem] md:leading-tight">{headline}</h3>
 
-      {/* The window: both dates and how much of it has passed */}
-      <div className="relative mt-7">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Έναρξη</p>
-            <p className="mt-0.5 font-heading text-base font-bold tabular-nums">{formatDate(call.admissions.opens)}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Λήξη</p>
-            <p className="mt-0.5 font-heading text-base font-bold tabular-nums">{formatDate(call.admissions.closes)}</p>
-          </div>
+      {/* The window: both dates, as plain text */}
+      <dl className="mt-7 flex gap-12">
+        <div>
+          <dt className="text-label text-night-ink/60">Έναρξη</dt>
+          <dd className="mt-1 text-body font-semibold tabular-nums">{formatDate(call.admissions.opens)}</dd>
         </div>
-        <div className="relative mt-3 h-2 rounded-full bg-white/15">
-          <motion.div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#eef7c4] to-[#cfe38a]"
-            initial={{ width: "0%" }}
-            whileInView={{ width: `${(progress ?? 0) * 100}%` }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            style={{ opacity: status === "closed" ? 0.55 : 1 }}
-          >
-            {status === "open" && (
-              <span className="absolute -right-1 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_4px_rgba(207,227,138,0.85)]" />
-            )}
-          </motion.div>
+        <div>
+          <dt className="text-label text-night-ink/60">Λήξη</dt>
+          <dd className="mt-1 text-body font-semibold tabular-nums">{formatDate(call.admissions.closes)}</dd>
         </div>
-      </div>
+      </dl>
 
-      {status === "closed" && <p className="relative mt-4 text-sm leading-relaxed text-white/80">{NEXT_CYCLE_NOTE}</p>}
+      {status === "closed" && <p className="mt-5 text-small text-night-ink/75">{NEXT_CYCLE_NOTE}</p>}
 
-      <div className="relative mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
-        <Link
-          href="/eggrafes"
-          className="group inline-flex items-center gap-2 rounded-full bg-[#cfe38a] px-6 py-3 text-sm font-bold text-ihu-green-dark shadow-lg transition-all hover:gap-3 hover:bg-white"
-        >
-          Δικαιολογητικά & αίτηση
+      <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 pt-9">
+        <Link href="/eggrafes" className={buttonClass({ onNight: true })}>
+          Δικαιολογητικά και αίτηση
           <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link
           href={`/nea#${call.id}`}
-          className="text-sm font-semibold text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+          className="text-small font-semibold text-night-ink underline decoration-1 underline-offset-[6px] transition-colors hover:text-hero-lime"
         >
           Η ανακοίνωση
         </Link>
@@ -180,49 +118,25 @@ function AdmissionsCard() {
   );
 }
 
-/* ── The newest other announcements ── */
+/* ── The newest other announcements: plain rows under one 2px rule ── */
 function NewsList() {
   return (
-    <div className="flex h-full flex-col edge-top glass-lachani px-2 md:px-3">
-      <ul className="flex-1 divide-y divide-ihu-green-dark/10">
-        {latestNews.map((n) => {
-          const d = publishedParts(n.published);
-          return (
-            <li key={n.id}>
-              <Link
-                href={`/nea#${n.id}`}
-                className="group flex items-start gap-4 px-3 py-5 transition-colors hover:bg-lachani-mist/90 md:px-4 md:py-6"
-              >
-                {/* calendar leaf */}
-                <span
-                  aria-hidden
-                  className="flex w-14 shrink-0 flex-col items-center overflow-hidden rounded-xl bg-white text-center shadow-sm ring-1 ring-ihu-green-dark/10 transition-transform duration-300 group-hover:-rotate-3"
-                >
-                  <span className="w-full bg-gradient-to-br from-ihu-green to-ihu-green-dark py-0.5 text-[10px] font-bold tracking-[0.12em] text-white">
-                    {d.month}
-                  </span>
-                  <span className="py-1.5 font-heading text-sm font-extrabold leading-none text-ihu-green-dark">
-                    {d.day ?? d.year}
-                  </span>
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="sr-only">{formatPublished(n.published)} · </span>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-ihu-green">{n.tag}</span>
-                  <span className="mt-0.5 block font-heading text-[15px] font-bold leading-snug text-text-primary transition-colors group-hover:text-ihu-green-dark">
-                    {n.title}
-                  </span>
-                  <span className="mt-1 line-clamp-1 text-xs text-text-secondary">{n.text}</span>
-                </span>
-                <ArrowUpRight
-                  size={18}
-                  className="mt-1 shrink-0 text-ihu-green-dark/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ihu-green-dark"
-                />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul className="rule-card flex h-full flex-col gap-7">
+      {latestNews.map((n) => (
+        <li key={n.id}>
+          <Link href={`/nea#${n.id}`} className="group block">
+            <span className="flex flex-wrap gap-x-3 text-label">
+              <span className="text-text-secondary">{formatPublished(n.published)}</span>
+              <span className="font-semibold text-ihu-green-dark">{n.tag}</span>
+            </span>
+            <span className="mt-1.5 block text-body font-semibold leading-snug text-text-primary decoration-1 underline-offset-4 group-hover:underline">
+              {n.title}
+            </span>
+            <span className="mt-1 line-clamp-2 text-small text-text-secondary">{n.text}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -233,9 +147,7 @@ export function LatestAnnouncements() {
       <ZigZag side="left" aside={<AsidePhoto photo="homeEvents" />}>
         <SectionHeading
           label="Ενημέρωση"
-          labelIcon="megaphone"
-          title={null}
-          highlight="Ανακοινώσεις"
+          title="Ανακοινώσεις"
           description="Αιτήσεις, εκδηλώσεις και νέα του ΠΜΣ, όπως τα ανακοινώνει η Γραμματεία."
           action={{ href: "/nea", label: "Όλες οι ανακοινώσεις" }}
         />

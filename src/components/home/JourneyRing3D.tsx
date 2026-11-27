@@ -47,7 +47,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Atom } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { journeyStages, type JourneyStage } from "./lib/data";
-import { Icon, GradientText, HeadingRule } from "./lib/primitives";
+import { Icon, GradientText, HeadingRule, buttonClass } from "./lib/primitives";
 import {
   useViewport,
   useReduced,
@@ -536,13 +536,13 @@ function JourneyCta({ progress }: { progress: MotionValue<number> }) {
   const y = useTransform(progress, [0.82, 0.95], [30, 0]);
   return (
     <motion.div style={{ opacity, y }} className="flex flex-col items-stretch gap-3">
-      <Link href="/programma" className="group inline-flex items-center justify-center gap-2 rounded-full bg-ihu-green-dark px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:gap-3">
+      <Link href="/programma" className={buttonClass({ className: "justify-center" })}>
         Πρόγραμμα Σπουδών
         <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
       </Link>
       {/* On phones one conversion path is enough — the second button costs
           ~60px of pinned height that the panel text needs more. */}
-      <Link href="/eggrafes" className="hidden items-center justify-center gap-2 rounded-full border border-ihu-green-dark/25 bg-white/50 px-6 py-3 text-sm font-bold text-ihu-green-dark backdrop-blur-md transition-all hover:bg-white/70 sm:inline-flex">
+      <Link href="/eggrafes" className={buttonClass({ kind: "secondary", className: "hidden justify-center sm:inline-flex" })}>
         Αιτήσεις Εισαγωγής
         <ArrowUpRight size={16} />
       </Link>

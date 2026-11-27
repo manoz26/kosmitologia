@@ -13,6 +13,7 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  --font-display: var(--font-literata);
 
   /* ── Custom Palette ── */
   --color-ihu-blue: #2A427F;
@@ -38,6 +39,27 @@
   --color-text-secondary: #475569;
   --color-text-muted: #94A3B8;
   --color-border-soft: #E2E8F0;
+
+  /* ── Νυχτερινή ενότητα (Βήμα 3, 27/11/2026: «ελιά»). 1–2 ανά σελίδα, ποτέ
+     δύο στη σειρά, ποτέ η πρώτη οθόνη· φωτογραφία από πίσω στο 40%. ── */
+  --color-night: #232A17;
+  --color-night-ink: #EEF2DF;
+  --color-hero-lime: #CFE38A;
+
+  /* ── Τα έξι μεγέθη γραμμάτων (Βήμα 3, κλίμακα «μεσαία»). Τίποτα άλλο στις
+     live σελίδες: όχι text-[11px], text-[10px], tracking-[0.2em]. ── */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.04;
+  --text-headline: 3.4rem;
+  --text-headline--line-height: 1.06;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
 
   /* ── shadcn mappings ── */
   --color-card: var(--card);
@@ -143,28 +165,6 @@
    ══════════════════ */
 
 @layer utilities {
-  /* Gradient text */
-  .text-gradient {
-    background: linear-gradient(135deg, #2A427F 0%, #4A62A0 50%, #879D42 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-blue {
-    background: linear-gradient(135deg, #2A427F, #4A62A0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-green {
-    background: linear-gradient(135deg, #5F712A, #A5BA5F);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
   /* Elegant Glass effects - Made more opaque and grounded */
   .glass {
     background: rgba(255, 255, 255, 0.95);
@@ -423,11 +423,11 @@
   /* Λαχανί gradient text */
   /* Accent words in headings: one solid brand green instead of a shimmering
      gradient (kept as classes so every heading picks it up). */
-  .text-gradient-lachani {
-    color: #6B8A22;
-  }
+  /* Βήμα 3 (27/11/2026): καμία λέξη τίτλου σε πράσινο — οι κλάσεις μένουν
+     για να μη σπάσει κάτι, αλλά παίρνουν το χρώμα του τίτλου. */
+  .text-gradient-lachani,
   .text-gradient-fresh {
-    color: #5F712A;
+    color: inherit;
   }
 
   /* Panels on the λαχανί canvas: mostly-solid white with a light frost, a
@@ -454,6 +454,17 @@
   .edge-top {
     border-radius: 0;
     border-top: 2px solid #5F712A;
+  }
+
+  /* Η μία «κάρτα» του site (Βήμα 3, επιλογή γ2): κανένα κουτί, καμία σκιά,
+     μόνο 2px βαθύ πράσινο από πάνω και αέρας. */
+  .rule-card {
+    border-top: 2px solid #5F712A;
+    padding-top: 1.5rem;
+  }
+  .night .rule-card,
+  .rule-card.on-night {
+    border-top-color: rgba(207, 227, 138, 0.7);
   }
 
   /* Soft inner ring used on glass chips */
