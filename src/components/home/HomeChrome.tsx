@@ -77,43 +77,13 @@ export function HomeChrome() {
     <>
       {/* progress bar */}
       <motion.div
-        className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-ihu-green-light via-ihu-green to-ihu-green-dark"
+        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-ihu-green-dark"
         style={{ scaleX: bar }}
         aria-hidden
       />
 
-      {/* scroll-spy dock */}
-      <nav
-        aria-label="Πλοήγηση ενοτήτων"
-        className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 min-[1440px]:block"
-      >
-        <ul className="flex flex-col items-center gap-2 rounded-full border border-white/50 bg-white/40 p-2 shadow-lg backdrop-blur-md">
-          {navTargets.map((target) => {
-            const isActive = active === target.id;
-            return (
-              <li key={target.id} className="group relative">
-                <button
-                  onClick={() => handleClick(target.id)}
-                  aria-label={target.label}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300",
-                    isActive
-                      ? "bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white shadow-md"
-                      : "text-ihu-green-dark/60 hover:bg-white/70 hover:text-ihu-green-dark",
-                  )}
-                >
-                  <Icon name={target.icon} size={isActive ? 16 : 15} />
-                </button>
-                {/* tooltip */}
-                <span className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-lg bg-ihu-green-dark px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
-                  {target.label}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      {/* (The desktop scroll-spy dock on the right was removed in Βήμα 3,
+          27/11/2026: «Φεύγει». The mobile bottom dock stays.) */}
 
       {/* mobile bottom dock */}
       <nav

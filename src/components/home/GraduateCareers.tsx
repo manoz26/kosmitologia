@@ -523,15 +523,6 @@ function CareerCompass() {
       ref={stageRef}
       className="relative mx-auto mt-16 flex max-w-xl flex-col items-center gap-12 lg:mt-20 lg:grid lg:max-w-6xl lg:grid-cols-3 lg:items-stretch lg:gap-x-8 lg:gap-y-14"
     >
-      {/* a field of dots around the compass — still */}
-      <div
-        aria-hidden
-        className="home-dots pointer-events-none absolute -inset-x-10 -top-10 bottom-0 hidden lg:block"
-        style={{
-          maskImage: "radial-gradient(circle at 50% 24%, #000 0%, transparent 46%)",
-          WebkitMaskImage: "radial-gradient(circle at 50% 24%, #000 0%, transparent 46%)",
-        }}
-      />
 
       {geo &&<Traces geo={geo} activeIndex={activeIndex} drawn={drawn} running={running} />}
 

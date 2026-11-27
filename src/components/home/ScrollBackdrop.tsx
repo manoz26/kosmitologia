@@ -22,6 +22,7 @@
    of the film's stutter. They are gone; the look is the same at rest.
    ══════════════════════════════════════════════════════════════════════════ */
 
+import { usePathname } from "next/navigation";
 import { useScroll, useTransform, motion } from "framer-motion";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -38,7 +39,21 @@ function through(p: number, inputs: number[], outputs: number[]): number {
   return outputs[outputs.length - 1];
 }
 
+/* Βήμα 3 (27/11/2026): the live pages get one calm, still colour — Μάνος
+   chose «ανάμεσα στο 2 και στο 3, αλλά πιο κοντά στο 2» between a quiet
+   λαχανί (#EEF3DD) and near-white (#FAFAF6). No glows, no dots, no veil.
+   The /light drafts keep the original canvas below (they are not touched). */
+export const PAGE_BACKGROUND = "#F2F6E6"; // = --color-page in globals.css
+
 export function ScrollBackdrop() {
+  const pathname = usePathname();
+  if (!pathname?.startsWith("/light")) {
+    return <div aria-hidden className="pointer-events-none fixed inset-0 -z-10" style={{ background: PAGE_BACKGROUND }} />;
+  }
+  return <ClassicBackdrop />;
+}
+
+function ClassicBackdrop() {
   // Track the whole document. (No target → window scroll.)
   const { scrollYProgress } = useScroll();
 

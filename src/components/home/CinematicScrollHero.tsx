@@ -20,52 +20,30 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ChevronDown, GraduationCap, MousePointer2 } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { ScrollFilm, HERO_FILM, useHeroFilm, useStaticFilm } from "@/components/ui/scroll-film";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-/* Shared overlay copy: headline + the two ways in. */
+/* Shared overlay copy. Βήμα 3 (27/11/2026, Μάνος: «σχεδόν μόνο φωτογραφία,
+   ο τίτλος με πολύ ωραία γραμματοσειρά στο κέντρο»): the title alone, in
+   Noto Serif Display Light (the `--font-hero` variable is set by the home
+   page), white, and one quiet line under it. No pill, no buttons — the way in
+   lives in the menu («Υποβολή αίτησης»). */
 function HeroCopy() {
   return (
     <>
-      {/* The programme named in full — «ΠΜΣ» alone didn't say it to every
-          visitor (client feedback 06/10/2026). */}
-      <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/12 px-5 py-2.5 text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md">
-        <GraduationCap size={18} className="shrink-0 text-[#cfe38a]" />
-        <span className="text-sm font-semibold tracking-[0.03em] md:text-base">
-          Μεταπτυχιακό Πρόγραμμα Σπουδών
-          <span className="hidden text-white/70 sm:inline"> · ΔΙΠΑΕ</span>
-        </span>
-      </div>
-      {/* 2.35rem on phones: «κοσμητολογίας.» is one long word and 3rem ran
-          off a 375px screen. */}
-      <h1 className="mx-auto max-w-4xl font-heading text-[2.35rem] font-extrabold leading-[1.05] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] sm:text-5xl md:text-7xl">
+      <h1 className="mx-auto max-w-5xl font-[family-name:var(--font-hero)] text-[2.3rem] font-light leading-[1.02] tracking-[-0.01em] text-white drop-shadow-[0_2px_30px_rgba(0,0,0,0.35)] sm:text-6xl md:text-[6.6rem]">
         Η επιστήμη
         <br />
-        της <span className="text-[#cfe38a]">κοσμητολογίας</span>.
+        της κοσμητολογίας.
       </h1>
-      <p className="mx-auto mt-6 max-w-xl text-base text-white/85 drop-shadow-md md:text-lg">
+      <p className="mx-auto mt-6 max-w-xl text-body text-white/90 drop-shadow-md">
         Από τη φύση, στο εργαστήριο, στο δέρμα.
       </p>
-      <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Link
-          href="/eggrafes"
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#cfe38a] px-7 py-3.5 text-sm font-bold text-ihu-green-dark shadow-lg transition-all hover:gap-3 hover:bg-white sm:w-auto"
-        >
-          Υποβολή αίτησης
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-        </Link>
-        <Link
-          href="/programma"
-          className="inline-flex w-full items-center justify-center rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:w-auto"
-        >
-          Πρόγραμμα σπουδών
-        </Link>
-      </div>
+      <p className="sr-only">Μεταπτυχιακό Πρόγραμμα Σπουδών του Διεθνούς Πανεπιστημίου της Ελλάδος</p>
     </>
   );
 }
@@ -112,11 +90,11 @@ export function CinematicScrollHero() {
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-black/40" />
         <div className="section-container absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
           <HeroCopy />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#EEF3DE]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#F2F6E6]" />
       </section>
     );
   }
@@ -131,7 +109,7 @@ export function CinematicScrollHero() {
         <ScrollFilm progress={scrollYProgress} {...film} />
 
         {/* Legibility scrim */}
-        <div className="absolute inset-0 bg-black/40" aria-hidden />
+        <div className="absolute inset-0 bg-black/38" aria-hidden />
 
         {/* Copy */}
         <motion.div
@@ -146,10 +124,8 @@ export function CinematicScrollHero() {
           style={{ opacity: cueOpacity }}
           className="pointer-events-none absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-center"
         >
-          <span className="mb-1.5 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-white/80">
-            <MousePointer2 size={12} /> Κύλιση
-          </span>
-          <ChevronDown size={20} className="mx-auto animate-bounce text-white/80" />
+          <span className="mb-1 block text-label text-white/80">Κύλιση</span>
+          <ChevronDown size={20} className="mx-auto text-white/80" />
         </motion.div>
 
       </motion.div>

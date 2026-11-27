@@ -66,7 +66,7 @@ export function Navbar() {
       />
       <div className="section-container px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group relative z-10">
-          <div className="relative w-56 h-14">
+          <div className="relative h-14 w-44 sm:w-56">
             <Image
               src="/logo.png"
               alt="ΔΙΠΑΕ Κοσμητολογία"
@@ -150,6 +150,17 @@ export function Navbar() {
           {/* Site search — a field on desktop, an icon on smaller screens */}
           <SiteSearch onDark={overDark} />
 
+          {/* The way in (Βήμα 3: the home hero lost its buttons, so it lives
+              here, on every page). White over the photo, deep green after. */}
+          <Link
+            href="/eggrafes"
+            className={`hidden rounded-md px-4 py-2 text-small font-semibold transition-colors xl:inline-flex ${
+              overDark ? "bg-white text-night hover:bg-hero-lime" : "bg-ihu-green-dark text-white hover:bg-text-primary"
+            }`}
+          >
+            Υποβολή αίτησης
+          </Link>
+
           {/* Mobile Menu Toggle */}
           <button
             className={`lg:hidden relative z-10 p-2 transition-colors ${
@@ -219,6 +230,13 @@ export function Navbar() {
               </Link>
             )
           ))}
+          <Link
+            href="/eggrafes"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-2 rounded-md bg-ihu-green-dark p-3 text-center text-sm font-semibold text-white"
+          >
+            Υποβολή αίτησης
+          </Link>
         </nav>
       </motion.div>
     </header>

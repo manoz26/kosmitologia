@@ -94,7 +94,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="el" className={`${openSans.variable} ${literata.variable}`}>
-      <body className="min-h-dvh flex flex-col antialiased bg-gradient-to-b from-[#EEF4DC] via-[#F1F6E4] to-[#F4F7ED]">
+      <body className="min-h-dvh flex flex-col antialiased bg-[#F2F6E6]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}

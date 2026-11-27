@@ -43,7 +43,7 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown, Atom } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { journeyStages, type JourneyStage } from "./lib/data";
@@ -506,10 +506,10 @@ function Heading() {
           pinned stage still fits (the fit engine measures it). */}
       <HeadingRule />
       <span className="mt-[clamp(0.5rem,1.4vh,1rem)] inline-flex items-center gap-2 text-sm font-semibold text-ihu-green-dark">
-        <Atom size={15} /> Το ταξίδι ενός καλλυντικού
+        Το ταξίδι ενός καλλυντικού
       </span>
       <div className="mt-[clamp(0.5rem,1.6vh,1.25rem)] grid gap-[clamp(0.5rem,1.2vh,1rem)] lg:grid-cols-12 lg:items-end lg:gap-x-10">
-        <h2 className="font-heading text-[clamp(1.6rem,4.4vh,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-text-primary lg:col-span-7">
+        <h2 className="font-display text-[clamp(1.75rem,4.6vh,3.4rem)] font-light leading-[1.06] tracking-[-0.01em] text-text-primary lg:col-span-7">
           Από το <GradientText>συστατικό</GradientText> στο <GradientText variant="fresh">προϊόν</GradientText>
         </h2>
         <p className="hidden text-[clamp(0.875rem,1.8vh,1.0625rem)] leading-relaxed text-text-secondary sm:block lg:col-span-5 xl:col-span-4 xl:col-start-9">

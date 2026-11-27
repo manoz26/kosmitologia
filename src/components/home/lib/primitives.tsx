@@ -368,7 +368,6 @@ export function StatusTag({ children, className }: { children: React.ReactNode; 
    • "center": the old centred block, for the few places that need it. */
 export function SectionHeading({
   label,
-  labelIcon,
   title,
   highlight,
   description,

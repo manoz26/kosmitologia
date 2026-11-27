@@ -24,6 +24,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import type { Metadata } from "next";
+import { Noto_Serif_Display } from "next/font/google";
 
 import { ScrollBackdrop } from "@/components/home/ScrollBackdrop";
 import { HomeChrome } from "@/components/home/HomeChrome";
@@ -36,13 +37,22 @@ import { FacultyStrip } from "@/components/home/FacultyStrip";
 import { ApplySteps } from "@/components/home/ApplySteps";
 import { PhotoBand } from "@/components/ui/PhotoSlot";
 
+/* The hero title's face (Βήμα 3): Noto Serif Display Light, full Greek. Loaded
+   on the home page only, so no other page downloads it. */
+const heroFont = Noto_Serif_Display({
+  subsets: ["greek", "greek-ext", "latin"],
+  weight: "300",
+  variable: "--font-hero",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
   return (
-    <div className="relative">
+    <div className={`relative ${heroFont.variable}`}>
       {/* Still λαχανί canvas behind everything */}
       <ScrollBackdrop />
 

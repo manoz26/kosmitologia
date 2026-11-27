@@ -135,14 +135,14 @@ function ForkBlock({
     <div className="relative">
       {/* divergence label + splitter */}
       <Reveal direction="up" className="relative z-10 mx-auto mb-6 flex w-fit flex-col items-center">
-        <span className="flex h-8 w-8 items-center justify-center text-ihu-green-dark">
+        <span className="flex h-8 w-8 items-center justify-center bg-page text-ihu-green-dark">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 20V12" />
             <path d="M12 12C12 8 9 6 5 5" />
             <path d="M12 12C12 8 15 6 19 5" />
           </svg>
         </span>
-        <span className="mt-1 text-label font-semibold text-ihu-green-dark">Εδώ διαφοροποιείται η ειδίκευση</span>
+        <span className="mt-1 bg-page px-3 py-1 text-label font-semibold text-ihu-green-dark">Εδώ διαφοροποιείται η ειδίκευση</span>
       </Reveal>
 
       {/* the two diverging lanes */}
@@ -189,7 +189,7 @@ function SemesterMarker({ semester, ects }: { semester: number; ects: number }) 
       <span className="flex h-16 w-16 items-center justify-center bg-ihu-green-dark font-display text-title font-light text-white">
         {SEM_NUMERAL[semester]}
       </span>
-      <div>
+      <div className="bg-page pr-3">
         <h3 className="font-display text-title font-normal text-text-primary">{SEM_LABEL[semester]}</h3>
         <p className="text-small font-semibold text-ihu-green-dark">{ects} ECTS</p>
       </div>
@@ -473,7 +473,7 @@ export function SpecializationTracks3D() {
 
             {/* merge note */}
             <Reveal direction="up" className="relative z-10 mx-auto w-fit">
-              <p className="bg-surface/80 px-4 py-2 text-small font-semibold text-ihu-green-dark">
+              <p className="bg-page px-4 py-2 text-small font-semibold text-ihu-green-dark">
                 Και οι δύο δρόμοι καταλήγουν στη διπλωματική εργασία.
               </p>
             </Reveal>
