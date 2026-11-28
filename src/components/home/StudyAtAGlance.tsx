@@ -27,7 +27,7 @@ const facts = [
 
 export function StudyAtAGlance() {
   return (
-    <section id="spoudes" className="relative w-full overflow-hidden py-24 md:py-28">
+    <section id="spoudes" className="relative w-full overflow-hidden py-16 md:py-24 lg:py-28">
       <ZigZag side="right" aside={<AsidePhoto photo="homeLab" />}>
         <SectionHeading
           label="Σπουδές"

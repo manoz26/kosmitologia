@@ -119,7 +119,7 @@ export function DirectorMessage() {
     <section
       id="minima"
       aria-labelledby="minima-title"
-      className="relative w-full overflow-clip py-24 md:py-28"
+      className="relative w-full overflow-clip py-16 md:py-24 lg:py-28"
     >
       {/* Two thirds on the left, white space on the right — a letter on a page */}
       <ZigZag side="left" className="relative z-10">

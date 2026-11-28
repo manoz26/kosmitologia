@@ -65,7 +65,7 @@ export function CareerIndex() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="apofoitoi" className="relative w-full py-24 md:py-28">
+    <section id="apofoitoi" className="relative w-full py-16 md:py-24 lg:py-28">
       <div className="section-container">
         <SectionHeading
           label="Καριέρα"

@@ -10,7 +10,7 @@
    the study guide and faculty.ts disagree on them (see program.ts).
 
    Unlike the zig-zag sections around it, the strip is a compact block in the
-   middle of the page — four small cards a row (client, 07/10/2026: "smaller,
+   middle of the page — four people a row, no cards (client, 07/10/2026: "smaller,
    not stuck to one side"). The full list is on /sxetika#didaskontes.
    ══════════════════════════════════════════════════════════════════════════ */
 
@@ -50,31 +50,29 @@ const othersCount = faculty.length - people.length;
 
 export function FacultyStrip() {
   return (
-    <section id="didaskontes" className="relative w-full overflow-hidden py-20 md:py-24">
+    <section id="didaskontes" className="relative w-full overflow-hidden py-16 md:py-24 lg:py-28">
       {/* Centred, narrower than the page row */}
       <div className="section-container relative z-10">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             align="left"
             label="Ακαδημαϊκό προσωπικό"
-            labelIcon="users"
-            title={null}
-            highlight="Διδάσκοντες"
+            title="Διδάσκοντες"
             description={`${faculty.length} διδάσκοντες από ${facultyInstitutionsText()}.`}
             action={{ href: "/sxetika#didaskontes", label: `Όλοι οι διδάσκοντες (+${othersCount})` }}
           />
 
-          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
+          {/* No cards (Βήμα 3): portrait, name in the title face, one quiet line */}
+          <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
             {people.map((p, i) => (
               <Reveal key={p.name} as="li" delay={(i % 4) * 0.06} direction="up">
-                <div className="flex h-full items-center gap-3 rounded-2xl glass-lachani p-3.5">
-                  <Portrait photo={p.photo} name={p.name} initials={initialsOf(p.name)} size={56} />
+                <div className="flex items-center gap-4">
+                  <Portrait photo={p.photo} name={p.name} initials={initialsOf(p.name)} size={64} />
                   <div className="min-w-0">
-                    <p className="font-heading text-sm font-bold leading-snug text-text-primary">{p.name}</p>
-                    <p className="mt-0.5 text-xs text-text-secondary">{p.institution}</p>
-                    {p.role && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-ihu-green-dark">{p.role}</p>
-                    )}
+                    <p className="font-display text-[1.125rem] font-normal leading-snug text-text-primary">{p.name}</p>
+                    <p className="mt-1 text-small leading-snug text-text-secondary">
+                      {p.role ? `${p.role} · ${p.institution}` : p.institution}
+                    </p>
                   </div>
                 </div>
               </Reveal>

@@ -127,7 +127,7 @@ function NewsList() {
 
 export function LatestAnnouncements() {
   return (
-    <section id="anakoinoseis" aria-label="Ανακοινώσεις" className="relative z-10 w-full py-20 md:py-24">
+    <section id="anakoinoseis" aria-label="Ανακοινώσεις" className="relative z-10 w-full py-16 md:py-24 lg:py-28">
       {/* Two thirds on the left, a photo in the right third */}
       <ZigZag side="left" aside={<AsidePhoto photo="homeEvents" />}>
         <SectionHeading
