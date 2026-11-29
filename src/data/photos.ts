@@ -240,6 +240,16 @@ export const photos = {
     slot: 9, photo: "dyo-foitites",
     label: "Φωτογραφία εργαστηριακής άσκησης", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
   },
+  /* /programma — Ειδίκευση Ι, at the head of its branch (Βήμα 5) */
+  specPrep: {
+    slot: 9, photo: "pagkos",
+    label: "Φωτογραφία παρασκευής στο εργαστήριο", hint: "Κάθετη ή 4:3, τουλάχιστον 1200 × 1500 px",
+  },
+  /* /programma — Ειδίκευση ΙΙ, at the head of its branch (Βήμα 5) */
+  specDerm: {
+    slot: 10, photo: "foititria",
+    label: "Φωτογραφία φοιτήτριας στο εργαστήριο", hint: "Κάθετη ή 4:3, τουλάχιστον 1200 × 1500 px",
+  },
   /* /programma — wide band before «Πού οδηγεί» */
   programmaWide: {
     slot: 11, photo: "amfitheatro",

@@ -1,69 +1,75 @@
 "use client";
 
 /* ══════════════════════════════════════════════════════════════════════════
-   CareerPaths3D — scroll-driven "rising platform" of flipping career columns
+   CareerPaths3D — «Πέντε μονοπάτια σταδιοδρομίας» (/programma#karieres)
    ──────────────────────────────────────────────────────────────────────────
-   Career destinations live on a 3D platform that is tilted away from the
-   viewer. As the section scrolls up into view the whole platform *rises and
-   levels out* (rotateX → 0) while each column lifts from depth with a
-   stagger. Each column keeps its hover/focus flip: the front says what the
-   path is and its typical roles, the back the skills and where the jobs are.
-   Βήμα 3 (27/11/2026, επιλογή «3 κομψή»): a night-green section, Literata
-   titles, no cards — type and air only. Both faces share one grid cell, so
-   a column is exactly as tall as its content (no empty space).
-   Live data from @/data/careers.
+   Βήμα 5 (29/11/2026, Μάνος: «3 Λίστα σαν της αρχικής»): the home page
+   shows the five directions as an index (CareerIndex); here they open up in
+   detail, one row each: the same photo as on the home, the title and what
+   the path is, then the roles, the skills and where the jobs are, all in
+   view (the flip columns are gone). A night-green section.
+
+   The 3D stays: the list sits on a platform tilted away from the viewer
+   that rises and levels out as it scrolls into view, each row lifting from
+   depth with a stagger. Still under reduced motion.
+   Live data from @/data/careers; only sectors, no company names.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 import { careerPaths, careerStats, type CareerPath } from "@/data/careers";
+import { library } from "@/data/photos";
+import { CAREER_PHOTO } from "./CareerIndex";
 import { SectionHeading, buttonClass } from "./lib/primitives";
 import { useReduced } from "./lib/hooks";
 
-function FlipColumn({ path }: { path: CareerPath }) {
-  const face = "[grid-area:1/1] flex flex-col [backface-visibility:hidden]";
-  return (
-    <div
-      className="group h-full rounded-sm outline-none [perspective:1600px] focus-visible:ring-2 focus-visible:ring-hero-lime focus-visible:ring-offset-8 focus-visible:ring-offset-night"
-      tabIndex={0}
-      aria-label={`${path.title}: δεξιότητες και τομείς απασχόλησης`}
-    >
-      <div className="grid h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)] motion-reduce:transition-none">
-        {/* Front — what the path is + its typical roles */}
-        <div className={face}>
-          <h3 className="font-display text-title font-normal text-night-ink">{path.title}</h3>
-          <p className="mt-3 text-small text-night-ink/70">{path.shortDescription}</p>
-          <p className="mt-4 text-small text-night-ink/70">
-            <span className="font-semibold text-night-ink">Ενδεικτικοί ρόλοι:</span> {path.roles.join(", ")}
-          </p>
-          <p className="mt-auto inline-flex items-center gap-1.5 pt-5 text-label font-semibold text-hero-lime">
-            Δεξιότητες και τομείς <ArrowRight size={14} aria-hidden />
-          </p>
-        </div>
+const ROW = "grid gap-6 border-t-2 border-hero-lime/70 pt-8 md:grid-cols-12 md:gap-x-10";
 
-        {/* Back — the skills it needs and where the jobs are */}
-        <div className={`${face} [transform:rotateY(180deg)]`}>
-          <h3 className="font-display text-title font-normal text-night-ink">{path.title}</h3>
-          <p className="mt-3 text-small text-night-ink/70">
-            <span className="font-semibold text-night-ink">Δεξιότητες:</span> {path.skills.join(", ")}.
-          </p>
-          <p className="mt-3 text-small text-night-ink/70">
-            <span className="font-semibold text-night-ink">Τομείς απασχόλησης:</span> {path.opportunities.join(", ")}.
-          </p>
-        </div>
+function PathRow({ path }: { path: CareerPath }) {
+  const p = library[CAREER_PHOTO[path.id]];
+  return (
+    <article className={ROW}>
+      <div className="relative aspect-[16/9] overflow-hidden md:col-span-3 md:aspect-[4/3]">
+        <Image
+          src={p.src}
+          alt={p.alt}
+          fill
+          sizes="(min-width: 768px) 22vw, 100vw"
+          className="object-cover"
+          style={p.focus ? { objectPosition: p.focus } : undefined}
+        />
       </div>
-    </div>
+      <div className="md:col-span-4">
+        <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.25rem)] font-light leading-[1.12] text-night-ink">{path.title}</h3>
+        <p className="mt-3 text-small text-night-ink/70">{path.shortDescription}</p>
+      </div>
+      <dl className="grid gap-4 text-small md:col-span-5">
+        <div>
+          <dt className="font-semibold text-night-ink">Ενδεικτικοί ρόλοι</dt>
+          <dd className="mt-1 text-night-ink/70">{path.roles.join(", ")}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-night-ink">Δεξιότητες</dt>
+          <dd className="mt-1 text-night-ink/70">{path.skills.join(", ")}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-night-ink">Τομείς απασχόλησης</dt>
+          <dd className="mt-1 text-night-ink/70">{path.opportunities.join(", ")}</dd>
+        </div>
+      </dl>
+    </article>
   );
 }
 
-/* The sixth column: the career numbers (15+ / 12+) and the way in. */
-function StatsColumn() {
+/* The last row: the career numbers (15+ / 12+) and the way in. */
+function StatsRow() {
   return (
-    <div className="flex h-full flex-col justify-center">
-      <dl className="grid grid-cols-2 gap-6">
+    <div className={ROW}>
+      <dl className="grid grid-cols-2 gap-6 md:col-span-4 md:col-start-4">
         {careerStats
           .filter((s) => s.suffix === "+")
           .map((s) => (
@@ -76,19 +82,21 @@ function StatsColumn() {
             </div>
           ))}
       </dl>
-      <p className="mt-6 text-small text-night-ink/70">
-        Ρόλοι σε Ε&Α, βιομηχανία, κλινική πράξη και αγορά, σε κλάδους εργοδοτών με τους οποίους συνεργάζεται το πρόγραμμα.
-      </p>
-      <Link href="/eggrafes" className={buttonClass({ onNight: true, className: "mt-7" })}>
-        Υποβολή αίτησης
-        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-      </Link>
+      <div className="md:col-span-5 md:col-start-8">
+        <p className="text-small text-night-ink/70">
+          Ρόλοι σε Ε&Α, βιομηχανία, κλινική πράξη και αγορά, σε κλάδους εργοδοτών με τους οποίους συνεργάζεται το πρόγραμμα.
+        </p>
+        <Link href="/eggrafes" className={buttonClass({ onNight: true, className: "mt-6" })}>
+          Υποβολή αίτησης
+          <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
     </div>
   );
 }
 
-/* ── Per-column lift: each one rises out of depth with a stagger ── */
-function ColumnRiser({
+/* ── Per-row lift: each one rises out of depth with a stagger ── */
+function RowRiser({
   progress,
   index,
   total,
@@ -118,18 +126,19 @@ export function CareerPaths3D() {
   const reduced = useReduced();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center center"],
+    /* the list is tall: level it out by the time its top reaches the upper third */
+    offset: ["start end", "start 30%"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 80, damping: 26, restDelta: 0.001 });
 
   // the whole platform tilts up from a raked angle to flat
-  const rotateX = useTransform(smooth, [0, 1], reduced ? [0, 0] : [32, 0]);
+  const rotateX = useTransform(smooth, [0, 1], reduced ? [0, 0] : [24, 0]);
   const platformY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [60, 0]);
   const platformOpacity = useTransform(smooth, [0, 0.4], [reduced ? 1 : 0.2, 1]);
   const total = careerPaths.length + 1;
 
   return (
-    <section id="karieres" className="night relative w-full overflow-hidden bg-night py-24 md:py-32">
+    <section id="karieres" className="night relative w-full overflow-hidden bg-night py-16 md:py-24 lg:py-28">
       <div className="section-container relative z-10 px-4">
         <SectionHeading
           onNight
@@ -139,19 +148,19 @@ export function CareerPaths3D() {
         />
 
         {/* the raked 3D platform */}
-        <div ref={ref} className="mt-16 [perspective:1500px] [perspective-origin:50%_0%]">
+        <div ref={ref} className="mt-14 [perspective:1500px] [perspective-origin:50%_0%] md:mt-16">
           <motion.div
-            style={{ rotateX, y: platformY, opacity: platformOpacity, transformOrigin: "50% 15%" }}
-            className="grid grid-cols-1 gap-x-12 gap-y-16 [transform-style:preserve-3d] sm:grid-cols-2 lg:grid-cols-3"
+            style={{ rotateX, y: platformY, opacity: platformOpacity, transformOrigin: "50% 10%" }}
+            className="grid grid-cols-1 gap-y-12 [transform-style:preserve-3d]"
           >
             {careerPaths.map((path, i) => (
-              <ColumnRiser key={path.id} progress={smooth} index={i} total={total} still={reduced}>
-                <FlipColumn path={path} />
-              </ColumnRiser>
+              <RowRiser key={path.id} progress={smooth} index={i} total={total} still={reduced}>
+                <PathRow path={path} />
+              </RowRiser>
             ))}
-            <ColumnRiser progress={smooth} index={careerPaths.length} total={total} still={reduced}>
-              <StatsColumn />
-            </ColumnRiser>
+            <RowRiser progress={smooth} index={careerPaths.length} total={total} still={reduced}>
+              <StatsRow />
+            </RowRiser>
           </motion.div>
         </div>
       </div>

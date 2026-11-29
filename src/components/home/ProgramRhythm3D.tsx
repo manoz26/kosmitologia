@@ -14,13 +14,11 @@
 import { AsidePhoto } from "@/components/ui/PhotoSlot";
 import { learningFormats } from "./lib/data";
 import { Reveal, SectionHeading } from "./lib/primitives";
-import { GlowOrb } from "./lib/decorations";
 import { ZigZag } from "./lib/ZigZag";
 
 export function ProgramRhythm3D() {
   return (
-    <section id="rhythm" className="relative w-full overflow-hidden py-24 md:py-32">
-      <GlowOrb className="left-[-6%] top-24" size={340} color="rgba(216,236,128,0.4)" />
+    <section id="rhythm" className="relative w-full overflow-hidden py-16 md:py-24 lg:py-28">
 
       <ZigZag side="left" className="relative z-10" aside={<AsidePhoto photo="labPractice" />}>
         <SectionHeading

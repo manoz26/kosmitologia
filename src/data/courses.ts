@@ -60,7 +60,7 @@ export const specializations = [
   {
     id: "preparation" as const,
     numeral: "Ι",
-    nameGr: "Παρασκευή & Αξιολόγηση Καλλυντικών Προϊόντων",
+    nameGr: "Παρασκευή και Αξιολόγηση Καλλυντικών Προϊόντων",
     nameEn: "Preparation & Evaluation of Cosmetic Products",
     tagline:
       "Από τη φόρμουλα στο ράφι — σύνθεση, καινοτόμα συστατικά και αυστηρός ενόργανος ποιοτικός έλεγχος.",
@@ -89,7 +89,7 @@ export const specializations = [
 export const tracks = [
   {
     id: "preparation" as const,
-    nameGr: "Παρασκευή & Αξιολόγηση Καλλυντικών Προϊόντων",
+    nameGr: "Παρασκευή και Αξιολόγηση Καλλυντικών Προϊόντων",
     nameEn: "Preparation & Evaluation of Cosmetic Products",
     color: "mint",
   },
@@ -299,7 +299,7 @@ export const courses: Course[] = [
   /* ── Β' Εξάμηνο — Κοινός Κορμός ──────────────────────────────────────── */
   {
     code: "COSM1006",
-    nameGr: "Συνέργεια Διατροφής & Κοσμητολογίας σε Δερματολογικές Παθήσεις",
+    nameGr: "Συνέργεια Διατροφής και Κοσμητολογίας στις Δερματολογικές Παθήσεις",
     nameEn: "Synergy of Nutrition and Cosmetology in Dermatological Conditions",
     description:
       "Η σχέση διατροφής και δέρματος: κλινικές μορφές & παθοφυσιολογία ακμής, ατοπικής δερματίτιδας και ψωρίασης σε συσχέτιση με τη διατροφή, και δερματοπάθειες από ελλειμματική διατροφή.",
@@ -332,7 +332,7 @@ export const courses: Course[] = [
   },
   {
     code: "COSM1007",
-    nameGr: "Καινοτόμα Καλλυντικά & Προϊόντα Φυσικής Προέλευσης",
+    nameGr: "Καινοτόμα Καλλυντικά και Καλλυντικά Προϊόντα Φυσικής Προέλευσης",
     nameEn: "Innovative Cosmetics and Natural-Origin Products",
     description:
       "Καινοτόμα δραστικά συστατικά (πεπτίδια, αντιγηραντικά, λευκαντικά), νανοσυστατικά & συστήματα εγκλεισμού, φυτικά βλαστοκύτταρα και η αρχή της βιωσιμότητας στην κοσμητολογία.",
@@ -369,7 +369,7 @@ export const courses: Course[] = [
   },
   {
     code: "COSM1008",
-    nameGr: "Παρασκευή Καλλυντικών & Στοιχεία Νομοθεσίας",
+    nameGr: "Παρασκευή Καλλυντικών και Στοιχεία Νομοθεσίας",
     nameEn: "Cosmetics Preparation and Elements of Legislation",
     description:
       "Το ρυθμιστικό πλαίσιο των καλλυντικών: ο Ευρωπαϊκός Κανονισμός 1223/2009, οι έννοιες REACH/ECHA/GMP/SCCS, ο ρόλος του υπεύθυνου προσώπου και του ΕΟΦ, και η διαδικασία σχεδιασμού–διάθεσης προϊόντος.",
@@ -408,8 +408,8 @@ export const courses: Course[] = [
   /* ── Β' Εξάμηνο — Διαφοροποίηση Ειδίκευσης ──────────────────────────── */
   {
     code: "COSM1009",
-    nameGr: "Ποιοτικός Έλεγχος Καλλυντικών – Μέθοδοι Ενόργανης Ανάλυσης",
-    nameEn: "Quality Control of Cosmetics – Instrumental Analysis Methods",
+    nameGr: "Ποιοτικός Έλεγχος Καλλυντικών Προϊόντων – Μέθοδοι Ενόργανης Ανάλυσης στην Κοσμητολογία",
+    nameEn: "Quality Control of Cosmetic Products – Instrumental Analysis Methods in Cosmetology",
     description:
       "Μέθοδοι ενόργανης ανάλυσης για τον ποιοτικό έλεγχο καλλυντικών: φασματοφωτομετρία (UV-Vis, IR), φασματοσκοπία μάζας & NMR, χρωματογραφία (TLC, HPLC, GC) και περίθλαση ακτίνων Χ, με εργαστηριακές ασκήσεις.",
     semester: 2,

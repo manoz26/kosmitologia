@@ -28,7 +28,8 @@ import { library, type LibraryKey } from "@/data/photos";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./lib/primitives";
 
-const PHOTO: Record<string, LibraryKey> = {
+/* One photo per direction; /programma «Πέντε μονοπάτια» uses the same ones. */
+export const CAREER_PHOTO: Record<string, LibraryKey> = {
   rnd: "pipeta",
   industry: "mpoukalia",
   health: "therapeia",
@@ -40,7 +41,7 @@ function Photos({ active, className }: { active: number; className?: string }) {
   return (
     <div className={cn("relative overflow-hidden bg-night", className)}>
       {careerPaths.map((c, i) => {
-        const p = library[PHOTO[c.id]];
+        const p = library[CAREER_PHOTO[c.id]];
         return (
           <Image
             key={c.id}
