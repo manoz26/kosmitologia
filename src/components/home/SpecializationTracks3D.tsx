@@ -226,16 +226,46 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
   const meta = course.stream === "core" ? null : specMeta(course.stream);
   const accent = meta?.accent ?? CORE_ACCENT;
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  /* The parent passes a new arrow on every render; keep the latest one so the
+     effect below runs once per opening (focus must not jump back). */
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  /* Esc closes; focus moves into the card, Tab stays inside it, and on close
+     it returns to the course that opened it (Βήμα 9, keyboard). */
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onCloseRef.current();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const items = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      opener?.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
     <motion.div
@@ -245,9 +275,10 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
     >
-      <div className="absolute inset-0 bg-ihu-green-dark/30 backdrop-blur-sm" onClick={onClose} />
+      <div aria-hidden className="absolute inset-0 bg-ihu-green-dark/30 backdrop-blur-sm" onClick={onClose} />
 
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={course.nameGr}
@@ -260,11 +291,13 @@ function CourseModal({ course, onClose }: { course: Course; onClose: () => void 
         {/* header band */}
         <div className="relative shrink-0 bg-night px-5 pb-5 pt-5 md:px-6">
           <button
+            ref={closeRef}
+            type="button"
             onClick={onClose}
             aria-label="Κλείσιμο"
             className="absolute right-3.5 top-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-md text-night-ink transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-lime"
           >
-            <X size={18} />
+            <X size={18} aria-hidden />
           </button>
           <p className="pr-10 text-label font-normal text-night-ink/75">
             {[course.code, SEM_LABEL[course.semester], `${course.ects} ECTS`, course.type].join(" · ")}

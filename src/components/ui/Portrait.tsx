@@ -40,7 +40,7 @@ export function Portrait({
     <span
       aria-hidden
       className={cn(
-        "flex shrink-0 items-center justify-center bg-lachani-soft font-heading font-semibold tracking-[0.04em] text-ihu-green-dark",
+        "flex shrink-0 items-center justify-center bg-lachani-soft font-heading font-bold tracking-[0.04em] text-ihu-green-dark",
         className,
       )}
       style={{ width: side, height: side, fontSize: Math.round(side * 0.3) }}

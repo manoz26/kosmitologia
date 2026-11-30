@@ -414,7 +414,7 @@ function ProgressRail({
           <button
             key={stage.id}
             onClick={() => onSelect(i)}
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 p-1.5 focus:outline-none"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 p-1.5 rounded-full focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ihu-green-dark"
             style={{ left: `${(i / (STAGE_COUNT - 1)) * 100}%` }}
             aria-label={`Μετάβαση στο ${stage.title}`}
           >
@@ -436,7 +436,7 @@ function ProgressRail({
           <button
             key={stage.id}
             onClick={() => onSelect(i)}
-            className="absolute -left-1.5 -translate-y-1/2 focus:outline-none"
+            className="absolute -left-1.5 -translate-y-1/2 rounded-full focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ihu-green-dark"
             style={{ top: `${(i / (STAGE_COUNT - 1)) * 100}%` }}
             aria-label={`Μετάβαση στο ${stage.title}`}
           >
@@ -470,7 +470,7 @@ function ProgressRail({
 function StageCounter({ activeIndex, accent }: { activeIndex: number; accent: string }) {
   const stage = journeyStages[activeIndex];
   return (
-    <div className="pointer-events-none flex items-end gap-2">
+    <div aria-hidden className="pointer-events-none flex items-end gap-2">
       <AnimatePresence mode="popLayout">
         <motion.span
           key={stage.id}

@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 const [out, title, ...rest] = process.argv.slice(2);
 const groups = [[]];
-for (const a of rest) a === "--" ? groups.push([]) : groups[groups.length - 1].push(a);
+for (const a of rest) { if (a === "--") groups.push([]); else groups[groups.length - 1].push(a); }
 const items = groups.filter((g) => g.length).map(([file, caption = ""]) => ({ file, caption }));
 
 const W = Number(process.env.WIDTH || 900);

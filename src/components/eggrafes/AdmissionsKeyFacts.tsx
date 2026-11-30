@@ -9,16 +9,16 @@
    Secretariat's phone and email in the last third. Dates come ONLY from
    announcements.ts.
 
-   The state is known only in the browser (useAdmissionsStatus is null on the
-   server), so the server renders the dates and the browser swaps to «θα
-   ανακοινωθούν» once it knows the call has closed. «Προσθήκη στο ημερολόγιο»
+   The page passes the state at build time (eggrafes/page.tsx), so the
+   server already renders it; the browser swaps only if the state changed
+   since the build (Βήμα 9: no layout shift). «Προσθήκη στο ημερολόγιο»
    appears only while the deadline is still ahead.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
 import { CalendarPlus, Download, Mail, Phone } from "lucide-react";
 
-import { cycleLabel, latestAdmissions as call } from "@/data/announcements";
+import { cycleLabel, latestAdmissions as call, type AdmissionsStatus } from "@/data/announcements";
 import {
   admissionsRule,
   contact,
@@ -67,8 +67,8 @@ function downloadDeadlineIcs() {
 const linkClass =
   "inline-block py-1 font-semibold text-text-primary underline decoration-ihu-green-dark/35 underline-offset-4 hover:decoration-ihu-green-dark";
 
-export function KeyFactsLight() {
-  const status = useAdmissionsStatus();
+export function KeyFactsLight({ buildStatus = null }: { buildStatus?: AdmissionsStatus | null }) {
+  const status = useAdmissionsStatus(buildStatus);
   const range = windowLabel();
   const closed = !call || status === "closed";
   const deadlineAhead = !!call && status !== null && status !== "closed";

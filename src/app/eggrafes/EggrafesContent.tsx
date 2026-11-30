@@ -20,11 +20,12 @@ import { ScrollBackdrop } from "@/components/home/ScrollBackdrop";
 import { DownloadsSection } from "@/components/home/DownloadsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { KeyFactsLight } from "@/components/eggrafes/AdmissionsKeyFacts";
+import type { AdmissionsStatus } from "@/data/announcements";
 import { DocumentChecklist } from "@/components/eggrafes/DocumentChecklist";
 
-export function EggrafesContent() {
+export function EggrafesContent({ buildStatus }: { buildStatus: AdmissionsStatus | null }) {
   return (
-    <main className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
       {/* Same still λαχανί canvas as the home page */}
       <ScrollBackdrop />
 
@@ -36,7 +37,7 @@ export function EggrafesContent() {
       />
 
       {/* Βήμα 6, «3»: when, the form and the Secretariat, on the first phone screen */}
-      <KeyFactsLight />
+      <KeyFactsLight buildStatus={buildStatus} />
 
       {/* Βήμα 6, «3»: the checklist — the page's signature */}
       <DocumentChecklist />
@@ -47,6 +48,6 @@ export function EggrafesContent() {
         <FaqSection />
         <DownloadsSection />
       </LachaniSurface>
-    </main>
+    </div>
   );
 }

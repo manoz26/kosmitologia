@@ -93,7 +93,7 @@ export function CareerIndex() {
                   <span
                     className={cn(
                       "font-display text-[clamp(1.75rem,3vw,3rem)] font-light leading-[1.1] transition-colors duration-300 md:col-span-7",
-                      i === active ? "text-text-primary" : "text-text-primary/50",
+                      i === active ? "text-text-primary" : "text-text-primary/60",
                     )}
                   >
                     {c.title}

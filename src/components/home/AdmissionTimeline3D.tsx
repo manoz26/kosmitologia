@@ -10,7 +10,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 import { formatEuro, program } from "@/data/program";
 import { admissionSteps, evaluationCriteria, otherCriteria } from "./lib/data";
@@ -20,14 +20,16 @@ function Timeline() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  /* Reduced motion: the rail is simply full (Βήμα 9). */
+  const reduced = useReducedMotion();
 
   return (
     <div ref={ref} className="relative">
       {/* rail */}
       <div className="absolute bottom-2 left-[27px] top-2 w-0.5 bg-ihu-green-dark/15 md:left-[31px]" aria-hidden />
       <motion.div
-        className="absolute left-[27px] top-2 w-0.5 origin-top bg-ihu-green-dark motion-reduce:!scale-y-100 md:left-[31px]"
-        style={{ scaleY: fill, height: "calc(100% - 1rem)" }}
+        className="absolute left-[27px] top-2 w-0.5 origin-top bg-ihu-green-dark md:left-[31px]"
+        style={{ scaleY: reduced ? 1 : fill, height: "calc(100% - 1rem)" }}
         aria-hidden
       />
 

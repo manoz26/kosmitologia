@@ -12,7 +12,7 @@ import "./globals.css";
 // One face for the whole site — Open Sans (variable, 300–800) ships full Greek
 // glyphs (proper ω/ώ). `--font-heading` is aliased to it in globals.css.
 const openSans = Open_Sans({
-  subsets: ["latin", "latin-ext", "greek", "greek-ext"],
+  subsets: ["latin", "greek"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -21,7 +21,7 @@ const openSans = Open_Sans({
 // 27/11/2026 — chosen by eye from Noto Serif Display / GFS Didot / Literata).
 // Exposed as the `font-display` utility (globals.css).
 const literata = Literata({
-  subsets: ["latin", "latin-ext", "greek", "greek-ext"],
+  subsets: ["latin", "greek"],
   variable: "--font-literata",
   display: "swap",
 });
@@ -99,9 +99,17 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
+        <a
+          href="#periexomeno"
+          className="sr-only z-[100] bg-night px-4 py-3 text-sm font-semibold text-night-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Μετάβαση στο περιεχόμενο
+        </a>
         <PerfLite />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="periexomeno" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
         <Footer />
         <Analytics />
         <SpeedInsights />

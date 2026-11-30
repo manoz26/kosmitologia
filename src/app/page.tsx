@@ -40,7 +40,7 @@ import { PhotoBand } from "@/components/ui/PhotoSlot";
 /* The hero title's face (Βήμα 3): Noto Serif Display Light, full Greek. Loaded
    on the home page only, so no other page downloads it. */
 const heroFont = Noto_Serif_Display({
-  subsets: ["greek", "greek-ext", "latin"],
+  subsets: ["greek", "latin"],
   weight: "300",
   variable: "--font-hero",
   display: "swap",

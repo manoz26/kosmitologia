@@ -143,7 +143,7 @@ export function PhotoSlot({
             alt={photo.alt}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={priority}
             className="object-cover"
             style={{ objectPosition: ("focus" in spec && spec.focus) || photo.focus || "50% 50%" }}
           />

@@ -50,7 +50,7 @@ export function ZigZag({
         {children}
       </div>
       {aside && side !== "full" && (
-        <aside
+        <div
           className={cn(
             "min-w-0 lg:row-start-1",
             right ? "lg:col-start-1" : "lg:col-start-3",
@@ -58,7 +58,7 @@ export function ZigZag({
           )}
         >
           {aside}
-        </aside>
+        </div>
       )}
     </div>
   );

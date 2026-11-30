@@ -10,14 +10,14 @@ import {
 const noopSubscribe = () => () => {};
 
 /* Κατάσταση της πιο πρόσφατης πρόσκλησης (upcoming/open/closed). Στο server
-   render και στο hydration επιστρέφει null, ώστε μια σελίδα που χτίστηκε πριν
+   render και στο hydration επιστρέφει το buildStatus (αλλιώς null), ώστε μια σελίδα που χτίστηκε πριν
    αλλάξει η κατάσταση να μη δώσει hydration mismatch. Η σωστή τιμή εμφανίζεται
    αμέσως μετά. null και όταν δεν υπάρχει καμία πρόσκληση. */
-export function useAdmissionsStatus(): AdmissionsStatus | null {
+export function useAdmissionsStatus(buildStatus: AdmissionsStatus | null = null): AdmissionsStatus | null {
   return useSyncExternalStore(
     noopSubscribe,
     () => (latestAdmissions ? admissionsStatus(latestAdmissions.admissions, new Date()) : null),
-    () => null,
+    () => buildStatus,
   );
 }
 

@@ -75,7 +75,7 @@ export function Navbar() {
               fill
               sizes="224px"
               className="object-contain object-left"
-              priority
+              loading="eager"
             />
           </div>
         </Link>
