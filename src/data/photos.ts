@@ -280,10 +280,10 @@ export const photos = {
     slot: 23, photo: "eisodos",
     label: "Φωτογραφία εισόδου", hint: "Οριζόντια 4:3, τουλάχιστον 1200 × 900 px",
   },
-  /* Every page — thin strip above the footer */
+  /* Every page — behind the footer (Βήμα 8) */
   footer: {
     slot: 24, photo: "thermi-soyroypo",
-    label: "Λεπτή φωτογραφία υποσέλιδου", hint: "Πανοραμική, τουλάχιστον 2400 × 600 px",
+    label: "Φωτογραφία υποσέλιδου", hint: "Πανοραμική, τουλάχιστον 2400 × 900 px",
   },
   /* 404 */
   notFound: {

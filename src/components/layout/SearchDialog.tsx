@@ -22,23 +22,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  BookOpen,
-  Briefcase,
-  CircleHelp,
-  CornerDownLeft,
-  ExternalLink,
-  FileDown,
-  Hash,
-  LayoutGrid,
-  Mail,
-  Megaphone,
-  Search,
-  SearchX,
-  User,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { CornerDownLeft, ExternalLink, Search, X } from "lucide-react";
 
 import { contact } from "@/data/program";
 import {
@@ -51,19 +35,6 @@ import {
   type SearchKind,
 } from "@/lib/site-search";
 import { announceHashTarget } from "@/lib/use-hash-target";
-import { cn } from "@/lib/utils";
-
-const KIND_ICON: Record<SearchKind, LucideIcon> = {
-  page: LayoutGrid,
-  section: Hash,
-  course: BookOpen,
-  person: User,
-  news: Megaphone,
-  faq: CircleHelp,
-  document: FileDown,
-  career: Briefcase,
-  contact: Mail,
-};
 
 /* Results that land on a small card get a short highlight there. */
 const FLASH: ReadonlySet<SearchKind> = new Set<SearchKind>(["person", "news", "faq"]);
@@ -258,13 +229,11 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto mt-3 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-3xl bg-white/95 shadow-[0_40px_120px_-30px_rgba(31,45,10,0.6)] ring-1 ring-ihu-green-dark/10 backdrop-blur-xl sm:mt-[9vh] sm:max-h-[min(78dvh,640px)]"
+            className="relative mx-auto mt-3 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-md border-t-2 border-ihu-green-dark bg-white shadow-[0_30px_90px_-30px_rgba(31,45,10,0.5)] sm:mt-[9vh] sm:max-h-[min(78dvh,640px)]"
           >
-            <div aria-hidden className="h-1 w-full shrink-0 bg-gradient-to-r from-lachani-bright via-ihu-green to-ihu-green-dark" />
-
             {/* the field */}
             <div className="flex shrink-0 items-center gap-3 border-b border-ihu-green-dark/10 px-4 py-3 sm:px-5">
-              <Search size={20} className="shrink-0 text-ihu-green" />
+              <Search size={20} className="shrink-0 text-ihu-green-dark" />
               <input
                 ref={inputRef}
                 autoFocus
@@ -293,7 +262,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                     inputRef.current?.focus();
                   }}
                   aria-label="Καθαρισμός"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-secondary transition-colors hover:bg-lachani-mist hover:text-ihu-green-dark"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-lachani-mist hover:text-ihu-green-dark"
                 >
                   <X size={16} />
                 </button>
@@ -301,7 +270,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
               <button
                 type="button"
                 onClick={onClose}
-                className="shrink-0 rounded-full px-2 py-1 text-xs font-semibold text-ihu-green-dark transition-colors hover:bg-lachani-mist sm:px-1"
+                className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-ihu-green-dark transition-colors hover:bg-lachani-mist sm:px-1"
               >
                 <span className="sm:hidden">Κλείσιμο</span>
                 <span className="hidden sm:inline-flex">
@@ -322,7 +291,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                     <div key={g.key} role="group" aria-labelledby={`${uid}-g-${g.key}`} className="pb-1">
                       <p
                         id={`${uid}-g-${g.key}`}
-                        className="px-3 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ihu-green"
+                        className="px-3 pb-1.5 pt-3 text-label font-semibold text-ihu-green-dark"
                       >
                         {g.label}
                       </p>
@@ -330,27 +299,16 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                         index += 1;
                         const i = index;
                         const on = i === active;
-                        const RowIcon = KIND_ICON[row.entry.kind];
                         const body = (
                           <>
                             {on && (
                               <motion.span
                                 layoutId={`${uid}-active`}
                                 aria-hidden
-                                className="absolute inset-0 rounded-2xl bg-lachani-mist ring-1 ring-ihu-green/25"
+                                className="absolute inset-0 rounded-md bg-lachani-mist"
                                 transition={{ type: "spring", stiffness: 520, damping: 42 }}
                               />
                             )}
-                            <span
-                              className={cn(
-                                "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-sm ring-1 transition-colors",
-                                on
-                                  ? "bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white ring-transparent"
-                                  : "bg-white text-ihu-green-dark ring-ihu-green-dark/10",
-                              )}
-                            >
-                              <RowIcon size={16} />
-                            </span>
                             <span className="relative min-w-0 flex-1">
                               <span className="block truncate text-sm font-semibold text-text-primary">
                                 <Highlight text={row.entry.title} ranges={row.ranges} />
@@ -379,7 +337,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                             e.preventDefault();
                             go(row.entry);
                           },
-                          className: "relative flex items-center gap-3 rounded-2xl px-3 py-2.5 outline-none",
+                          className: "relative flex items-center gap-3 rounded-md px-3 py-2.5 outline-none",
                         };
                         return row.entry.external ? (
                           <a key={row.entry.id} href={row.entry.href} {...common}>
@@ -398,10 +356,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
 
               {typed && rows.length === 0 && (
                 <div className="flex flex-col items-center px-6 py-10 text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lachani-mist text-ihu-green-dark">
-                    <SearchX size={22} />
-                  </span>
-                  <p className="mt-4 font-heading text-base font-bold text-text-primary">
+                  <p className="font-display text-title font-normal text-text-primary">
                     Δεν βρέθηκε κάτι για «{query.trim()}»
                   </p>
                   <p className="mt-1 max-w-sm text-sm text-text-secondary">
@@ -419,8 +374,8 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
 
               {(!typed || rows.length === 0) && (
                 <div className="px-3 pb-3 pt-3">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-ihu-green">Δημοφιλείς αναζητήσεις</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <p className="text-label font-semibold text-ihu-green-dark">Δημοφιλείς αναζητήσεις</p>
+                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                     {SUGGESTIONS.map((s) => (
                       <button
                         key={s}
@@ -429,7 +384,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                           updateQuery(s);
                           inputRef.current?.focus();
                         }}
-                        className="rounded-full bg-lachani-mist px-3 py-1.5 text-xs font-semibold text-ihu-green-dark ring-1 ring-ihu-green-dark/10 transition-colors hover:bg-lachani-soft"
+                        className="py-1 text-small font-semibold text-ihu-green-dark underline decoration-1 underline-offset-4 transition-colors hover:text-text-primary"
                       >
                         {s}
                       </button>
