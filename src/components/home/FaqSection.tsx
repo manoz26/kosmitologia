@@ -3,19 +3,21 @@
 /* ══════════════════════════════════════════════════════════════════════════
    FaqSection
    ──────────────────────────────────────────────────────────────────────────
-   Frequently asked questions as a glass accordion with smooth height/opacity
-   reveals and a rotating plus/minus affordance. Live data from @/data/faq.
+   Frequently asked questions as a plain list (Βήμα 6): no cards, no green
+   circles — one hairline between questions and a thin «+» that turns into
+   «×» when open. The heading and the way to the Secretariat hold the left
+   four columns (sticky on desktop). Live data from @/data/faq; the questions
+   keep the polite plural (a tone exception).
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, HelpCircle, Mail } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useHashTarget } from "@/lib/use-hash-target";
 import { faqItems } from "@/data/faq";
-import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
+import { ArrowLink, SectionHeading } from "./lib/primitives";
 
 function FaqRow({
   id,
@@ -31,31 +33,38 @@ function FaqRow({
   onToggle: () => void;
 }) {
   return (
-    <div id={id} className={cn("overflow-hidden rounded-2xl glass-lachani transition-colors", open && "ring-1 ring-ihu-green/30")}>
-      <button
-        onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-        aria-expanded={open}
-      >
-        <span className="font-heading text-[15px] font-bold text-text-primary">{question}</span>
-        <span
-          className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow transition-transform duration-300",
-            open ? "rotate-45 bg-ihu-green-dark" : "bg-ihu-green",
-          )}
+    <div id={id} className="scroll-mt-28 border-b border-ihu-green-dark/15">
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex min-h-11 w-full items-start justify-between gap-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
         >
-          <Plus size={16} />
-        </span>
-      </button>
+          <span className="font-display text-[1.2rem] leading-snug text-text-primary sm:text-[1.35rem]">{question}</span>
+          <Plus
+            aria-hidden
+            size={22}
+            strokeWidth={1.5}
+            className={cn(
+              "mt-1 shrink-0 text-ihu-green-dark transition-transform duration-300 motion-reduce:transition-none",
+              open && "rotate-45",
+            )}
+          />
+        </button>
+      </h3>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
+            id={`${id}-answer`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
           >
-            <p className="px-5 pb-5 text-sm leading-relaxed text-text-secondary">{answer}</p>
+            <p className="max-w-2xl pb-6 pr-10 text-body text-text-secondary">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -73,52 +82,37 @@ export function FaqSection() {
   });
 
   return (
-    <section id="faq" className="relative w-full overflow-hidden py-24 md:py-32">
-      {/* The heading and the way to the Secretariat hold the left four
-          columns (sticky on desktop); the questions run down the right eight. */}
+    <section id="faq" className="relative w-full py-16 md:py-24">
       <div className="section-container relative z-10 grid gap-10 px-4 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
               align="left"
               label="Συχνές ερωτήσεις"
-              labelIcon="lightbulb"
-              title="Ό,τι χρειάζεται"
-              highlight="να ξέρετε"
+              title="Ό,τι χρειάζεται να ξέρετε"
               description="Από τη διάρκεια και τα δίδακτρα μέχρι τα δικαιολογητικά και τη διαδικασία επιλογής."
             />
 
-            <Reveal delay={0.1}>
-              <div className="mt-8 edge-top glass-lachani-deep p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white shadow-lg">
-                    <HelpCircle size={20} />
-                  </span>
-                  <p className="font-heading font-bold text-text-primary">Έχετε άλλη ερώτηση;</p>
-                </div>
-                <p className="mt-3 text-sm text-text-secondary">Η Γραμματεία του ΠΜΣ είναι στη διάθεσή σας.</p>
-                <Link
-                  href="/epikoinonia"
-                  className={buttonClass({ className: "mt-5" })}
-                >
-                  <Mail size={16} /> Επικοινωνία
-                </Link>
-              </div>
-            </Reveal>
+            <div className="mt-8">
+              <p className="font-display text-title text-text-primary">Έχετε άλλη ερώτηση;</p>
+              <p className="mt-2 text-small text-text-secondary">Η Γραμματεία του ΠΜΣ είναι στη διάθεσή σας.</p>
+              <ArrowLink href="/epikoinonia" className="mt-4">
+                Επικοινωνία
+              </ArrowLink>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-8">
+        <div className="border-t border-ihu-green-dark/15 lg:col-span-8">
           {faqItems.map((item, i) => (
-            <Reveal key={item.question} delay={Math.min(i, 6) * 0.04} direction="up">
-              <FaqRow
-                id={`faq-${i}`}
-                question={item.question}
-                answer={item.answer}
-                open={open === i}
-                onToggle={() => setOpen((cur) => (cur === i ? null : i))}
-              />
-            </Reveal>
+            <FaqRow
+              key={item.question}
+              id={`faq-${i}`}
+              question={item.question}
+              answer={item.answer}
+              open={open === i}
+              onToggle={() => setOpen((cur) => (cur === i ? null : i))}
+            />
           ))}
         </div>
       </div>

@@ -16,7 +16,7 @@
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 
-import { formatEuro, officialDocuments, program, requiredDocuments } from "@/data/program";
+import { formatEuro, officialDocuments, program, requiredDocuments, submission } from "@/data/program";
 import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
 import { ZigZag } from "./lib/ZigZag";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
@@ -31,7 +31,7 @@ const steps = [
   },
   {
     title: "Υποβολή αίτησης",
-    text: "Στη Γραμματεία του ΠΜΣ, μέσα στις ημερομηνίες που ανακοινώνει η Γραμματεία για κάθε κύκλο.",
+    text: `${submission.short.value}, μέσα στις ημερομηνίες που ανακοινώνει η Γραμματεία για κάθε κύκλο.`,
   },
   {
     title: "Αξιολόγηση & συνέντευξη",

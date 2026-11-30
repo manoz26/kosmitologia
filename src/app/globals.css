@@ -845,3 +845,38 @@ html.perf-lite .glass-lachani-deep {
     transition: none;
   }
 }
+
+/* ── Print: «Εκτύπωση λίστας» on /eggrafes (Βήμα 6) ─────────────────────────
+   Only the document checklist goes on paper: no menu, header photo,
+   backgrounds, 3D or footer. The boxes keep their fill (ticked = dark). */
+@media print {
+  body:has(.checklist-print) {
+    background: #fff !important;
+  }
+  body:has(.checklist-print) > :not(main),
+  main:has(> .checklist-print) > :not(.checklist-print) {
+    display: none !important;
+  }
+  .checklist-print {
+    padding: 0 !important;
+  }
+  .checklist-print .section-container {
+    max-width: none;
+    padding: 0 !important;
+  }
+  .checklist-print .rule-card {
+    break-inside: auto;
+  }
+  .checklist-print li {
+    break-inside: avoid;
+  }
+  .checklist-print label {
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+  }
+  .checklist-print,
+  .checklist-print * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

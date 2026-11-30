@@ -68,7 +68,7 @@ await send("Emulation.setEmulatedMedia", {
 });
 
 for (const p of paths) {
-  const name = (p === "/" ? "arxiki" : p.replace(/^\//, "").replace(/\//g, "-")) + `-${width}`;
+  const name = (p === "/" ? "arxiki" : p.replace(/^\//, "").replace(/[/?=&#]/g, "-")) + `-${width}`;
   const loaded = new Promise((r) => {
     const l = (m) => m.method === "Page.loadEventFired" && r();
     listeners.push(l);

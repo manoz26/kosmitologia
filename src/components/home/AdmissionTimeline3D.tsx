@@ -1,56 +1,51 @@
 "use client";
 
 /* ══════════════════════════════════════════════════════════════════════════
-   AdmissionTimeline3D
+   AdmissionTimeline3D — /eggrafes
    ──────────────────────────────────────────────────────────────────────────
-   The path to admission as a scroll-linked vertical 3D timeline (a glowing
-   rail fills as you scroll past each step) beside a glass panel of evaluation
-   criteria with animated weight bars and the key facts.
+   The path to admission as a scroll-linked vertical timeline (the rail fills
+   as the steps pass) beside the selection criteria as a plain table.
+   Βήμα 6: no glass cards and no weight bars; «Χωρίς γραπτές εξετάσεις»
+   instead of «0 Εξετάσεις». Every sentence comes from the Οδηγός Σπουδών.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
-import Link from "next/link";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { ArrowRight, FileText } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 import { formatEuro, program } from "@/data/program";
 import { admissionSteps, evaluationCriteria, otherCriteria } from "./lib/data";
-import { Reveal, SectionHeading, buttonClass } from "./lib/primitives";
+import { Reveal, SectionHeading } from "./lib/primitives";
 
 function Timeline() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
-  const fill = useSpring(useTransform(scrollYProgress, [0, 1], [0, 1]), {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   return (
     <div ref={ref} className="relative">
       {/* rail */}
-      <div className="absolute left-[27px] top-2 bottom-2 w-1 rounded-full bg-ihu-green-dark/12 md:left-[31px]" aria-hidden />
+      <div className="absolute bottom-2 left-[27px] top-2 w-0.5 bg-ihu-green-dark/15 md:left-[31px]" aria-hidden />
       <motion.div
-        className="absolute left-[27px] top-2 w-1 origin-top rounded-full bg-gradient-to-b from-ihu-green-light to-ihu-green-dark md:left-[31px]"
+        className="absolute left-[27px] top-2 w-0.5 origin-top bg-ihu-green-dark motion-reduce:!scale-y-100 md:left-[31px]"
         style={{ scaleY: fill, height: "calc(100% - 1rem)" }}
         aria-hidden
       />
 
-      <ol className="space-y-7">
+      <ol className="space-y-8 md:space-y-10">
         {admissionSteps.map((step, i) => (
-          <Reveal as="li" key={step.index} delay={i * 0.05} direction="right" className="relative flex gap-5">
-            <div className="relative z-10 shrink-0">
-              {/* Βήμα 3: the step number on the rail, in a plain square — no icon tile, no badge */}
-              <span
-                aria-hidden
-                className="flex h-14 w-14 items-center justify-center bg-ihu-green-dark font-display text-title font-light text-white md:h-16 md:w-16"
-              >
-                {Number(step.index)}
-              </span>
-            </div>
-            <div className="flex-1 rounded-2xl glass-lachani p-5">
-              <h3 className="font-heading text-base font-bold text-text-primary">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.description}</p>
+          <Reveal as="li" key={step.index} delay={i * 0.05} direction="right" className="relative flex gap-5 md:gap-7">
+            <span
+              aria-hidden
+              className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center bg-ihu-green-dark font-display text-title font-light text-white md:h-16 md:w-16"
+            >
+              {Number(step.index)}
+            </span>
+            <div className="pt-1 md:pt-2">
+              <h3 className="font-display text-title text-text-primary">
+                <span className="sr-only">Βήμα {Number(step.index)}: </span>
+                {step.title}
+              </h3>
+              <p className="mt-1.5 max-w-xl text-small text-text-secondary">{step.description}</p>
             </div>
           </Reveal>
         ))}
@@ -59,88 +54,79 @@ function Timeline() {
   );
 }
 
-function CriteriaPanel() {
+/** The selection criteria as a plain table (Οδηγός σ.8; 10/20/10 confirmed). */
+function CriteriaTable() {
   return (
-    <div className="edge-top glass-lachani-deep p-7 md:p-8">
-      <h3 className="font-heading text-xl font-bold text-text-primary">Κριτήρια Αξιολόγησης</h3>
-      <p className="mt-1.5 text-sm text-text-secondary">
-        Χωρίς γραπτές εξετάσεις — αξιολόγηση φακέλου υποψηφιότητας με μόρια.
+    <div className="rule-card pt-5">
+      <h3 className="font-display text-title text-text-primary">Κριτήρια επιλογής</h3>
+      <p className="mt-1.5 text-small text-text-secondary">
+        Χωρίς γραπτές εξετάσεις: ο φάκελος μοριοδοτείται με αλγόριθμο της Συντονιστικής Επιτροπής.
       </p>
 
-      <div className="mt-6 space-y-4">
-        {evaluationCriteria.map((c, i) => (
-          <div key={c.label}>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-text-primary">{c.label}</span>
-              <span className="font-heading font-bold text-ihu-green-dark">{c.weight}%</span>
-            </div>
-            <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-ihu-green-dark/10">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-ihu-green-light to-ihu-green-dark"
-                initial={{ width: 0 }}
-                whileInView={{ width: `${c.weight}%` }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+      <table className="mt-5 w-full border-collapse text-small">
+        <caption className="sr-only">Κριτήρια επιλογής και βάρος τους</caption>
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">Κριτήριο</th>
+            <th scope="col">Βάρος</th>
+          </tr>
+        </thead>
+        <tbody>
+          {evaluationCriteria.map((c) => (
+            <tr key={c.label} className="border-b border-ihu-green-dark/12">
+              <th scope="row" className="py-3 pr-4 text-left font-normal text-text-primary">
+                {c.label}
+              </th>
+              <td className="py-3 text-right font-display text-title font-light tabular-nums text-text-primary">
+                {c.weight}%
+              </td>
+            </tr>
+          ))}
+          {otherCriteria.map((label) => (
+            <tr key={label} className="border-b border-ihu-green-dark/12 last:border-0">
+              <th scope="row" className="py-3 pr-4 text-left font-normal text-text-primary">
+                {label}
+              </th>
+              <td className="py-3 text-right text-label text-text-secondary">συνεκτιμάται</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      <p className="mt-6 text-small text-text-secondary">
-        <span className="font-semibold text-text-primary">Συνεκτιμώνται επίσης:</span> {otherCriteria.join(", ")}.
-      </p>
-
-      <div className="mt-7 grid grid-cols-3 gap-3 border-t border-ihu-green-dark/10 pt-6 text-center">
-        {[
-          { value: formatEuro(program.tuition.value), label: "Δίδακτρα" },
-          { value: String(program.intake.value), label: "Εισακτέοι" },
-          { value: "0", label: "Εξετάσεις" },
-        ].map((f) => (
-          <div key={f.label}>
-            <p className="font-heading text-2xl font-extrabold text-ihu-green-dark">{f.value}</p>
-            <p className="mt-0.5 text-label text-text-secondary">{f.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/eggrafes"
-          className={buttonClass({ className: "w-auto flex-1 justify-center" })}
-        >
-          Υποβολή αίτησης
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-        </Link>
-        <a
-          href="/aitisi.docx"
-          className={buttonClass({ kind: "secondary", className: "w-auto flex-1 justify-center" })}
-        >
-          <FileText size={16} /> Έντυπο αίτησης
-        </a>
-      </div>
+      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
+        <div>
+          <dt className="text-label text-text-secondary">Δίδακτρα</dt>
+          <dd className="mt-1 font-display text-title font-light text-text-primary">{formatEuro(program.tuition.value)}</dd>
+        </div>
+        <div>
+          <dt className="text-label text-text-secondary">Εισακτέοι</dt>
+          <dd className="mt-1 font-display text-title font-light text-text-primary">{program.intake.value}</dd>
+        </div>
+        <div className="col-span-2">
+          <dt className="text-label text-text-secondary">Εξετάσεις</dt>
+          <dd className="mt-1 font-display text-title font-light text-text-primary">Χωρίς γραπτές</dd>
+        </div>
+      </dl>
     </div>
   );
 }
 
 export function AdmissionTimeline3D() {
   return (
-    <section id="admission" className="relative w-full overflow-hidden py-24 md:py-32">
+    <section id="admission" className="relative w-full overflow-hidden py-16 md:py-24">
       <div className="section-container relative z-10 px-4">
         <SectionHeading
-          label="Εισαγωγή"
-          title="Πέντε βήματα προς την εγγραφή"
-          description="Από την πρόσκληση εκδήλωσης ενδιαφέροντος μέχρι την έναρξη των μαθημάτων — μια ξεκάθαρη, χωρίς εξετάσεις διαδικασία."
+          label="Η διαδικασία"
+          title="Από την πρόσκληση στην εγγραφή"
+          description="Πέντε βήματα, χωρίς γραπτές εξετάσεις."
         />
 
-        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10 [perspective:1400px]">
+        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <Timeline />
           </div>
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <Reveal direction="left">
-              <CriteriaPanel />
-            </Reveal>
+            <CriteriaTable />
           </div>
         </div>
       </div>

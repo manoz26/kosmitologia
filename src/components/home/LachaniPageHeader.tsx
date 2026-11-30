@@ -14,6 +14,7 @@
    Server component; the photo is a client island.
    ══════════════════════════════════════════════════════════════════════════ */
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -27,6 +28,8 @@ export function LachaniPageHeader({
   intro,
   photo,
   photoCaption,
+  compact = false,
+  children,
 }: {
   eyebrow?: string;
   title: string;
@@ -36,10 +39,14 @@ export function LachaniPageHeader({
   photo?: PhotoKey;
   /** Overrides the library photo's caption. */
   photoCaption?: string;
+  /** A shorter photo, so what follows shows on the first phone screen. */
+  compact?: boolean;
+  /** Extra content on the photo, under the title (white type). */
+  children?: ReactNode;
 }) {
   const pageName = [title, highlight].filter(Boolean).join(" ");
   if (photo && (photoOf(photo) || showEmptySlots)) {
-    return <PhotoHeader {...{ eyebrow, pageName, intro, photo, photoCaption }} />;
+    return <PhotoHeader {...{ eyebrow, pageName, intro, photo, photoCaption, compact, children }} />;
   }
   return (
     <header className="section-container px-4 pb-12 pt-32 md:pb-16 md:pt-36">
@@ -97,32 +104,42 @@ function PhotoHeader({
   intro,
   photo,
   photoCaption,
+  compact,
+  children,
 }: {
   eyebrow?: string;
   pageName: string;
   intro?: string;
   photo: PhotoKey;
   photoCaption?: string;
+  compact?: boolean;
+  children?: ReactNode;
 }) {
   const caption = photoCaption ?? photoOf(photo)?.caption;
   return (
-    <header className="relative mb-12 md:mb-16">
+    <header className={compact ? "relative" : "relative mb-12 md:mb-16"}>
       <PhotoSlot
         photo={photo}
         priority
         drift={false}
         sizes="100vw"
         contained
-        className="h-[min(88svh,920px)] min-h-[560px] w-full"
+        className={
+          compact
+            ? "h-[38svh] min-h-[290px] w-full md:h-[min(64svh,720px)] md:min-h-[480px]"
+            : children
+              ? "min-h-[min(100svh,980px)] w-full"
+              : "h-[min(88svh,920px)] min-h-[560px] w-full"
+        }
       >
         {/* An even darkening for contrast, deeper toward the title. */}
         <div aria-hidden className="absolute inset-0 bg-[#141c0c]/45" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#141c0c]/70 to-transparent" />
         <div className="absolute inset-0 flex flex-col">
-          <div className="section-container w-full px-4 pt-32 md:pt-36">
+          <div className={compact || children ? "section-container w-full px-4 pt-24 md:pt-36" : "section-container w-full px-4 pt-32 md:pt-36"}>
             <Crumbs pageName={pageName} light />
           </div>
-          <div className="section-container mt-auto w-full px-4 pb-10 md:pb-14">
+          <div className={compact ? "section-container mt-auto w-full px-4 pb-5 md:pb-14" : "section-container mt-auto w-full px-4 pb-10 md:pb-14"}>
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
               <h1 className="font-display text-[2.75rem] font-light leading-[1.02] tracking-[-0.01em] text-white sm:text-6xl lg:col-span-8 lg:text-display">
                 {pageName}
@@ -130,11 +147,16 @@ function PhotoHeader({
               {(eyebrow || intro) && (
                 <div className="lg:col-span-4 lg:pb-3">
                   {eyebrow && <p className="text-sm font-semibold text-[#cfe38a]">{eyebrow}</p>}
-                  {intro && <p className="mt-3 text-base leading-relaxed text-white/90 md:text-lg">{intro}</p>}
+                  {intro && (
+                    <p className={compact ? "mt-3 hidden text-base leading-relaxed text-white/90 md:block md:text-lg" : "mt-3 text-base leading-relaxed text-white/90 md:text-lg"}>
+                      {intro}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
-            {caption && <p className="mt-8 text-xs text-white/75">{caption}</p>}
+            {children}
+            {caption && <p className={compact ? "mt-4 text-xs text-white/75 md:mt-8" : "mt-8 text-xs text-white/75"}>{caption}</p>}
           </div>
         </div>
       </PhotoSlot>

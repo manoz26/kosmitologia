@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Clock, Bus, TrainFront, Car } from "lucide-react";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { contactInfo } from "@/data/navigation";
-import { contact } from "@/data/program";
+import { contact, submission } from "@/data/program";
 import { GlassCard } from "@/components/ui/GlassCard";
 
 const contactCards = [
@@ -74,7 +74,7 @@ export function ContactSection() {
               Αποστολή αίτησης με email
             </h3>
             <p className="text-xs text-text-secondary leading-relaxed">
-              Δίνεται η δυνατότητα στους ενδιαφερόμενους να στείλουν σε ηλεκτρονική μορφή μέσω email την αίτηση και τα απαραίτητα δικαιολογητικά, με την απαίτηση να τα προσκομίσουν σε έντυπη μορφή μετά την αποδοχή τους και σε κάθε περίπτωση πριν την ολοκλήρωση της εγγραφής τους στο ΠΜΣ.
+              {submission.full.value}
             </p>
             <div className="mt-3 flex flex-col gap-1">
               {[contact.email.value, contact.emailAlt.value].map((email) => (
