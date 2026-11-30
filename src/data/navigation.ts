@@ -1,4 +1,4 @@
-import { contact, program, telHref } from "./program";
+import { contact, telHref } from "./program";
 
 export interface NavItem {
   label: string;
@@ -54,16 +54,3 @@ export const footerGroups: NavGroup[] = [
   },
 ];
 
-export const contactInfo = {
-  email: contact.email.value,
-  phone1: contact.phone.value,
-  fax: contact.fax.value,
-  address: contact.office.value,
-  building: contact.building.value,
-  university: program.university.value,
-  campus: contact.campus.value,
-  postalCode: contact.postalCode.value,
-  /* Google's keyless embed, pinned on the Department's building (it used to
-     point at Αμφιθέα, 18 χλμ. away). */
-  mapEmbedUrl: `https://maps.google.com/maps?q=${program.location.value.lat},${program.location.value.lng}&z=16&hl=el&output=embed`,
-};

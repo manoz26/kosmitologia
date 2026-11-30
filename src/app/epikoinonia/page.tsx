@@ -7,7 +7,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export const metadata: Metadata = {
   title: "Επικοινωνία",
   description:
-    "Στοιχεία επικοινωνίας Γραμματείας ΠΜΣ Κοσμητολογία — τηλέφωνο, email, διεύθυνση, ωράριο και χάρτης.",
+    "Στοιχεία επικοινωνίας Γραμματείας ΠΜΣ Κοσμητολογία — τηλέφωνο, email, διεύθυνση και οδηγίες πρόσβασης.",
   alternates: { canonical: "/epikoinonia" },
 };
 
@@ -20,7 +20,7 @@ export default function EpikoinoniaPage() {
         <LachaniPageHeader
           eyebrow="Γραμματεία ΠΜΣ"
           title="Επικοινωνία"
-          intro="Τηλέφωνο, email, διεύθυνση και ωράριο της Γραμματείας, με οδηγίες πρόσβασης στην Πανεπιστημιούπολη."
+          intro="Τηλέφωνο, email και διεύθυνση της Γραμματείας, με οδηγίες πρόσβασης στην Πανεπιστημιούπολη Σίνδου."
           photo="epikoinoniaHeader"
         />
 

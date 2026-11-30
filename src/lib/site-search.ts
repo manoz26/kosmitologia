@@ -189,7 +189,7 @@ function buildEntries(): SearchEntry[] {
     },
     { id: "p-eisagogi", kind: "page", title: "Εισαγωγή", hint: "Αιτήσεις, δικαιολογητικά, κριτήρια, δίδακτρα", href: "/eggrafes", keywords: "εγγραφές αιτήσεις υποβολή αίτησης προθεσμία" },
     { id: "p-tmima", kind: "page", title: "Το Τμήμα", hint: "Ταυτότητα, ιστορία, διδάσκοντες, εργαστήρια, πανεπιστημιούπολη", href: "/sxetika", keywords: "σχετικά ίδρυμα ιστορία ΔΙΠΑΕ" },
-    { id: "p-epikoinonia", kind: "page", title: "Επικοινωνία", hint: "Γραμματεία, τηλέφωνο, email, χάρτης", href: "/epikoinonia", keywords: "γραμματεία τηλέφωνο email διεύθυνση χάρτης ωράριο" },
+    { id: "p-epikoinonia", kind: "page", title: "Επικοινωνία", hint: "Γραμματεία, τηλέφωνο, email, χάρτης", href: "/epikoinonia", keywords: "γραμματεία τηλέφωνο email διεύθυνση χάρτης οδηγίες πρόσβαση λεωφορείο" },
     { id: "p-nea", kind: "page", title: "Νέα & ανακοινώσεις", hint: "Όλες οι ανακοινώσεις του ΠΜΣ", href: "/nea", keywords: "ειδήσεις εκδηλώσεις" },
   ];
 
