@@ -7,11 +7,11 @@
    from /programma; /didaskotes redirects here too, see next.config.ts).
    Each section says something the others don't:
 
-     • IdentitySection ...... the Department & the University
-     • HistoryMilestones3D .. 1985 → 2021–22, from the study guide
+     • IdentitySection ...... the Department & the University, and its four
+                              dates 1985 → 2021–22 (study guide; Βήμα 7)
      • FacultyDirectory ..... who teaches (#didaskontes)
-     • BeforeAfterSkin ...... the science — interactive 3D molecule
-     • JourneyRing3D ........ ingredient → product, the 5 stages (moved from home)
+     • JourneyRing3D ........ ingredient → product, the 5 stages — the page's one
+                              big 3D (Βήμα 7; the molecule section left the page)
      • LabShowcase3D ........ the labs (#ergastiria)
      • CampusMap3D .......... where — a real satellite map that flies in to the campus
      • (photos) ............. the Σίνδος campus, a mosaic under the map
@@ -23,9 +23,7 @@ import { Metadata } from "next";
 import { ScrollBackdrop } from "@/components/home/ScrollBackdrop";
 import { LachaniPageHeader } from "@/components/home/LachaniPageHeader";
 import { IdentitySection } from "@/components/home/IdentitySection";
-import { HistoryMilestones3D } from "@/components/home/HistoryMilestones3D";
 import { FacultyDirectory } from "@/components/home/FacultyDirectory";
-import { BeforeAfterSkin } from "@/components/home/BeforeAfterSkin";
 import { JourneyRing3D } from "@/components/home/JourneyRing3D";
 import { LabShowcase3D } from "@/components/home/LabShowcase3D";
 import { CampusMap3D } from "@/components/home/CampusMap3D";
@@ -55,9 +53,7 @@ export default function SxetikaPage() {
         />
 
         <IdentitySection />
-        <HistoryMilestones3D />
         <FacultyDirectory />
-        <BeforeAfterSkin />
         <JourneyRing3D />
         <LabShowcase3D />
         <CampusMap3D />

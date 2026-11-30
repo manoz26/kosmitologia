@@ -269,10 +269,8 @@ function buildEntries(): SearchEntry[] {
       keywords: "απόφοιτοι εργασία δουλειά καριέρα εργοδότες κλάδοι",
     },
     { id: "s-minima", kind: "section", title: "Μήνυμα του Διευθυντή", hint: directorMessage.signedBy.name, href: "/#minima", keywords: "διευθυντής" },
-    { id: "s-tautotita", kind: "section", title: "Το Τμήμα και το Ίδρυμα", hint: program.department.value, href: "/sxetika#about", keywords: "τμήμα ίδρυμα πανεπιστήμιο" },
-    { id: "s-orosima", kind: "section", title: "Ορόσημα διαδρομής", hint: "Το Τμήμα · η ιστορία του", href: "/sxetika#milestones", keywords: "ιστορία" },
-    { id: "s-epistimi", kind: "section", title: "Η διαφορά που κάνει η γνώση", hint: "Το Τμήμα · η επιστήμη πίσω από κάθε προϊόν", href: "/sxetika#epistimi", keywords: "επιστήμη" },
-    { id: "s-journey", kind: "section", title: "Από το συστατικό στο προϊόν", hint: "Το Τμήμα · το ταξίδι ενός καλλυντικού", href: "/sxetika#journey", keywords: "ταξίδι καλλυντικού" },
+    { id: "s-tautotita", kind: "section", title: "Το Τμήμα και το Ίδρυμα", hint: program.department.value, href: "/sxetika#about", keywords: "τμήμα ίδρυμα πανεπιστήμιο ιστορία ορόσημα 1985 2019" },
+    { id: "s-journey", kind: "section", title: "Από το συστατικό στο προϊόν", hint: "Το Τμήμα · το ταξίδι ενός καλλυντικού", href: "/sxetika#journey", keywords: "ταξίδι καλλυντικού επιστήμη" },
     { id: "s-ergastiria", kind: "section", title: "Εργαστήρια του Τμήματος", hint: "Παρασκευή, ενόργανη ανάλυση, αξιολόγηση δέρματος", href: "/sxetika#ergastiria", keywords: "εργαστήριο υποδομές" },
     {
       id: "s-campus",
