@@ -5,15 +5,15 @@
    Αλλαγή 1). It absorbs the old /ergastiria page, which now redirects to
    #ergastiria, and — since 07/10/2026 — the teachers (#didaskontes, moved
    from /programma; /didaskotes redirects here too, see next.config.ts).
-   Each section says something the others don't:
+   Each section says something the others don't (order chosen in Βήμα 7):
 
      • IdentitySection ...... the Department & the University, and its four
                               dates 1985 → 2021–22 (study guide; Βήμα 7)
-     • FacultyDirectory ..... who teaches (#didaskontes)
      • JourneyRing3D ........ ingredient → product, the 5 stages — the page's one
                               big 3D (Βήμα 7; the molecule section left the page)
      • LabsSection .......... the labs and life in the programme, one big photo
                               + the four lab spaces (#ergastiria; Βήμα 7)
+     • FacultyDirectory ..... who teaches (#didaskontes)
      • CampusMap3D .......... «Η Σίνδος»: the satellite map that flies in from
                               Greece, four campus photos and the facts (#campus)
    ══════════════════════════════════════════════════════════════════════════ */
@@ -50,9 +50,9 @@ export default function SxetikaPage() {
         />
 
         <IdentitySection />
-        <FacultyDirectory />
         <JourneyRing3D />
         <LabsSection />
+        <FacultyDirectory />
         <CampusMap3D />
       </div>
     </div>

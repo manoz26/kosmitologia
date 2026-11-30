@@ -7,6 +7,10 @@ export interface FacultyMember {
   /** Portrait under public/ (made by npm run photos). Small originals:
       never show it larger than half its pixel size. */
   photo?: { src: string; size: number };
+  /** ORCID iD, e.g. "0000-0002-1825-0097". Empty until the client sends it (Βήμα 7). */
+  orcid?: string;
+  /** Full Google Scholar profile URL. Empty until the client sends it. */
+  scholar?: string;
 }
 
 export const faculty: FacultyMember[] = [
@@ -44,6 +48,13 @@ export function facultyInstitutionsText(): string {
     search. Built from the email's local part: Latin, unique, stable. */
 export function facultyAnchor(f: Pick<FacultyMember, "email">): string {
   return `didaskon-${f.email.split("@")[0].replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+}
+
+/** The email to show, or null for a personal address (gmail, hotmail,
+    live…): Βήμα 7 (30/11/2026), the Μάνος chose to hide those until the
+    client confirms they may be published (docs/email-pros-pelati.md). */
+export function publicEmail(f: Pick<FacultyMember, "email">): string | null {
+  return /@(gmail|googlemail|hotmail|live|outlook|yahoo)./i.test(f.email) ? null : f.email;
 }
 
 /** The portrait of a teacher, by email (committee entries carry only the email). */

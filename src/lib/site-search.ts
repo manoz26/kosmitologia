@@ -18,7 +18,7 @@
 import { announcements, cycleLabel, formatPublished, latestAdmissions } from "@/data/announcements";
 import { careerPaths } from "@/data/careers";
 import { courses, specializations, type Course } from "@/data/courses";
-import { faculty, facultyAnchor, facultyInstitutionsText } from "@/data/faculty";
+import { faculty, facultyAnchor, facultyInstitutionsText, publicEmail } from "@/data/faculty";
 import { faqItems } from "@/data/faq";
 import {
   committee,
@@ -299,7 +299,7 @@ function buildEntries(): SearchEntry[] {
       title: f.name,
       hint: [role, f.role, f.institution].filter(Boolean).join(" · "),
       href: `/sxetika#${facultyAnchor(f)}`,
-      keywords: `${f.email} καθηγητής καθηγήτρια διδάσκων διδάσκουσα`,
+      keywords: `${publicEmail(f) ?? ""} καθηγητής καθηγήτρια διδάσκων διδάσκουσα`,
     };
   });
 
