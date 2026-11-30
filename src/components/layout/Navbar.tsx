@@ -12,10 +12,6 @@ import { mainNavItems as navLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { SiteSearch } from "./SiteSearch";
 
-/* Pages whose top is a dark photo or footage: every page (and the 404,
-   Βήμα 8) except the /light drafts under /light/… */
-const isDarkTop = (path: string) => path === "/light" || !path.startsWith("/light/");
-
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -42,12 +38,11 @@ export function Navbar() {
     };
   }, [open]);
 
-  /* The home heroes (/ and /light), and the subpages whose header puts the
-     title on a photo, are dark at the top. While the bar is still
+  /* Every page (and the 404, Βήμα 8) opens on a dark photo or footage. While the bar is still
      transparent on top of them the slate links vanish into the picture, so it
      switches to light-on-dark; the moment it turns into the glass bar it goes
      back to the normal palette. */
-  const overDark = !scrolled && isDarkTop(pathname);
+  const overDark = !scrolled;
   const light = overDark || open;
 
   return (

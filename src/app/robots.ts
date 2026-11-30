@@ -7,9 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      /* Draft "light" variants — noindex'd individually too, but keeping
-         crawlers out entirely avoids duplicate-content signals. */
-      disallow: "/light",
+      /* Temporary option pages (Βήματα 0–9), noindex'd too. */
+      disallow: "/dokimes",
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

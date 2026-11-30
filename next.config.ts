@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       { source: "/didaskotes", destination: "/sxetika#didaskontes", permanent: true },
       { source: "/karieres", destination: "/programma#karieres", permanent: true },
       { source: "/ergastiria", destination: "/sxetika#ergastiria", permanent: true },
+      /* The /light drafts (approved 07/07/2026) became the site itself and
+         were removed in Βήμα 9; old links land on the same page. */
+      { source: "/light", destination: "/", permanent: true },
+      { source: "/light/:path*", destination: "/:path*", permanent: true },
     ];
   },
 };

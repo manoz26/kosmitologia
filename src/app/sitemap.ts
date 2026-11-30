@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/site";
 
-/* The 5 pages of the redesign + /nea. The /light/* drafts are deliberately
-   absent (noindex previews); /didaskotes, /karieres, /ergastiria redirect. */
+/* The 5 pages of the redesign + /nea. /didaskotes, /karieres, /ergastiria
+   redirect. */
 const ROUTES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/programma", priority: 0.9 },

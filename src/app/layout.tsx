@@ -82,8 +82,15 @@ const JSON_LD = {
   telephone: telHref(contact.phone.value).slice(4),
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Αλεξάνδρεια Πανεπιστημιούπολη",
+    postalCode: "57400",
     addressLocality: "Σίνδος, Θεσσαλονίκη",
     addressCountry: "GR",
+  },
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "Διεθνές Πανεπιστήμιο της Ελλάδος",
+    url: "https://www.ihu.gr",
   },
 };
 

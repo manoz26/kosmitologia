@@ -26,13 +26,17 @@ import { IdentitySection } from "@/components/home/IdentitySection";
 import { FacultyDirectory } from "@/components/home/FacultyDirectory";
 import { JourneyRing3D } from "@/components/home/JourneyRing3D";
 import { LabsSection } from "@/components/sections/LabsSection";
+import { pageShare } from "@/lib/site";
 import { CampusMap3D } from "@/components/home/CampusMap3D";
+
+const DESCRIPTION =
+  "Το Τμήμα Επιστημών Διατροφής & Διαιτολογίας του Διεθνούς Πανεπιστημίου της Ελλάδος: ιστορία, διδάσκοντες, εργαστήρια και η Αλεξάνδρεια Πανεπιστημιούπολη στη Σίνδο.";
 
 export const metadata: Metadata = {
   title: "Το Τμήμα",
-  description:
-    "Το Τμήμα Επιστημών Διατροφής & Διαιτολογίας του Διεθνούς Πανεπιστημίου της Ελλάδος: ιστορία, διδάσκοντες, εργαστήρια και η Αλεξάνδρεια Πανεπιστημιούπολη στη Σίνδο.",
+  description: DESCRIPTION,
   alternates: { canonical: "/sxetika" },
+  ...pageShare("Το Τμήμα", DESCRIPTION, "/sxetika"),
 };
 
 export default function SxetikaPage() {

@@ -1,13 +1,17 @@
 import { Metadata } from "next";
 
 import { admissionsStatus, latestAdmissions } from "@/data/announcements";
+import { pageShare } from "@/lib/site";
 import { EggrafesContent } from "./EggrafesContent";
+
+const DESCRIPTION =
+  "Αιτήσεις εισαγωγής στο ΠΜΣ Κοσμητολογία — ημερομηνίες υποβολής, δικαιολογητικά, κριτήρια, δίδακτρα, επίσημα έγγραφα και συχνές ερωτήσεις.";
 
 export const metadata: Metadata = {
   title: "Εισαγωγή",
-  description:
-    "Αιτήσεις εισαγωγής στο ΠΜΣ Κοσμητολογία — ημερομηνίες υποβολής, δικαιολογητικά, κριτήρια, δίδακτρα, επίσημα έγγραφα και συχνές ερωτήσεις.",
+  description: DESCRIPTION,
   alternates: { canonical: "/eggrafes" },
+  ...pageShare("Εισαγωγή", DESCRIPTION, "/eggrafes"),
 };
 
 export default function EggrafesPage() {

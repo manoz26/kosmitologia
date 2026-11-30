@@ -2,13 +2,17 @@ import { Metadata } from "next";
 
 import { ScrollBackdrop } from "@/components/home/ScrollBackdrop";
 import { LachaniPageHeader } from "@/components/home/LachaniPageHeader";
+import { pageShare } from "@/lib/site";
 import { NewsSection } from "@/components/home/NewsSection";
+
+const DESCRIPTION =
+  "Τελευταίες ανακοινώσεις, προκηρύξεις, εκδηλώσεις και νέα του ΠΜΣ Κοσμητολογία.";
 
 export const metadata: Metadata = {
   title: "Νέα & Ανακοινώσεις",
-  description:
-    "Τελευταίες ανακοινώσεις, προκηρύξεις, εκδηλώσεις και νέα του ΠΜΣ Κοσμητολογία.",
+  description: DESCRIPTION,
   alternates: { canonical: "/nea" },
+  ...pageShare("Νέα & Ανακοινώσεις", DESCRIPTION, "/nea"),
 };
 
 export default function NeaPage() {

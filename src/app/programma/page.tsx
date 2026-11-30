@@ -20,19 +20,43 @@ import { ProgramRhythm3D } from "@/components/home/ProgramRhythm3D";
 import { CareerPaths3D } from "@/components/home/CareerPaths3D";
 import { program } from "@/data/program";
 import { library } from "@/data/photos";
+import { SITE_URL, pageShare } from "@/lib/site";
+import { specializations as SPECS } from "@/data/courses";
 import { PhotoBand } from "@/components/ui/PhotoSlot";
 
 const { specializations, courses, ects, semesters } = program;
 
+const DESCRIPTION =
+  `Το πρόγραμμα του ΠΜΣ Κοσμητολογία: ${specializations.value} ειδικεύσεις, ${courses.value} μαθήματα, ${ects.value} ECTS — και οι επαγγελματικές προοπτικές των αποφοίτων.`;
+
 export const metadata: Metadata = {
   title: "Σπουδές",
-  description: `Το πρόγραμμα του ΠΜΣ Κοσμητολογία: ${specializations.value} ειδικεύσεις, ${courses.value} μαθήματα, ${ects.value} ECTS — και οι επαγγελματικές προοπτικές των αποφοίτων.`,
+  description: DESCRIPTION,
   alternates: { canonical: "/programma" },
+  ...pageShare("Σπουδές", DESCRIPTION, "/programma"),
 };
+
+/* Structured data (Βήμα 9): the two specialisations as Courses, verified
+   facts only (names from courses.ts, which follows the Οδηγός Σπουδών). */
+const COURSES_LD = SPECS.map((s) => ({
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: `Ειδίκευση ${s.numeral}: ${s.nameGr}`,
+  alternateName: s.nameEn,
+  description: `Ειδίκευση του Μεταπτυχιακού Προγράμματος Σπουδών «Κοσμητολογία» του Διεθνούς Πανεπιστημίου της Ελλάδος (${ects.value} ECTS συνολικά).`,
+  inLanguage: "el",
+  url: `${SITE_URL}/programma`,
+  provider: {
+    "@type": "EducationalOrganization",
+    name: "ΠΜΣ Κοσμητολογία — Διεθνές Πανεπιστήμιο της Ελλάδος",
+    url: SITE_URL,
+  },
+}));
 
 export default function ProgrammaPage() {
   return (
     <div className="relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(COURSES_LD) }} />
       <ScrollBackdrop />
 
       <div className="relative z-0">

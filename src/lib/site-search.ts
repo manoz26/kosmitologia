@@ -280,6 +280,14 @@ function buildEntries(): SearchEntry[] {
       href: "/sxetika#campus",
       keywords: "τοποθεσία πανεπιστημιούπολη σίνδος θεσσαλονίκη",
     },
+    {
+      id: "s-prosvasi",
+      kind: "section",
+      title: "Πώς θα έρθετε στη Σίνδο",
+      hint: "Επικοινωνία · λεωφορείο, προαστιακός, αυτοκίνητο, χάρτης",
+      href: "/epikoinonia#prosvasi",
+      keywords: "πρόσβαση οδηγίες λεωφορείο 52 προαστιακός τρένο αυτοκίνητο χάρτης διαδρομή",
+    },
   ];
 
   const courseEntries = courses.map<SearchEntry>((c) => ({
