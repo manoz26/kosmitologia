@@ -6,7 +6,7 @@
    through `getIcon` in primitives.tsx.
    ══════════════════════════════════════════════════════════════════════════ */
 
-import { formatNumber, program, submission } from "@/data/program";
+import { program, submission } from "@/data/program";
 
 export type IconKey =
   | "sprout"
@@ -661,23 +661,6 @@ export const partners: string[] = [
   "ΠΑΔΑ",
   "UNIC",
   "ΙΕΚ & ΚΔΒΜ",
-];
-
-/* ────────────────────────────────────────────
-   Campus facts (map section)
-   ──────────────────────────────────────────── */
-
-export interface CampusFact {
-  icon: IconKey;
-  label: string;
-  value: string;
-}
-
-export const campusFacts: CampusFact[] = [
-  { icon: "building", label: "Ίδρυμα", value: program.university.value },
-  { icon: "map-pin", label: "Διεύθυνση", value: "Αλεξάνδρεια Πανεπιστημιούπολη, 57400 Σίνδος" },
-  { icon: "globe", label: "Έκταση", value: `${formatNumber(program.campusArea.value)} στρέμματα ιδιόκτητων εγκαταστάσεων` },
-  { icon: "graduation", label: "Τμήμα", value: "Επιστημών Διατροφής & Διαιτολογίας" },
 ];
 
 /* ────────────────────────────────────────────

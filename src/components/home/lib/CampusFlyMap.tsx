@@ -17,8 +17,9 @@
                    countries, the sea, cities, towns
      • campus .... the campus fence and the Department's building, footprints
                    from OpenStreetMap (ways 179311665 and 372296618)
-   The globe projection gives the "from space" opening with its atmosphere;
-   MapLibre turns it into the flat map by itself as the camera descends. The
+   The flight opens on the whole of Greece (Βήμα 7, 30/11/2026: «να μην
+   ξεκινάει από όλη τη γη, να ξεκινάει από την Ελλάδα») and descends to
+   Σίνδος; the globe projection flattens into the map by itself. The
    landing tiles are prefetched while the visitor is still scrolling, so the
    last seconds of the flight land on sharp imagery.
 
@@ -110,13 +111,12 @@ interface View {
 
 const NO_PADDING: PaddingOptions = { top: 0, bottom: 0, left: 0, right: 0 };
 
-/** From space: the whole globe, turned west of Greece so the flight swings
-    it round. The zoom fits the globe to ~86% of the frame's shorter side —
-    at zoom z MapLibre's globe is 512·2ᶻ px round, a radius of 512·2ᶻ / 2π. */
+/** The opening: all of Greece, mainland and islands, filling the frame.
+    About 10° of longitude (≈ 19.5°–29.5° E) fit the shorter side; at zoom z
+    the world is 512·2ᶻ px wide, so 10° take 512·2ᶻ·10/360 px. */
 function spaceView(w: number, h: number): View {
-  const radius = Math.min(w, h) * 0.43;
-  const zoom = Math.log2((radius * 2 * Math.PI) / 512);
-  return { center: [8, 34], zoom, pitch: 0, bearing: 0, padding: NO_PADDING };
+  const zoom = Math.log2((Math.min(w, h) * 0.95 * 360) / (512 * 10));
+  return { center: [24.2, 38.4], zoom, pitch: 0, bearing: 0, padding: NO_PADDING };
 }
 
 /** The landing: tilted, looking north-east across the campus, with the
@@ -132,7 +132,7 @@ function landingView(w: number): View {
   };
 }
 
-const FLIGHT_MS = 8800;
+const FLIGHT_MS = 6500;
 /** Slow lift-off, long gentle landing. */
 const flightEase = cubicBezier(0.42, 0, 0.1, 1);
 /** After landing the camera keeps turning this far, this slowly. */

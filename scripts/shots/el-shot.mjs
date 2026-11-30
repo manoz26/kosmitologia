@@ -44,7 +44,7 @@ for (let i = 0; i < pairs.length; i += 2) {
   const [out, sel] = [pairs[i], pairs[i + 1]];
   const box = await evaluate(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; e.scrollIntoView({block:'center'}); const b = e.getBoundingClientRect(); return { x: Math.max(0, b.left - ${PAD}), y: b.top + scrollY - ${PAD}, w: Math.min(innerWidth, b.width + 2 * ${PAD}), h: b.height + 2 * ${PAD} }; })()`);
   if (!box) { console.log("missing", sel); continue; }
-  await sleep(900);
+  await sleep(Number(process.env.WAIT || 900));
   const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 88, captureBeyondViewport: true, clip: { x: box.x, y: Math.max(0, box.y), width: box.w, height: box.h, scale: 1 } });
   const { writeFileSync } = await import("node:fs");
   writeFileSync(out, Buffer.from(shot.data, "base64"));

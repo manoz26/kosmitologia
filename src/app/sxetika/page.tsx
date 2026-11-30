@@ -12,10 +12,10 @@
      • FacultyDirectory ..... who teaches (#didaskontes)
      • JourneyRing3D ........ ingredient → product, the 5 stages — the page's one
                               big 3D (Βήμα 7; the molecule section left the page)
-     • LabShowcase3D ........ the labs (#ergastiria)
-     • CampusMap3D .......... where — a real satellite map that flies in to the campus
-     • (photos) ............. the Σίνδος campus, a mosaic under the map
-     • CommunityGallery ..... life in the programme, a mosaic
+     • LabsSection .......... the labs and life in the programme, one big photo
+                              + the four lab spaces (#ergastiria; Βήμα 7)
+     • CampusMap3D .......... «Η Σίνδος»: the satellite map that flies in from
+                              Greece, four campus photos and the facts (#campus)
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { Metadata } from "next";
@@ -25,11 +25,8 @@ import { LachaniPageHeader } from "@/components/home/LachaniPageHeader";
 import { IdentitySection } from "@/components/home/IdentitySection";
 import { FacultyDirectory } from "@/components/home/FacultyDirectory";
 import { JourneyRing3D } from "@/components/home/JourneyRing3D";
-import { LabShowcase3D } from "@/components/home/LabShowcase3D";
+import { LabsSection } from "@/components/sections/LabsSection";
 import { CampusMap3D } from "@/components/home/CampusMap3D";
-import { CommunityGallery } from "@/components/sections/CommunityGallery";
-import { PhotoGallery } from "@/components/ui/PhotoGallery";
-import { galleries } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Το Τμήμα",
@@ -55,15 +52,8 @@ export default function SxetikaPage() {
         <IdentitySection />
         <FacultyDirectory />
         <JourneyRing3D />
-        <LabShowcase3D />
+        <LabsSection />
         <CampusMap3D />
-
-        {/* The Σίνδος campus in four photos, right under the map (Θ15) */}
-        <section aria-label="Φωτογραφίες της Πανεπιστημιούπολης Σίνδου" className="section-container px-4 pb-24 md:pb-32">
-          <PhotoGallery layout="mosaic" photos={galleries.sindos} />
-          <p className="mt-4 text-sm text-text-secondary">Πανεπιστημιούπολη Σίνδου</p>
-        </section>
-        <CommunityGallery />
       </div>
     </div>
   );

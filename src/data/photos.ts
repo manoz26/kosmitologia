@@ -306,8 +306,6 @@ export const photos = {
 export const galleries = {
   /* /sxetika, after the campus map — Θ15 */
   sindos: ["ktirio-gkazon", "dromos", "peyka", "esties"],
-  /* /sxetika, «Η ζωή στο ΠΜΣ» — Θ17/Θ18 */
-  community: ["omada", "foititria-portreto", "dyo-foitites", "ypodochi"],
 } satisfies Record<string, LibraryKey[]>;
 
 export type PhotoKey = keyof typeof photos;
