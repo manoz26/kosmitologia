@@ -229,7 +229,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto mt-3 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-md border-t-2 border-ihu-green-dark bg-white shadow-[0_30px_90px_-30px_rgba(31,45,10,0.5)] sm:mt-[9vh] sm:max-h-[min(78dvh,640px)]"
+            className="relative mx-auto mt-3 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-2xl flex-col overflow-hidden border-t-2 border-ihu-green-dark bg-white shadow-[0_30px_90px_-30px_rgba(31,45,10,0.5)] sm:mt-[9vh] sm:max-h-[min(78dvh,640px)]"
           >
             {/* the field */}
             <div className="flex shrink-0 items-center gap-3 border-b border-ihu-green-dark/10 px-4 py-3 sm:px-5">
