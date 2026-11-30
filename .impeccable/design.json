@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T20:45:47.415Z",
+  "title": "Design System: ΠΜΣ Κοσμητολογία",
+  "extensions": {
+    "colorMeta": {
+      "ihu-green-dark": {
+        "role": "primary",
+        "displayName": "Βαθύ πράσινο ΔΙΠΑΕ",
+        "canonical": "#5F712A",
+        "oklch": "oklch(51.8% 0.099 121.9)",
+        "tonalRamp": [
+          "#090D00",
+          "#202904",
+          "#3B4816",
+          "#59692A",
+          "#798B4B",
+          "#9DAD78",
+          "#C3D0A6",
+          "#E9F3D5"
+        ]
+      },
+      "ihu-green": {
+        "role": "secondary",
+        "displayName": "Πράσινο ΔΙΠΑΕ",
+        "canonical": "#879D42",
+        "oklch": "oklch(65.9% 0.120 121.2)",
+        "tonalRamp": [
+          "#090D00",
+          "#212901",
+          "#3B4901",
+          "#586A12",
+          "#788C3B",
+          "#9CAE6D",
+          "#C2D19D",
+          "#E9F4CF"
+        ]
+      },
+      "ihu-green-light": {
+        "role": "secondary",
+        "displayName": "Ανοιχτό πράσινο",
+        "canonical": "#A5BA5F",
+        "oklch": "oklch(75.3% 0.120 120.1)",
+        "tonalRamp": [
+          "#090D00",
+          "#212900",
+          "#3C4800",
+          "#596A11",
+          "#7A8C3A",
+          "#9DAE6C",
+          "#C3D09D",
+          "#EAF4CF"
+        ]
+      },
+      "hero-lime": {
+        "role": "primary",
+        "displayName": "Λάιμ",
+        "canonical": "#CFE38A",
+        "oklch": "oklch(88.1% 0.115 119.2)",
+        "tonalRamp": [
+          "#0A0D00",
+          "#222900",
+          "#3D4803",
+          "#5B6916",
+          "#7B8B3C",
+          "#9FAD6E",
+          "#C4D09E",
+          "#EAF4CF"
+        ]
+      },
+      "ihu-blue": {
+        "role": "tertiary",
+        "displayName": "Μπλε ΔΙΠΑΕ",
+        "canonical": "#2A427F",
+        "oklch": "oklch(39.4% 0.107 265.6)",
+        "tonalRamp": [
+          "#040A1E",
+          "#162343",
+          "#2D406D",
+          "#465F99",
+          "#6681BE",
+          "#8DA4D8",
+          "#B6C9F3",
+          "#E7EFFF"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Φόντο σελίδας",
+        "canonical": "#F2F6E6",
+        "oklch": "oklch(96.6% 0.021 118.2)",
+        "tonalRamp": [
+          "#0B0C08",
+          "#24261F",
+          "#41433A",
+          "#606356",
+          "#818477",
+          "#A4A79B",
+          "#C8CAC1",
+          "#EEEFE9"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Ελιά (νυχτερινό πράσινο)",
+        "canonical": "#232A17",
+        "oklch": "oklch(27.2% 0.035 125.1)",
+        "tonalRamp": [
+          "#0A0C06",
+          "#23271C",
+          "#3F4536",
+          "#5D6551",
+          "#7E8671",
+          "#A1A897",
+          "#C6CCBE",
+          "#ECF0E6"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Κρεμ (γράμματα στο νυχτερινό)",
+        "canonical": "#EEF2DF",
+        "oklch": "oklch(95.3% 0.025 116.5)",
+        "tonalRamp": [
+          "#0B0C07",
+          "#24261E",
+          "#414338",
+          "#606354",
+          "#818475",
+          "#A4A799",
+          "#C8CBC0",
+          "#EEEFE7"
+        ]
+      },
+      "lachani-soft": {
+        "role": "neutral",
+        "displayName": "Απαλό λαχανί",
+        "canonical": "#E4EEC8",
+        "oklch": "oklch(93.2% 0.051 119.4)",
+        "tonalRamp": [
+          "#0A0C04",
+          "#232716",
+          "#3F452E",
+          "#5E6547",
+          "#7F8767",
+          "#A2A98E",
+          "#C6CCB7",
+          "#ECF1E1"
+        ]
+      },
+      "lachani-mist": {
+        "role": "neutral",
+        "displayName": "Ομίχλη λαχανί",
+        "canonical": "#F1F6E4",
+        "oklch": "oklch(96.5% 0.024 119.5)",
+        "tonalRamp": [
+          "#0B0C07",
+          "#24261E",
+          "#414439",
+          "#5F6355",
+          "#808476",
+          "#A3A79A",
+          "#C8CBC0",
+          "#EDF0E8"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Λευκό",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Κείμενο",
+        "canonical": "#1E293B",
+        "oklch": "oklch(27.9% 0.037 260.0)",
+        "tonalRamp": [
+          "#080B12",
+          "#1F2530",
+          "#394251",
+          "#566275",
+          "#778397",
+          "#9BA6B7",
+          "#C1CAD8",
+          "#E8EFF9"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Δευτερεύον κείμενο",
+        "canonical": "#475569",
+        "oklch": "oklch(44.6% 0.037 257.3)",
+        "tonalRamp": [
+          "#070B12",
+          "#1E2630",
+          "#394351",
+          "#556275",
+          "#768397",
+          "#9AA6B7",
+          "#C0CAD8",
+          "#E8EFF9"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Αχνό κείμενο",
+        "canonical": "#94A3B8",
+        "oklch": "oklch(71.1% 0.035 256.8)",
+        "tonalRamp": [
+          "#070B11",
+          "#1F262F",
+          "#394350",
+          "#566274",
+          "#768396",
+          "#9BA6B6",
+          "#C1CAD7",
+          "#E8EFF9"
+        ]
+      },
+      "border-soft": {
+        "role": "neutral",
+        "displayName": "Γραμμή",
+        "canonical": "#E2E8F0",
+        "oklch": "oklch(92.9% 0.013 255.5)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#232529",
+          "#3F4247",
+          "#5D6268",
+          "#7E8389",
+          "#A1A5AB",
+          "#C6C9CE",
+          "#ECEFF2"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Γυάλινη μπάρα",
+        "canonical": "#F1F5F9",
+        "oklch": "oklch(96.8% 0.007 247.9)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242527",
+          "#404245",
+          "#5E6265",
+          "#7F8386",
+          "#A2A5A8",
+          "#C7C9CC",
+          "#EDEFF0"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Γραμμή γυάλινης μπάρας",
+        "canonical": "#0F172A",
+        "oklch": "oklch(20.8% 0.040 265.8)",
+        "tonalRamp": [
+          "#080B12",
+          "#202531",
+          "#3A4252",
+          "#576177",
+          "#788299",
+          "#9CA5B9",
+          "#C2C9D9",
+          "#E9EFFA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Μόνο ο τίτλος της πρώτης οθόνης της αρχικής (Noto Serif Display 300, λευκός). Στο κινητό 2.3rem, από 640px 3.75rem, από 768px 6.6rem."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Τίτλος σελίδας στο LachaniPageHeader. Στο κινητό 2.75rem, από 640px 3.75rem, από 1024px 4.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Τίτλος ενότητας (SectionHeading). Στο κινητό 2.4rem, από 768px 3rem, από 1024px 3.4rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Υπότιτλοι: κομμάτια ενότητας, βήματα, εξάμηνα, δικαιολογητικά (Literata 400)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Κείμενα, έως περίπου 65 χαρακτήρες ανά γραμμή."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Δευτερεύον κείμενο, κουμπιά, σύνδεσμοι, υποσέλιδο."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ετικέτες πάνω από τίτλους, ημερομηνίες, κωδικοί, StatusTag. Σε πεζά, ποτέ μικρότερο."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-glass",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.05)",
+        "purpose": "Η γυάλινη μπάρα του μενού μετά το scroll (μαζί με backdrop-filter: blur(16px))."
+      },
+      {
+        "name": "search-panel",
+        "value": "0 30px 90px -30px rgba(31, 45, 10, 0.5)",
+        "purpose": "Το παράθυρο αναζήτησης πάνω από σκοτεινό θολό πέπλο."
+      },
+      {
+        "name": "map-flag",
+        "value": "0 18px 40px -16px rgba(0, 0, 0, 0.6)",
+        "purpose": "Η κάρτα-σημαία πάνω από τον δορυφορικό χάρτη."
+      },
+      {
+        "name": "title-on-photo",
+        "value": "drop-shadow(0 2px 30px rgba(0, 0, 0, 0.35))",
+        "purpose": "Ο λευκός τίτλος της πρώτης οθόνης πάνω στο βίντεο."
+      },
+      {
+        "name": "nav-link-on-photo",
+        "value": "drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55))",
+        "purpose": "Οι λευκοί σύνδεσμοι του διάφανου μενού πάνω στη φωτογραφία."
+      },
+      {
+        "name": "search-flash",
+        "value": "0 0 0 3px rgba(165, 186, 95, 0.95), 0 0 0 12px rgba(200, 226, 94, 0.35)",
+        "purpose": "Η στιγμιαία λάιμ λάμψη (2.4s) εκεί που προσγειώνεται η αναζήτηση."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Οι είσοδοι (Reveal 0.6s, 36px από κάτω), η γραμμή των τίτλων (0.6s μπάρα, 1.1s γραμμή), η σημαία του χάρτη."
+      },
+      {
+        "name": "nav-transition",
+        "value": "300ms",
+        "purpose": "Η αλλαγή του μενού από διάφανο σε γυάλινο."
+      },
+      {
+        "name": "photo-drift",
+        "value": "6%",
+        "purpose": "Η ήπια κίνηση των φωτογραφιών με το scroll· όχι σε αφή ή reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid #2A427F; outline-offset: 2px",
+      "purpose": "Εστίαση πληκτρολογίου σε κουμπιά, FAQ, αρχεία, γραμμές λίστας. Skip link «Μετάβαση στο περιεχόμενο» σε κάθε σελίδα."
+    }
+  },
+  "components": [
+    {
+      "name": "Κύριο κουμπί",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Η κύρια ενέργεια μιας ενότητας σε φωτεινό φόντο (buttonClass).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Δικαιολογητικά και αίτηση <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border-radius: 7.5px; padding: 12px 24px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: #5F712A; color: #FFFFFF; border: none; } .ds-btn-primary:hover { background: #1E293B; } .ds-btn-primary svg { transition: transform 150ms; } .ds-btn-primary:hover svg { transform: translateX(2px); } .ds-btn-primary:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Δεύτερο κουμπί",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Δευτερεύουσα ενέργεια: λεπτό πράσινο περίγραμμα, χωρίς γέμισμα (σχεδόν).",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Οδηγός σπουδών</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border-radius: 7.5px; padding: 12px 24px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: rgba(255,255,255,0.6); color: #5F712A; border: 1px solid rgba(95,113,42,0.35); } .ds-btn-secondary:hover { border-color: #5F712A; } .ds-btn-secondary:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Κουμπιά σε νυχτερινό πράσινο",
+      "kind": "button",
+      "refersTo": "button-on-night",
+      "description": "Λάιμ κύριο και κρεμ δεύτερο πάνω σε νυχτερινό μπλοκ.",
+      "html": "<div class=\"ds-night-btns\"><a class=\"ds-btn-night\" href=\"#\">Δικαιολογητικά και αίτηση <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><a class=\"ds-btn-night-ghost\" href=\"#\">Η ανακοίνωση</a></div>",
+      "css": ".ds-night-btns { display: flex; flex-wrap: wrap; gap: 12px; background: #232A17; padding: 28px; } .ds-btn-night { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border-radius: 7.5px; padding: 12px 24px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: #CFE38A; color: #232A17; border: none; } .ds-btn-night:hover { background: #EEF2DF; } .ds-btn-night svg { transition: transform 150ms; } .ds-btn-night:hover svg { transform: translateX(2px); } .ds-btn-night-ghost { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border-radius: 7.5px; padding: 12px 24px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; background: transparent; color: #EEF2DF; border: 1px solid rgba(238,242,223,0.4); } .ds-btn-night-ghost:hover { border-color: #EEF2DF; } .ds-btn-night:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; } .ds-btn-night-ghost:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Σύνδεσμος με βελάκι",
+      "kind": "custom",
+      "refersTo": "arrow-link",
+      "description": "Το «όλα» μιας ενότητας: υπογραμμισμένο κείμενο, χωρίς κουτί.",
+      "html": "<a class=\"ds-arrow-link\" href=\"#\">Όλες οι ανακοινώσεις <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-arrow-link { display: inline-flex; align-items: center; gap: 8px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; color: #5F712A; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color 150ms; } .ds-arrow-link:hover { color: #1E293B; } .ds-arrow-link svg { transition: transform 150ms; } .ds-arrow-link:hover svg { transform: translateX(2px); } .ds-arrow-link:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ετικέτα κατάστασης",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "Η μόνη ετικέτα του site: μόνο για κατάσταση αιτήσεων, κοφτό γεμάτο ορθογώνιο.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-status\">Ανοιχτές</span><span class=\"ds-status ds-status--night\">Έκλεισαν</span></div>",
+      "css": ".ds-tags { display: flex; gap: 16px; align-items: center; } .ds-status { display: inline-block; background: #5F712A; color: #FFFFFF; padding: 4px 10px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1; border-radius: 0; } .ds-tags__night { background: #232A17; padding: 12px; } .ds-status--night { background: #CFE38A; color: #232A17; }"
+    },
+    {
+      "name": "Rule card",
+      "kind": "card",
+      "refersTo": "rule-card",
+      "description": "Η μία «κάρτα»: κανένα κουτί, μόνο 2px βαθύ πράσινο από πάνω και αέρας.",
+      "html": "<div class=\"ds-rule-card\"><p class=\"ds-rule-card__label\">Εξάμηνο Α΄</p><h3 class=\"ds-rule-card__title\">Κοινός κορμός</h3><p class=\"ds-rule-card__text\">Τέσσερα μαθήματα για όλους, πριν από την επιλογή ειδίκευσης.</p></div>",
+      "css": ".ds-rule-card { border-top: 2px solid #5F712A; padding-top: 1.5rem; max-width: 22rem; font-family: 'Open Sans', system-ui, sans-serif; } .ds-rule-card__label { margin: 0; font-size: 0.875rem; line-height: 1.4; font-weight: 600; color: #5F712A; } .ds-rule-card__title { margin: 8px 0 0; font-family: Literata, Georgia, serif; font-size: 1.75rem; line-height: 1.2; font-weight: 400; color: #1E293B; } .ds-rule-card__text { margin: 10px 0 0; font-size: 1.0625rem; line-height: 1.65; color: #475569; }"
+    },
+    {
+      "name": "Νυχτερινό μπλοκ",
+      "kind": "card",
+      "refersTo": "night-block",
+      "description": "Ένα από τα λίγα σκούρα μπλοκ: κάρτα αιτήσεων με κατάσταση, μεγάλη ημερομηνία και λάιμ κουμπί.",
+      "html": "<article class=\"ds-night\"><div class=\"ds-night__top\"><span class=\"ds-night__label\">Αιτήσεις, κύκλος 2026–27</span><span class=\"ds-night__tag\">Ανοιχτές</span></div><h3 class=\"ds-night__date\">20 Αυγ – 15 Σεπ 2026</h3><p class=\"ds-night__note\">Ενδεικτικό κείμενο ανακοίνωσης της Γραμματείας.</p><a class=\"ds-night__btn\" href=\"#\">Δικαιολογητικά και αίτηση <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></article>",
+      "css": ".ds-night { background: #232A17; color: #EEF2DF; padding: 40px; font-family: 'Open Sans', system-ui, sans-serif; max-width: 34rem; } .ds-night__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; } .ds-night__label { font-size: 0.875rem; font-weight: 600; color: #CFE38A; } .ds-night__tag { margin-left: auto; background: #CFE38A; color: #232A17; padding: 4px 10px; font-size: 0.875rem; font-weight: 600; line-height: 1; } .ds-night__date { margin: 28px 0 0; font-family: Literata, Georgia, serif; font-weight: 300; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-night__note { margin: 20px 0 0; font-size: 0.9375rem; line-height: 1.55; color: rgba(238,242,223,0.75); } .ds-night__btn { display: inline-flex; align-items: center; gap: 8px; width: fit-content; border-radius: 7.5px; padding: 12px 24px; font-family: 'Open Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; margin-top: 32px; background: #CFE38A; color: #232A17; } .ds-night__btn:hover { background: #EEF2DF; } .ds-night__btn:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Μενού",
+      "kind": "nav",
+      "refersTo": "navbar-scrolled",
+      "description": "Το μενού μετά το scroll: γυάλινη ανοιχτή μπάρα, σκούρα κάτω γραμμή 2px, ενεργός σύνδεσμος υπογραμμισμένος σε βαθύ πράσινο.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav__logo\">ΔΙΠΑΕ Κοσμητολογία</span><nav class=\"ds-nav__links\"><a href=\"#\" class=\"ds-nav__link is-active\">Αρχική</a><a href=\"#\" class=\"ds-nav__link\">Σπουδές</a><a href=\"#\" class=\"ds-nav__link\">Εισαγωγή</a><a href=\"#\" class=\"ds-nav__link\">Το Τμήμα</a></nav><a href=\"#\" class=\"ds-nav__cta\">Υποβολή αίτησης</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 24px; background: rgba(241,245,249,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 2px solid #0F172A; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: 'Open Sans', system-ui, sans-serif; } .ds-nav__logo { font-weight: 700; color: #2A427F; } .ds-nav__links { display: flex; gap: 24px; } .ds-nav__link { position: relative; font-size: 0.875rem; font-weight: 500; color: #475569; text-decoration: none; transition: color 150ms; } .ds-nav__link:hover, .ds-nav__link.is-active { color: #5F712A; } .ds-nav__link.is-active::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #5F712A; } .ds-nav__cta { border-radius: 7.5px; padding: 8px 16px; font-size: 0.9375rem; font-weight: 600; background: #5F712A; color: #FFFFFF; text-decoration: none; transition: background-color 150ms; } .ds-nav__cta:hover { background: #1E293B; } .ds-nav__link:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; } .ds-nav__cta:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Αναζήτηση",
+      "kind": "input",
+      "refersTo": "search-panel",
+      "description": "Το κουμπί-πεδίο του μενού (Ctrl K) και το κοφτό πάνελ με 2px βαθύ πράσινο πάνω.",
+      "html": "<div class=\"ds-search\"><button class=\"ds-search__trigger\" type=\"button\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><span>Αναζήτηση…</span><kbd>Ctrl K</kbd></button><div class=\"ds-search__panel\"><div class=\"ds-search__row\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search__input\" type=\"search\" placeholder=\"Μάθημα, διδάσκων, δικαιολογητικό…\"></div><p class=\"ds-search__group\">Δημοφιλείς αναζητήσεις</p><a class=\"ds-search__hit\" href=\"#\">Δικαιολογητικά</a></div></div>",
+      "css": ".ds-search { display: grid; gap: 16px; font-family: 'Open Sans', system-ui, sans-serif; max-width: 36rem; } .ds-search__trigger { display: flex; align-items: center; gap: 10px; width: 16rem; height: 40px; padding: 0 8px 0 14px; border-radius: 7.5px; border: 1px solid rgba(95,113,42,0.15); background: rgba(255,255,255,0.75); color: #5F712A; cursor: pointer; transition: border-color 150ms, background-color 150ms; } .ds-search__trigger:hover { border-color: rgba(135,157,66,0.5); background: #FFFFFF; } .ds-search__trigger span { flex: 1; text-align: left; font-size: 0.875rem; color: #475569; } .ds-search__trigger kbd { display: inline-flex; align-items: center; height: 24px; padding: 0 6px; border-radius: 7.5px; border: 1px solid rgba(95,113,42,0.15); background: #F1F6E4; font: 600 0.75rem 'Open Sans', system-ui, sans-serif; color: rgba(95,113,42,0.8); } .ds-search__panel { background: #FFFFFF; border-top: 2px solid #5F712A; box-shadow: 0 30px 90px -30px rgba(31,45,10,0.5); } .ds-search__row { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid rgba(95,113,42,0.1); color: #5F712A; } .ds-search__input { flex: 1; height: 40px; border: 0; background: transparent; font: 400 1.125rem 'Open Sans', system-ui, sans-serif; color: #1E293B; outline: none; } .ds-search__input::placeholder { color: #94A3B8; } .ds-search__group { margin: 0; padding: 12px 20px 6px; font-size: 0.875rem; font-weight: 600; color: #5F712A; } .ds-search__hit { display: block; margin: 0 8px 8px; padding: 10px 12px; border-radius: 7.5px; font-size: 0.875rem; font-weight: 600; color: #1E293B; text-decoration: none; } .ds-search__hit:hover, .ds-search__hit:focus-visible { background: #F1F6E4; outline: none; } .ds-search__trigger:focus-visible { outline: 2px solid #2A427F; outline-offset: 2px; }"
+    },
+    {
+      "name": "Τίτλος ενότητας",
+      "kind": "custom",
+      "refersTo": "section-heading",
+      "description": "Η γραμμή με την μπάρα, η ετικέτα και ο τίτλος σε Literata 300, στήσιμο split.",
+      "html": "<div class=\"ds-heading\"><div class=\"ds-heading__rule\"></div><p class=\"ds-heading__label\">Πρόγραμμα σπουδών</p><div class=\"ds-heading__grid\"><h2 class=\"ds-heading__title\">Δύο ειδικεύσεις, ένας κοινός κορμός</h2><p class=\"ds-heading__intro\">Ενδεικτική εισαγωγή της ενότητας, στη γραμμή βάσης του τίτλου.</p></div></div>",
+      "css": ".ds-heading { font-family: 'Open Sans', system-ui, sans-serif; } .ds-heading__rule { position: relative; height: 3px; } .ds-heading__rule::before { content: \"\"; position: absolute; left: 0; right: 0; top: 1px; height: 1px; background: rgba(95,113,42,0.2); } .ds-heading__rule::after { content: \"\"; position: absolute; left: 0; top: 0; width: 48px; height: 3px; background: #5F712A; } .ds-heading__label { margin: 16px 0 0; font-size: 0.875rem; font-weight: 600; color: #5F712A; } .ds-heading__grid { display: grid; grid-template-columns: 7fr 5fr; gap: 20px 40px; align-items: end; margin-top: 24px; } .ds-heading__title { margin: 0; font-family: Literata, Georgia, serif; font-weight: 300; font-size: 2.4rem; line-height: 1.06; letter-spacing: -0.01em; color: #1E293B; } .ds-heading__intro { margin: 0; font-size: 1.0625rem; line-height: 1.65; color: #475569; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "«Επιστήμη με κομψότητα», με το φως του εργαστηρίου",
+    "overview": "Επιλογή του Μάνου (26/11/2026, πίνακας `_shots/vima0-synthima.jpg`): «η 2, αλλά με αρκετές πινελιές της 1». Η επιστήμη παρουσιάζεται σαν premium brand (όπως το seed.com): ήρεμες, πιο σκούρες φωτογραφίες, λεπτά κομψά γράμματα στους τίτλους, λίγο κείμενο, σιγουριά. Οι πινελιές της 1, «Το φωτεινό εργαστήριο»: η πρώτη οθόνη της αρχικής μένει φωτεινή (λευκό μάρμαρο, φως ημέρας, το ποτήρι με το ανοιχτοπράσινο λάδι), το λάιμ μένει ως τόνος, οι φωτεινές φωτογραφίες του εργαστηρίου και ο πολύς αέρας μένουν, και οι σκούρες ενότητες εναλλάσσονται με φωτεινές, ώστε το site να μη γίνει βαρύ. Η αίσθηση έρχεται από αληθινές φωτογραφίες και τυπογραφία, όχι από διακοσμητικά.\n\nΗ αναβάθμιση (Βήματα 0–9, 26–30/11/2026) δεν ήταν ανασχεδιασμός: **προστέθηκαν φωτογραφίες και αφαιρέθηκαν στολίδια**. Η δομή, οι σελίδες και τα 3D έμειναν. Κάθε σελίδα ανοίγει πάνω σε μεγάλη σκουρεμένη φωτογραφία (η αρχική πάνω στο βίντεο), το υποσέλιδο κάθεται πάνω στη φωτογραφία της Θέρμης, και ό,τι ήταν εικονίδιο σε κουτάκι, «χάπι» ή κάρτα με σκιά έγινε απλό κείμενο πάνω σε μια λεπτή πράσινη γραμμή.\n\nΑπορρίφθηκαν ρητά (Μάνος): flat «τετραγωνισμένο» restyle χωρίς 3D (01/10), πλαίσια που ξεχειλώνουν ως την άκρη της οθόνης (06/10), κινούμενα φόντα (10/2026), όλα στο κέντρο (06/10).",
+    "keyCharacteristics": [
+      "Λεπτός, κομψός serif με ελληνικά στους μεγάλους τίτλους (Literata, και Noto Serif Display μόνο στον τίτλο της αρχικής)· Open Sans στο σώμα.",
+      "Λίγα μπλοκ σε βαθύ, σχεδόν μαύρο πράσινο, με ανοιχτά γράμματα και λάιμ τόνο· οι υπόλοιπες ενότητες φωτεινές πάνω στο ακίνητο απαλό λαχανί.",
+      "Αληθινές φωτογραφίες Πανεπιστημίου και εργαστηρίου, κομμένες με κοφτές γωνίες, χωρίς πλαίσιο και σκιά.",
+      "Πολύς αέρας ανάμεσα στις ενότητες· ο αέρας αντικαθιστά γραμμές και πλαίσια.",
+      "Παλέτα ΔΙΠΑΕ: βαθύ πράσινο για κείμενο, κουμπιά και τη γραμμή των 2px· απαλό λαχανί για φόντα.",
+      "Ένα 3D ή κινηματογραφικό «signature» ανά σελίδα· όλα τα άλλα ήσυχα.",
+      "Η πρώτη οθόνη της αρχικής μένει κεντραρισμένη· οι υπόλοιπες ενότητες σε ZigZag."
+    ],
+    "rules": [
+      {
+        "name": "Ο κανόνας του ακίνητου φόντου",
+        "body": "Τα φόντα δεν κινούνται ποτέ. Ένα χρώμα σελίδας, τίποτα που «αιωρείται».",
+        "section": "colors"
+      },
+      {
+        "name": "Ο κανόνας ενός πράσινου",
+        "body": "Ένα πράσινο κάνει τη δουλειά (ihu-green-dark). Διαβαθμίσεις πράσινου σε κουτάκια, λωρίδες και κουμπιά είναι στολίδι: δεν μπαίνουν.",
+        "section": "colors"
+      },
+      {
+        "name": "Ο κανόνας των πεζών",
+        "body": "Οι ετικέτες γράφονται σε πεζά, με κανονικό διάστιχο. Μικροσκοπικά κεφαλαία με αραιό διάστιχο (10–11px, «ΕΝΔΕΙΚΤΙΚΟΙ ΡΟΛΟΙ») δεν μπαίνουν πουθενά.",
+        "section": "typography"
+      },
+      {
+        "name": "Ο κανόνας των έξι μεγεθών",
+        "body": "Το κείμενο παίρνει ένα από τα έξι tokens. Οι μεγάλοι τίτλοι έχουν μόνο τα δικά τους μικρότερα μεγέθη για το κινητό. Τίποτα κάτω από το label.",
+        "section": "typography"
+      },
+      {
+        "name": "Ο κανόνας του λευκού τίτλου",
+        "body": "Πάνω σε φωτογραφία ο τίτλος είναι λευκός, χωρίς πράσινη λέξη (το λάιμ πάνω στο πράσινο λάδι του ποτηριού δεν διαβαζόταν).",
+        "section": "typography"
+      },
+      {
+        "name": "Ο κανόνας του ZigZag",
+        "body": "Καμία ενότητα δεν στέκεται συμμετρικά στη μέση (εκτός από την πρώτη οθόνη και την «πυξίδα» καριέρας). Χωρίς πλαίσια που ξεχειλώνουν ως την άκρη.",
+        "section": "layout"
+      },
+      {
+        "name": "Ο κανόνας του επίπεδου περιεχομένου",
+        "body": "Οι φωτογραφίες και τα πάνελ πληροφορίας δεν έχουν σκιά. Βάθος έχουν μόνο τα 3D αντικείμενα, που είναι φτιαγμένα για αυτό, και ό,τι αιωρείται πάνω από τη σελίδα.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** βάλε αληθινή φωτογραφία όπου υπάρχει θέση, με σωστό alt και λεζάντα «Πανεπιστημιούπολη Σίνδου» για τη Σίνδο.",
+      "**Do** κράτα τα 3D και κάνε τα καλύτερα· ένα κεντρικό ανά σελίδα.",
+      "**Do** στήνε τις ενότητες σε ZigZag πάνω στη σειρά της σελίδας (1840px, 5vw).",
+      "**Do** ξεχώρισε ό,τι χρειάζεται με 2px βαθύ πράσινο από πάνω και αέρα, όχι με κάρτα.",
+      "**Do** γράφε απρόσωπα και ονοματικά («Υποβολή αίτησης»).",
+      "**Do** δείχνε κάθε αλλαγή εμφάνισης στον Μάνο σε 2–3 εκδοχές με εικόνες πριν την εφαρμόσεις."
+    ],
+    "donts": [
+      "**Don't** αλλάξεις την πρώτη εικόνα ή τον τίτλο της αρχικής.",
+      "**Don't** βάλεις εικονίδια σε πράσινα κουτάκια, εικονίδια δίπλα στις ετικέτες, «χάπια», μικροσκοπικά κεφαλαία, αχνά νούμερα 01–05, λωρίδες με διαβάθμιση, χοντρά στρογγυλά πλαίσια με σκιά, γραμμές «Μάθημα: …», πράσινη λέξη στους τίτλους, κουμπιά-χάπια (οι 11 «μικρομαλακίες» του Βήματος 3, εικόνα `_shots/vima3/lista-mikromalakion.jpg`).",
+      "**Don't** κάνεις όλο το site τετράγωνο και επίπεδο (απορρίφθηκε 01/10/2026).",
+      "**Don't** βάλεις πλαίσια που ξεχειλώνουν ως την άκρη της οθόνης (απορρίφθηκε 06/10/2026).",
+      "**Don't** βάλεις κινούμενα φόντα, κύματα, διακοσμητικές διαβαθμίσεις.",
+      "**Don't** βάλεις εικόνες AI όπου υπάρχει αληθινή φωτογραφία, ούτε φωτογραφίες από τράπεζες εικόνων.",
+      "**Don't** γράψεις αριθμό ή ημερομηνία χωρίς πηγή στο `src/data/program.ts` ή στο `announcements.ts`."
+    ]
+  }
+}

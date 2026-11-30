@@ -128,6 +128,14 @@
     @apply border-border-soft;
   }
 
+  /* Keyboard focus, everywhere (Βήμα 9, WCAG 2.4.7): a 2px ring in the text
+     colour, so it reads on the light page and on the night sections alike.
+     Layered, so a component's own focus-visible ring still wins. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
   html {
     scroll-behavior: smooth;
     /* #anchors (site search, deep links) land below the fixed navbar. */
