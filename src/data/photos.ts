@@ -130,7 +130,25 @@ const libraryEntries = {
   },
   /* 01/12/2026: ο πελάτης ΔΕΝ έχει συγκατάθεση για πρόσωπα φοιτητών → έφυγαν
      οι foititria (52), omada (54), foititria-portreto (56), dyo-foitites (58).
-     Ποτέ ξανά στο site, ούτε θολωμένες χωρίς να το ζητήσει. */
+     Ποτέ ξανά στο site, ούτε θολωμένες χωρίς να το ζητήσει. Τα πρωτότυπά
+     τους μένουν στο _source/me-prosopa-OXI-sto-site/ (όχι στο fotografies/).
+     Βήμα Β (01/12/2026, ο Μάνος διάλεξε «3 συνδυασμός»): κάδρα χωρίς πρόσωπα
+     κομμένα από τα πρωτότυπα του πελάτη (67–69) + δωρεάν (70–73, πιο κάτω). */
+  "ergastirio-ntoulapi": {
+    src: "/photos/ergastirio-ntoulapi.jpg", n: 67, width: 880, height: 1200,
+    alt: "Γυάλινο ντουλάπι με αντιδραστήρια και σκουρόχρωμες φιάλες στον πάγκο του εργαστηρίου",
+    source: "αρχείο πελάτη (κάδρο από IMG_1832)", faces: false, consent: "αρχείο πελάτη",
+  },
+  "ergastirio-pagkos": {
+    src: "/photos/ergastirio-pagkos.jpg", n: 68, width: 630, height: 570,
+    alt: "Χέρι φοιτήτριας πάνω από ποτήρια ζέσεως, φιάλες και ζυγό στον πάγκο του εργαστηρίου",
+    source: "αρχείο πελάτη (κάδρο από IMG_1830)", faces: false, consent: "αρχείο πελάτη",
+  },
+  "ergastirio-loutro": {
+    src: "/photos/ergastirio-loutro.jpg", n: 69, width: 640, height: 560,
+    alt: "Ανοιχτό υδατόλουτρο σε πάγκο του εργαστηρίου",
+    source: "αρχείο πελάτη (κάδρο από IMG_1828)", faces: false, consent: "αρχείο πελάτη",
+  },
 
   /* ── Δωρεάν φωτογραφίες (Βήμα 4, «Επαγγελματική αποκατάσταση») ─────
      Ο Μάνος ζήτησε (27/11/2026) φωτογραφίες ανά κατεύθυνση καριέρας «και
@@ -158,6 +176,31 @@ const libraryEntries = {
     src: "/photos/proionta.jpg", n: 66, width: 1600, height: 1956,
     alt: "Μπουκαλάκια και σωληνάρια καλλυντικών σε ροζ φόντο",
     source: "https://unsplash.com/photos/sCFL6R7loQk (Unsplash License)",
+    faces: false, consent: FREE,
+  },
+  /* Βήμα Β: εργαστήριο χωρίς πρόσωπα (Pexels License) */
+  stagonometro: {
+    src: "/photos/stagonometro.jpg", n: 70, width: 2560, height: 1707,
+    alt: "Χέρια με λευκή ποδιά ρίχνουν με σταγονόμετρο υγρό σε γυάλινη φιάλη, ανάμεσα σε μπουκαλάκια",
+    source: "https://www.pexels.com/photo/5682661/ (Pexels License)",
+    faces: false, consent: FREE, focus: "50% 55%",
+  },
+  "gel-stagona": {
+    src: "/photos/gel-stagona.jpg", n: 71, width: 2560, height: 1707,
+    alt: "Γυάλινο σταγονόμετρο αφήνει σταγόνα πάνω σε διάφανο μωβ τζελ",
+    source: "https://www.pexels.com/photo/16100838/ (Pexels License)",
+    faces: false, consent: FREE, focus: "60% 50%",
+  },
+  goudi: {
+    src: "/photos/goudi.jpg", n: 72, width: 2560, height: 1706,
+    alt: "Χέρια με γάντια κρατούν πορσελάνινο γουδί με γουδοχέρι",
+    source: "https://www.pexels.com/photo/15831830/ (Pexels License)",
+    faces: false, consent: FREE,
+  },
+  "xeria-fiali": {
+    src: "/photos/xeria-fiali.jpg", n: 73, width: 2560, height: 1707,
+    alt: "Δύο χέρια σε λευκό πάγκο, δίπλα σε κωνική φιάλη με μπλε υγρό",
+    source: "https://www.pexels.com/photo/8917945/ (Pexels License)",
     faces: false, consent: FREE,
   },
 
@@ -200,7 +243,7 @@ export const photos = {
   },
   /* Home — beside «Με μια ματιά» (left third) */
   homeLab: {
-    slot: 2, photo: "organo",
+    slot: 2, photo: "ergastirio-ntoulapi",
     label: "Φωτογραφία εργαστηρίου", hint: "Κάθετη ή τετράγωνη, τουλάχιστον 1200 × 1500 px",
   },
   /* Home — the director's letter */
@@ -215,12 +258,12 @@ export const photos = {
   },
   /* /programma — under the page title */
   classroom: {
-    slot: 8, photo: "organo",
+    slot: 8, photo: "stagonometro",
     label: "Φωτογραφία εργαστηρίου", hint: "Οριζόντια, τουλάχιστον 2400 × 1000 px",
   },
   /* /programma — «Ο ρυθμός των σπουδών» (right third) */
   labPractice: {
-    slot: 9, photo: "pipeta",
+    slot: 9, photo: "ergastirio-pagkos",
     label: "Φωτογραφία εργαστηριακής άσκησης", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
   },
   /* /programma — Ειδίκευση Ι, at the head of its branch (Βήμα 5) */
@@ -230,7 +273,7 @@ export const photos = {
   },
   /* /programma — Ειδίκευση ΙΙ, at the head of its branch (Βήμα 5) */
   specDerm: {
-    slot: 10, photo: "proionta",
+    slot: 10, photo: "gel-stagona",
     label: "Φωτογραφία φοιτήτριας στο εργαστήριο", hint: "Κάθετη ή 4:3, τουλάχιστον 1200 × 1500 px",
   },
   /* /programma — wide band before «Πού οδηγεί» */

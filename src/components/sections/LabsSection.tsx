@@ -17,7 +17,7 @@ import { labFeatures } from "@/components/home/lib/data";
 import { library, type LibraryKey } from "@/data/photos";
 
 /* One photo per lab space, in the order of labFeatures. */
-const SPACE_PHOTO: LibraryKey[] = ["mpoukalia", "organo", "proionta", "pipeta"];
+const SPACE_PHOTO: LibraryKey[] = ["goudi", "organo", "xeria-fiali", "ergastirio-loutro"];
 
 export function LabsSection() {
   const lead = library.pagkos;

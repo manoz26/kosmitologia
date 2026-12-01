@@ -74,3 +74,17 @@
 | 60 | προτείνω | Διδάσκοντες (Βαρδάκα Ε.) | `D:/nasos2/fotografies/didaskontes/vardaka.jpg` |
 | 61 | προτείνω | Διδάσκοντες (Βασιλοπούλου Αι.) | `D:/nasos2/fotografies/didaskontes/vasilopoulou.jpg` |
 | 62 | προτείνω (πορτρέτο) | Διδάσκοντες (Κοκοκύρης Λ., θολό, από βίντεο) | `D:/nasos2/fotografies/didaskontes/kokokyris.jpg` |
+
+## Βήμα Β (01/12/2026): εργαστήριο χωρίς πρόσωπα, «3 συνδυασμός»
+
+Ο πελάτης δεν έχει συγκατάθεση για πρόσωπα φοιτητριών, άρα οι 52, 54, 56, 58 βγήκαν για πάντα (τα πρωτότυπα στο `_source/me-prosopa-OXI-sto-site/`, ώστε το `npm run photos` να μην τα ξαναβγάζει). Πίνακες επιλογής: `_shots/vimaB/pinakas-1/2/3.jpg`.
+
+| # | Πηγή | Πού μπαίνει | Αρχείο |
+|---|---|---|---|
+| 67 | κάδρο από IMG_1832 (πελάτης) | Αρχική, «Πρόγραμμα σπουδών» | `ergastirio-ntoulapi` |
+| 68 | κάδρο από IMG_1830 (πελάτης) | Σπουδές, «Θεωρία και εργαστήριο» | `ergastirio-pagkos` |
+| 69 | κάδρο από IMG_1828 (πελάτης) | Το Τμήμα, Μικροβιολογία & Ασφάλεια | `ergastirio-loutro` |
+| 70 | https://www.pexels.com/photo/5682661/ | Σπουδές, κεφαλίδα | `stagonometro` |
+| 71 | https://www.pexels.com/photo/16100838/ | Σπουδές, Ειδίκευση ΙΙ | `gel-stagona` |
+| 72 | https://www.pexels.com/photo/15831830/ | Το Τμήμα, Εργαστήριο Παρασκευής | `goudi` |
+| 73 | https://www.pexels.com/photo/8917945/ | Το Τμήμα, Αξιολόγηση Δέρματος | `xeria-fiali` |
