@@ -11,7 +11,8 @@ asosgrammateia-studio`. Η Κοσμητολογία είναι το programme **
 - Δοκιμή με δύο ανακοινώσεις «ΔΟΚΙΜΗ» (σβήστηκαν): αρχική 1280/390, /nea 1280/390, /eggrafes ✓ (`scratch/v10/`). Βρέθηκε και διορθώθηκε σύγκρουση αγκυρών. lint, tsc, build ✓.
 - `docs/odigies-grammateias.md`: οδηγίες για τον πελάτη (χωρίς screenshots ακόμα).
 - **Με «ναι» του Μάνου (01/12):** (1) `sanity deploy` του Studio έγινε· (2) **και οι 4 ανακοινώσεις μεταφέρθηκαν** στο Sanity (`scripts/sanity/metafora-01-12-2026.json`, _id `msc-cos-<παλιό id>`, άρα οι άγκυρες /nea#… μένουν ίδιες· οι 3 placeholder πήραν την 1η του μήνα ως ημερομηνία, η πρόσκληση 21/08/2026 από το παλιό site)· (3) Vercel Deploy Hook «sanity» (branch main, project kosmitologia) + Sanity webhook «Κοσμητολογία → Vercel» (μόνο `_type == "announcement" && programme == "msc-cos"`, create/update/delete, χωρίς drafts). Το Vercel CLI συνδέθηκε στον λογαριασμό του Μάνου.
-- **Εκκρεμούν:** merge στο main και push (θέλει «ναι»)· μετά δοκιμή ότι ένα «Publish» ξαναχτίζει το site· πρόσκληση του πελάτη στο project («όχι ακόμα»)· screenshots του Studio για τις οδηγίες. Ο Μάνος δεν έχει 2FA στο Vercel (το CLI το προτείνει).
+- **ΖΩΝΤΑΝΟ 01/12 ~18:40** με «ναι» του Μάνου: main fast-forward σε 83e2d35, production READY. Δοκιμή: «ΔΟΚΙΜΗ αυτόματης δημοσίευσης» στο Sanity → deploy «sanity» ξεκίνησε σε 12 δευτ., READY σε ~1 λεπτό, φάνηκε στην αρχική και στο /nea (`scratch/v10/live-publish.jpg`)· διαγραφή → νέο build, χάθηκε ✓.
+- **Εκκρεμούν:** πρόσκληση του πελάτη στο project («όχι ακόμα»)· screenshots του Studio για τις οδηγίες. Ο Μάνος δεν έχει 2FA στο Vercel (το CLI το προτείνει).
 
 ## 01/12/2026: Β έγινε: φωτογραφίες εργαστηρίου χωρίς πρόσωπα (επιλογή «3 συνδυασμός»)
 
