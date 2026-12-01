@@ -1,0 +1,109 @@
+[
+  {
+    "_id": "msc-cos-aitiseis-2026-27-b",
+    "title": "Αιτήσεις για το 2026–2027 (β΄ κύκλος)",
+    "date": "2026-08-21",
+    "category": "Αιτήσεις",
+    "admissions": {
+      "_type": "object",
+      "cycle": "2026–2027",
+      "round": "β΄ κύκλος",
+      "opens": "2026-08-20",
+      "closes": "2026-09-15"
+    },
+    "_type": "announcement",
+    "programme": "msc-cos",
+    "pinned": false,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "m0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "m0s",
+            "text": "Ο φάκελος με τα δικαιολογητικά κατατίθεται στη Γραμματεία του ΠΜΣ ή αποστέλλεται με email.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "msc-cos-prosklisi-2025-26",
+    "title": "Πρόσκληση Εκδήλωσης Ενδιαφέροντος Ακαδ. Έτους 2025-2026",
+    "date": "2025-09-01",
+    "category": "Ανακοίνωση",
+    "_type": "announcement",
+    "programme": "msc-cos",
+    "pinned": false,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "m1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "m1s",
+            "text": "Το Τμήμα Επιστημών Διατροφής και Διαιτολογίας ανακοινώνει την έναρξη του νέου κύκλου σπουδών του ΠΜΣ «Κοσμητολογία».",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "msc-cos-imerida-fysika-kallyntika",
+    "title": "Ημερίδα: Καινοτομία στα Φυσικά Καλλυντικά",
+    "date": "2025-10-01",
+    "category": "Εκδήλωση",
+    "_type": "announcement",
+    "programme": "msc-cos",
+    "pinned": false,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "m2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "m2s",
+            "text": "Ανοιχτή ημερίδα με ομιλητές από τον ακαδημαϊκό χώρο και τη βιομηχανία για τις νέες τάσεις στα προϊόντα φυσικής προέλευσης.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "msc-cos-synergasia-diplomatikes",
+    "title": "Νέα συνεργασία για διπλωματικές εργασίες",
+    "date": "2025-11-01",
+    "category": "Έρευνα",
+    "_type": "announcement",
+    "programme": "msc-cos",
+    "pinned": false,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "m3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "m3s",
+            "text": "Διεύρυνση του δικτύου συνεργαζόμενων εταιρειών για εκπόνηση διπλωματικών και πρακτική άσκηση φοιτητών.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  }
+]
