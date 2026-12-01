@@ -8,7 +8,7 @@
    LabShowcase3D (tilting photo stack, icon cards, chips) and
    CommunityGallery (pills, «δεσμούς που διαρκούν μια ζωή»).
    The photos are the client's own (src/data/photos.ts; faces → consent
-   pending, see `consent`). Server-safe, no motion.
+   none: the client has no consent for students' faces, 01/12/2026). Server-safe, no motion.
    ══════════════════════════════════════════════════════════════════════════ */
 
 import Image from "next/image";
@@ -17,10 +17,10 @@ import { labFeatures } from "@/components/home/lib/data";
 import { library, type LibraryKey } from "@/data/photos";
 
 /* One photo per lab space, in the order of labFeatures. */
-const SPACE_PHOTO: LibraryKey[] = ["pagkos", "organo", "foititria", "dyo-foitites"];
+const SPACE_PHOTO: LibraryKey[] = ["mpoukalia", "organo", "proionta", "pipeta"];
 
 export function LabsSection() {
-  const lead = library.omada;
+  const lead = library.pagkos;
   return (
     <section id="ergastiria" aria-labelledby="ergastiria-title" className="w-full py-16 md:py-24 lg:py-28">
       <div className="section-container px-4">
@@ -31,7 +31,7 @@ export function LabsSection() {
             fill
             sizes="(min-width: 1840px) 1660px, 92vw"
             className="object-cover"
-            style={{ objectPosition: "50% 45%" }}
+            style={{ objectPosition: lead.focus ?? "50% 50%" }}
           />
           {/* a scrim under the title, so the white type always reads */}
           <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(18,24,8,0.72), rgba(18,24,8,0) 58%)" }} />

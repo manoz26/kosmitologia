@@ -13,8 +13,9 @@ export interface FacultyMember {
   scholar?: string;
 }
 
+/* 01/12/2026: έφυγαν η Βαρβαρέσου Αθανασία και η Χασαπίδου Μαρία (ο πελάτης
+   ενημερώνει τη λίστα· θα στείλει νέα με φωτογραφίες). */
 export const faculty: FacultyMember[] = [
-  { name: "Βαρβαρέσου Αθανασία", email: "avarvares@uniwa.gr", role: "Καθηγήτρια Κοσμητολογίας", institution: "ΠΑΔΑ", initials: "ΒΑ" },
   { name: "Βαρδάκα Ελισάβετ", email: "evardaka@ihu.gr", role: "Επίκουρη Καθηγήτρια", institution: "ΔιΠΑΕ", initials: "ΒΕ", photo: { src: "/photos/didaskontes/vardaka.jpg", size: 400 } },
   { name: "Βασιλοπούλου Αιμιλία", email: "vassilopoulouemilia@gmail.com", role: "Διδάσκουσα Βιοχημείας", institution: "ΔιΠΑΕ", initials: "ΒΑ", photo: { src: "/photos/didaskontes/vasilopoulou.jpg", size: 214 } },
   { name: "Βογιατζής Χρήστος", email: "chtvogiatzis@hotmail.com", role: "Ειδικός Δερματολόγος", institution: "ΔιΠΑΕ", initials: "ΒΧ" },
@@ -32,7 +33,6 @@ export const faculty: FacultyMember[] = [
   { name: "Ριτζούλης Χρήστος", email: "critzou@ihu.gr", role: "Καθηγητής Φυσικοχημείας", institution: "ΔιΠΑΕ", initials: "ΡΧ" },
   { name: "Σαρηγιάννης Ιωάννης", email: "sarigiannis.i@unic.ac.cy", role: "Καθηγητής Τοξικολογίας", institution: "UNIC", initials: "ΣΙ" },
   { name: "Τζίμας Γεώργιος", email: "gtzimas@tzimas-cosmetics.gr", role: "Ειδικός Παρασκευής Καλλυντικών", institution: "Βιομηχανία", initials: "ΤΓ" },
-  { name: "Χασαπίδου Μαρία", email: "mnhas@ihu.gr", role: "Καθηγήτρια Διατροφής", institution: "ΔιΠΑΕ", initials: "ΧΜ" },
 ];
 
 /* "ΔιΠΑΕ, ΑΠΘ, ΠΑΔΑ, UNIC και τη βιομηχανία" — the home institution first,

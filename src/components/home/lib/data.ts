@@ -1087,15 +1087,6 @@ export interface FeaturedProfessor {
 
 export const featuredProfessors: FeaturedProfessor[] = [
   {
-    initials: "ΒΑ",
-    name: "Βαρβαρέσου Αθανασία",
-    role: "Καθηγήτρια Κοσμητολογίας",
-    institution: "ΠΑΔΑ",
-    expertise: "Σύνθεση & αξιολόγηση καλλυντικών",
-    from: "#7E9636",
-    to: "#B9D84A",
-  },
-  {
     initials: "ΠΙ",
     name: "Παπαδόπουλος Ιορδάνης",
     role: "Καθηγητής Δερματολογίας",

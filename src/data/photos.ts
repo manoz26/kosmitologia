@@ -128,26 +128,9 @@ const libraryEntries = {
     alt: "Φοιτήτριες με λευκές ποδιές δουλεύουν στους πάγκους του εργαστηρίου",
     source: "αρχείο πελάτη", faces: false, consent: "αρχείο πελάτη", focus: "50% 55%",
   },
-  foititria: {
-    src: "/photos/foititria.jpg", n: 52, width: 1440, height: 1920,
-    alt: "Φοιτήτρια με λευκή ποδιά στον πάγκο του εργαστηρίου",
-    source: "αρχείο πελάτη", faces: true, consent: "εκκρεμεί", focus: "50% 40%",
-  },
-  omada: {
-    src: "/photos/omada.jpg", n: 54, width: 1920, height: 1440,
-    alt: "Ομάδα φοιτητριών με λευκές ποδιές στο εργαστήριο",
-    source: "αρχείο πελάτη", faces: true, consent: "εκκρεμεί", focus: "50% 50%",
-  },
-  "foititria-portreto": {
-    src: "/photos/foititria-portreto.jpg", n: 56, width: 1440, height: 1920,
-    alt: "Φοιτήτρια με λευκή ποδιά, όρθια ανάμεσα στους πάγκους του εργαστηρίου",
-    source: "αρχείο πελάτη", faces: true, consent: "εκκρεμεί", focus: "50% 35%",
-  },
-  "dyo-foitites": {
-    src: "/photos/dyo-foitites.jpg", n: 58, width: 1440, height: 1920,
-    alt: "Δύο φοιτήτριες με λευκές ποδιές στο εργαστήριο",
-    source: "αρχείο πελάτη", faces: true, consent: "εκκρεμεί", focus: "50% 45%",
-  },
+  /* 01/12/2026: ο πελάτης ΔΕΝ έχει συγκατάθεση για πρόσωπα φοιτητών → έφυγαν
+     οι foititria (52), omada (54), foititria-portreto (56), dyo-foitites (58).
+     Ποτέ ξανά στο site, ούτε θολωμένες χωρίς να το ζητήσει. */
 
   /* ── Δωρεάν φωτογραφίες (Βήμα 4, «Επαγγελματική αποκατάσταση») ─────
      Ο Μάνος ζήτησε (27/11/2026) φωτογραφίες ανά κατεύθυνση καριέρας «και
@@ -217,7 +200,7 @@ export const photos = {
   },
   /* Home — beside «Με μια ματιά» (left third) */
   homeLab: {
-    slot: 2, photo: "omada",
+    slot: 2, photo: "organo",
     label: "Φωτογραφία εργαστηρίου", hint: "Κάθετη ή τετράγωνη, τουλάχιστον 1200 × 1500 px",
   },
   /* Home — the director's letter */
@@ -237,7 +220,7 @@ export const photos = {
   },
   /* /programma — «Ο ρυθμός των σπουδών» (right third) */
   labPractice: {
-    slot: 9, photo: "dyo-foitites",
+    slot: 9, photo: "pipeta",
     label: "Φωτογραφία εργαστηριακής άσκησης", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
   },
   /* /programma — Ειδίκευση Ι, at the head of its branch (Βήμα 5) */
@@ -247,7 +230,7 @@ export const photos = {
   },
   /* /programma — Ειδίκευση ΙΙ, at the head of its branch (Βήμα 5) */
   specDerm: {
-    slot: 10, photo: "foititria",
+    slot: 10, photo: "proionta",
     label: "Φωτογραφία φοιτήτριας στο εργαστήριο", hint: "Κάθετη ή 4:3, τουλάχιστον 1200 × 1500 px",
   },
   /* /programma — wide band before «Πού οδηγεί» */
@@ -292,7 +275,7 @@ export const photos = {
   },
   /* Home — beside «Επαγγελματική αποκατάσταση» (placed in Βήμα 4) */
   homeCareers: {
-    slot: 3, photo: "foititria-portreto",
+    slot: 3, photo: null,
     label: "Φωτογραφία φοιτήτριας στο εργαστήριο", hint: "Κάθετη, τουλάχιστον 1200 × 1500 px",
   },
   /* Home — beside «Αίτηση» (placed in Βήμα 4) */
