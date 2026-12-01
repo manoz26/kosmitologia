@@ -81,6 +81,8 @@ export function Footer() {
             Διεθνές Πανεπιστήμιο της Ελλάδος
           </a>
         </p>
+        {/* Μάνος, 01/12/2026: «στο κάτω-κάτω του site» */}
+        <p translate="no">Designed by Emmanouil Chronakis</p>
       </div>
     </footer>
   );
