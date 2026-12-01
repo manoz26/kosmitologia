@@ -1,5 +1,7 @@
 # Πώς ανεβάζω μια ανακοίνωση στο site του ΠΜΣ Κοσμητολογία
 
+Ο πλήρης οδηγός με εικόνες: [docs/odigos-sanity/Odigos-anakoinoseon-Sanity.pdf](odigos-sanity/Odigos-anakoinoseon-Sanity.pdf) (12 σελίδες· ξαναφτιάχνεται με `node docs/odigos-sanity/build.mjs`). Εδώ η σύντομη εκδοχή.
+
 Οι ανακοινώσεις γράφονται σε μια απλή σελίδα, το «Studio». Το ίδιο Studio το χρησιμοποιούν και τα ΠΜΣ Διατροφική Ψυχολογία και Διατροφή και Διαιτολογία· κάθε ανακοίνωση φαίνεται μόνο στο site του ΠΜΣ που διαλέγετε.
 
 Διεύθυνση: **https://grammateia-pms.sanity.studio**

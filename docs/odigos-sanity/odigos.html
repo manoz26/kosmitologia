@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8">
+<title>Πώς ανεβάζω ανακοινώσεις στο site · ΠΜΣ Κοσμητολογία</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300;7..72,400;7..72,500&family=Open+Sans:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --night:#232A17; --ink:#1d2214; --muted:#5b6250; --green:#5F712A; --lime:#CFE38A; --tint:#F2F6E6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Open Sans", sans-serif; color: var(--ink); font-size: 11pt; line-height: 1.55; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 20mm 20mm 18mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.label { font-size: 9.5pt; font-weight: 700; color: var(--green); margin-bottom: 3mm; }
+h2 { font-family: "Literata", serif; font-weight: 400; font-size: 26pt; line-height: 1.12; margin-bottom: 6mm; color: var(--night); }
+h3 { font-family: "Literata", serif; font-weight: 500; font-size: 14pt; margin: 7mm 0 2.5mm; color: var(--night); }
+p { max-width: 150mm; }
+p + p { margin-top: 2.5mm; }
+.lead { font-size: 12.5pt; color: var(--ink); margin-bottom: 6mm; }
+.muted { color: var(--muted); }
+b, strong { font-weight: 700; }
+.ui { font-weight: 700; white-space: nowrap; }
+footer { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; }
+footer::after { content: counter(page); }
+body { counter-reset: page; } .page { counter-increment: page; }
+.shot { position: relative; margin: 5mm 0 4mm; background: var(--tint); padding: 4mm; }
+.shot img { display: block; width: 100%; box-shadow: 0 0.4mm 2mm rgba(35,42,23,.18); }
+.shot svg { position: absolute; left: 4mm; top: 4mm; width: calc(100% - 8mm); height: calc(100% - 8mm); overflow: visible; }
+.box { fill: none; stroke: #C2410C; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.dot { fill: #C2410C; }
+.num { fill: #fff; font: 700 17px "Open Sans", sans-serif; text-anchor: middle; }
+.legend { list-style: none; margin-top: 2mm; display: grid; gap: 2.5mm; }
+.legend li { display: grid; grid-template-columns: 8mm 1fr; align-items: start; }
+.legend li > span { width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #C2410C; color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; margin-top: .4mm; }
+.row { display: grid; grid-template-columns: auto 1fr; gap: 8mm; align-items: start; }
+.note { border-left: 1.2mm solid var(--lime); padding: 1mm 0 1mm 4mm; margin-top: 5mm; max-width: 150mm; }
+/* Εξώφυλλο */
+.cover { padding: 0; color: #fff; background: var(--night) url(img/exofyllo.jpg) center/cover; }
+.cover .shade { position: absolute; inset: 0; background: rgba(20,24,12,.55); }
+.cover .in { position: absolute; left: 20mm; right: 20mm; bottom: 26mm; }
+.cover .kicker { font-weight: 600; color: var(--lime); font-size: 11pt; margin-bottom: 6mm; }
+.cover h1 { font-family: "Literata", serif; font-weight: 300; font-size: 44pt; line-height: 1.05; max-width: 160mm; }
+.cover .sub { margin-top: 8mm; font-size: 12.5pt; max-width: 130mm; color: rgba(255,255,255,.9); }
+.cover footer { color: rgba(255,255,255,.75); }
+.cover footer::after { content: ""; }
+/* Με μια ματιά */
+.steps { list-style: none; display: grid; gap: 9mm; margin-top: 4mm; }
+.steps li { display: grid; grid-template-columns: 22mm 1fr; align-items: baseline; }
+.steps .n { font-family: "Literata", serif; font-weight: 300; font-size: 40pt; line-height: 1; color: var(--green); }
+.steps h3 { margin: 0 0 1mm; }
+.address { margin-top: 12mm; background: var(--night); color: #fff; padding: 7mm 8mm; }
+.address p { max-width: none; }
+.address .big { font-family: "Literata", serif; font-size: 19pt; color: var(--lime); margin-top: 1.5mm; }
+table { border-collapse: collapse; width: 100%; margin-top: 3mm; font-size: 10.5pt; }
+td { padding: 2.2mm 3mm 2.2mm 0; vertical-align: top; border-bottom: 0.3mm solid #dfe4cf; }
+td:first-child { font-weight: 700; white-space: nowrap; width: 46mm; }
+.faq h3 { font-size: 12.5pt; margin-top: 5.5mm; }
+</style></head><body>
+
+<section class="page cover"><div class="shade"></div><div class="in">
+  <p class="kicker">ΠΜΣ Κοσμητολογία · Οδηγός για τη Γραμματεία</p>
+  <h1>Πώς ανεβάζω μια ανακοίνωση στο site</h1>
+  <p class="sub">Βήμα-βήμα, με εικόνες. Για όποιον δεν το έχει ξανακάνει.</p>
+</div><footer>Δεκέμβριος 2026</footer></section>
+
+<section class="page "><p class="label">Με μια ματιά</p><h2>Τρία βήματα, πάντα τα ίδια</h2>
+<p class="lead">Οι ανακοινώσεις του site γράφονται σε μια σελίδα που λέγεται <b>Studio</b>. Ό,τι δημοσιεύετε εκεί εμφανίζεται μόνο του στο site σε 1–2 λεπτά. Δεν χρειάζεται να ειδοποιήσετε κανέναν.</p>
+<ol class="steps">
+  <li><span class="n">1</span><div><h3>Πατάω «Νέα ανακοίνωση»</h3><p>Στο κουτί <b>Κοσμητολογία</b>, στην αρχική σελίδα του Studio.</p></div></li>
+  <li><span class="n">2</span><div><h3>Γράφω τίτλο και κείμενο</h3><p>Η ημερομηνία μπαίνει μόνη της. Αν υπάρχει PDF, το ανεβάζω.</p></div></li>
+  <li><span class="n">3</span><div><h3>Πατάω «Publish»</h3><p>Το μαύρο κουμπί κάτω δεξιά. Χωρίς αυτό, η ανακοίνωση δεν φαίνεται στο site.</p></div></li>
+</ol>
+<div class="address"><p>Η διεύθυνση του Studio</p><p class="big">grammateia-pms.sanity.studio</p><p class="muted" style="color:rgba(255,255,255,.75);margin-top:2mm">Αποθηκεύστε τη στα αγαπημένα του browser.</p></div>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 1 · Μόνο την πρώτη φορά</p><h2>Σύνδεση</h2>
+<div class="row"><figure class="shot" style="width:62mm"><img src="img/login.png" alt=""><svg viewBox="0 0 288 500" preserveAspectRatio="none"><rect x="54" y="190" width="179" height="26" rx="3" class="box"/><circle cx="35" cy="203" r="15" class="dot"/><text x="35" y="209" class="num">1</text><rect x="54" y="259" width="179" height="26" rx="3" class="box"/><circle cx="35" cy="272" r="15" class="dot"/><text x="35" y="278" class="num">2</text></svg></figure>
+<div style="padding-top:6mm">
+<p>Θα σας έρθει ένα <b>email πρόσκλησης από το Sanity</b> (sanity.io). Πατήστε τον σύνδεσμο που έχει μέσα.</p>
+<p>Θα ανοίξει η σελίδα σύνδεσης της εικόνας. Διαλέξτε <b>έναν</b> τρόπο:</p>
+<ol class="legend"><li><span>1</span><p><span class='ui'>Continue with Google</span>: αν το email σας είναι Gmail ή λογαριασμός Google. Ο πιο εύκολος τρόπος.</p></li><li><span>2</span><p><span class='ui'>Continue with email</span>: για κάθε άλλο email. Θα σας ζητηθεί να φτιάξετε κωδικό.</p></li></ol>
+<p class="note">Από εκεί και πέρα ανοίγετε απλώς τη διεύθυνση <b>grammateia-pms.sanity.studio</b>. Συνήθως μένετε συνδεδεμένοι και δεν σας ξαναζητά τίποτα.</p>
+</div></div>
+<p class="muted" style="margin-top:6mm">Αν δεν βρίσκετε το email της πρόσκλησης, κοιτάξτε και στα «Ανεπιθύμητα» (Spam).</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 2</p><h2>Η αρχική του Studio</h2>
+<p>Κάθε φορά που ανοίγετε το Studio, βλέπετε αυτή τη σελίδα. Έχει ένα κουτί για κάθε ΠΜΣ, γιατί το Studio το μοιράζονται τρία μεταπτυχιακά.</p>
+<figure class="shot" style="width:150mm"><img src="img/arxiki.png" alt=""><svg viewBox="0 0 800 550" preserveAspectRatio="none"><rect x="53" y="346" width="334" height="147" rx="3" class="box"/><rect x="74" y="398" width="292" height="33" rx="3" class="box"/><circle cx="55" cy="414.5" r="15" class="dot"/><text x="55" y="420.5" class="num">1</text></svg></figure>
+<ol class="legend"><li><span>1</span><p>Στο κουτί <b>Κοσμητολογία</b> πατήστε <span class='ui'>Νέα ανακοίνωση</span>. Ανοίγει μια κενή ανακοίνωση, έτοιμη για Κοσμητολογία.</p></li></ol>
+<p class="note">Μην πατάτε τα κουμπιά των άλλων δύο κουτιών: εκείνες οι ανακοινώσεις πηγαίνουν σε άλλα site. Το <span class="ui">Νέο έγγραφο</span> δεν χρειάζεται: τα έγγραφα δεν φαίνονται στο site της Κοσμητολογίας.</p>
+<p class="muted" style="margin-top:4mm">Σε μεγάλη οθόνη τα τρία κουτιά φαίνονται το ένα δίπλα στο άλλο. Είναι τα ίδια.</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 3</p><h2>Τίτλος και ημερομηνία</h2>
+<figure class="shot" style="width:128mm"><img src="img/forma.png" alt=""><svg viewBox="0 0 800 750" preserveAspectRatio="none"><rect x="178" y="388" width="589" height="32" rx="3" class="box"/><circle cx="159" cy="404" r="15" class="dot"/><text x="159" y="410" class="num">1</text><rect x="177" y="513" width="590" height="34" rx="3" class="box"/><circle cx="158" cy="530" r="15" class="dot"/><text x="158" y="536" class="num">2</text><rect x="177" y="663" width="590" height="34" rx="3" class="box"/><circle cx="158" cy="680" r="15" class="dot"/><text x="158" y="686" class="num">3</text><rect x="271" y="12" width="68" height="24" rx="3" class="box"/><circle cx="358" cy="24" r="15" class="dot"/><text x="358" y="30" class="num">4</text></svg></figure>
+<div>
+<ol class="legend"><li><span>1</span><p><b>ΠΜΣ</b>: είναι ήδη επιλεγμένη η <b>Κοσμητολογία</b>. Αφήστε την έτσι.</p></li><li><span>2</span><p><b>Τίτλος</b>: σύντομος και καθαρός, π.χ. «Αιτήσεις για το 2027–2028».</p></li><li><span>3</span><p><b>Ημερομηνία</b>: μπαίνει μόνη της η σημερινή. Αλλάξτε την μόνο αν χρειάζεται. Πατώντας το ημερολόγιο δεξιά διαλέγετε μέρα.</p></li><li><span>4</span><p>Το κίτρινο <span class='ui'>Draft</span> σημαίνει <b>πρόχειρο</b>: ό,τι γράφετε αποθηκεύεται μόνο του, αλλά δεν φαίνεται ακόμη στο site.</p></li></ol>
+<p class="note">Δεν υπάρχει κουμπί «Αποθήκευση». Το Studio αποθηκεύει μόνο του καθώς γράφετε (κάτω αριστερά γράφει <span class="ui">Saving…</span> και μετά <span class="ui">Saved</span>).</p>
+</div>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 4</p><h2>Το κείμενο</h2>
+<p>Γράψτε το κείμενο όπως σε ένα email. Για να κάνετε μια λέξη έντονη ή σύνδεσμο, <b>επιλέξτε την πρώτα με το ποντίκι</b> και μετά πατήστε το κουμπί.</p>
+<figure class="shot" style="width:140mm"><img src="img/keimeno.png" alt=""><svg viewBox="0 0 643 225" preserveAspectRatio="none"><rect x="26" y="40" width="75" height="33" rx="3" class="box"/><circle cx="17" cy="56.5" r="15" class="dot"/><text x="17" y="62.5" class="num">1</text><rect x="193" y="40" width="90" height="33" rx="3" class="box"/><circle cx="174" cy="56.5" r="15" class="dot"/><text x="174" y="62.5" class="num">2</text><rect x="391" y="40" width="95" height="33" rx="3" class="box"/><circle cx="372" cy="56.5" r="15" class="dot"/><text x="372" y="62.5" class="num">3</text></svg></figure>
+<ol class="legend"><li><span>1</span><p><span class='ui'>Έντονα</span> και <span class='ui'>Πλάγια</span>: για λέξεις που πρέπει να ξεχωρίζουν.</p></li><li><span>2</span><p><span class='ui'>Κουκκίδες</span> και <span class='ui'>Αρίθμηση</span>: για λίστες (π.χ. δικαιολογητικά). Πατήστε το κουμπί και γράψτε· με Enter πάτε στο επόμενο σημείο, με δύο Enter βγαίνετε από τη λίστα.</p></li><li><span>3</span><p><span class='ui'>Σύνδεσμος</span>: για παραπομπή σε άλλη σελίδα ή σε email (δείτε από κάτω).</p></li></ol>
+<figure class="shot" style="width:125mm"><img src="img/syndesmos.png" alt=""><svg viewBox="0 0 643 220" preserveAspectRatio="none"><rect x="142" y="30" width="58" height="25" rx="3" class="box"/><rect x="16" y="166" width="598" height="33" rx="3" class="box"/><circle cx="17" cy="182.5" r="15" class="dot"/><text x="17" y="188.5" class="num">1</text></svg></figure>
+<p>Μετά το <span class="ui">Σύνδεσμος</span> ανοίγει αυτό το κουτί. <span class="legend-inline"><b>(1)</b></span> Επικολλήστε <b>ολόκληρη</b> τη διεύθυνση, μαζί με το <b>https://</b> (ή γράψτε <b>mailto:</b> και το email). Κλείστε το κουτί με το × πάνω δεξιά.</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 5 · Προαιρετικά</p><h2>Συνημμένο PDF, κατηγορία, «πρώτη»</h2>
+<h3>Συνημμένο PDF</h3>
+<figure class="shot" style="width:130mm"><img src="img/pdf.png" alt=""><svg viewBox="0 0 643 110" preserveAspectRatio="none"><rect x="446" y="65" width="70" height="28" rx="3" class="box"/><circle cx="427" cy="79" r="15" class="dot"/><text x="427" y="85" class="num">1</text></svg></figure>
+<p><b>(1)</b> Πατήστε <span class="ui">Upload</span> και διαλέξτε το αρχείο από τον υπολογιστή. Μπορείτε και να το σύρετε μέσα στο κουτί. Μόνο αρχεία PDF. Στο site θα φαίνεται ως «Συνημμένο αρχείο».</p>
+<figure class="shot" style="width:130mm"><img src="img/katigoria.png" alt=""><svg viewBox="0 0 643 410" preserveAspectRatio="none"><rect x="20" y="15" width="590" height="91" rx="3" class="box"/><circle cx="17" cy="60.5" r="15" class="dot"/><text x="17" y="66.5" class="num">1</text><rect x="20" y="242" width="590" height="43" rx="3" class="box"/><circle cx="17" cy="263.5" r="15" class="dot"/><text x="17" y="269.5" class="num">2</text></svg></figure>
+<ol class="legend"><li><span>1</span><p><b>Να μένει πρώτη</b>: ανάψτε το διακοπτάκι αν η ανακοίνωση πρέπει να φαίνεται πάνω από τις άλλες (π.χ. η προκήρυξη). Σβήστε το όταν δεν χρειάζεται πια.</p></li><li><span>2</span><p><b>Κατηγορία</b>: Ανακοίνωση, Αιτήσεις, Εκδήλωση ή Έρευνα. Γράφεται μικρή πάνω από τον τίτλο. Αν δεν διαλέξετε, γράφεται «Ανακοίνωση».</p></li></ol>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 6 · Μόνο όταν ανοίγουν αιτήσεις</p><h2>Ημερομηνίες αιτήσεων</h2>
+<p>Στην ανακοίνωση της πρόσκλησης, πατήστε το <b>▸ Ημερομηνίες αιτήσεων</b> για να ανοίξει, και συμπληρώστε:</p>
+<figure class="shot" style="width:112mm"><img src="img/aitiseis.png" alt=""><svg viewBox="0 0 643 568" preserveAspectRatio="none"><rect x="33" y="124" width="577" height="34" rx="3" class="box"/><circle cx="17" cy="141" r="15" class="dot"/><text x="17" y="147" class="num">1</text><rect x="33" y="403" width="577" height="34" rx="3" class="box"/><circle cx="17" cy="420" r="15" class="dot"/><text x="17" y="426" class="num">2</text><rect x="33" y="531" width="577" height="34" rx="3" class="box"/><circle cx="17" cy="548" r="15" class="dot"/><text x="17" y="554" class="num">3</text></svg></figure>
+<div>
+<ol class="legend"><li><span>1</span><p><b>Ακαδημαϊκό έτος</b>, π.χ. 2027–2028. Το «Κύκλος» από κάτω μόνο αν είναι δεύτερη πρόσκληση (π.χ. β΄ κύκλος).</p></li><li><span>2</span><p><b>Από</b>: η πρώτη μέρα των αιτήσεων.</p></li><li><span>3</span><p><b>Έως</b>: η τελευταία μέρα. Μετράει ολόκληρη.</p></li></ol>
+<p class="note">Με αυτά, η αρχική σελίδα και η σελίδα «Εισαγωγή» δείχνουν <b>μόνες τους</b> τις ημερομηνίες και γράφουν αν οι αιτήσεις είναι <b>ανοιχτές</b> ή <b>έκλεισαν</b>. Δεν αλλάζετε τίποτε άλλο στο site.</p>
+<p class="muted" style="margin-top:4mm">Αν λείπει κάτι από τα τρία, το Studio δείχνει κόκκινο μήνυμα και δεν αφήνει το Publish μέχρι να το συμπληρώσετε.</p>
+</div>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Βήμα 7</p><h2>Publish: η ανακοίνωση βγαίνει στο site</h2>
+<figure class="shot" style="width:120mm"><img src="img/publish.png" alt=""><svg viewBox="0 0 500 50" preserveAspectRatio="none"><rect x="368" y="13" width="78" height="24" rx="3" class="box"/><circle cx="349" cy="25" r="15" class="dot"/><text x="349" y="31" class="num">1</text></svg></figure>
+<p><b>(1)</b> Όταν όλα είναι έτοιμα, πατήστε το μαύρο κουμπί <span class="ui">Publish</span> κάτω δεξιά. Το κίτρινο <span class="ui">Draft</span> πάνω αριστερά γίνεται πράσινο <span class="ui">Published</span>.</p>
+<h3>Σε 1–2 λεπτά, στο site</h3>
+<figure class="shot" style="width:150mm"><img src="img/site.jpg" alt=""><svg viewBox="0 0 1200 660" preserveAspectRatio="none"><rect x="476" y="224" width="299" height="128" rx="3" class="box"/></svg></figure>
+<p>Η ανακοίνωση εμφανίζεται στην αρχική σελίδα (οι τρεις πιο πρόσφατες) και στη σελίδα <b>«Νέα &amp; Ανακοινώσεις»</b> (όλες). Αν δεν τη βλέπετε, περιμένετε λίγο και ανανεώστε τη σελίδα (πλήκτρο <b>F5</b>).</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Αλλαγή</p><h2>Διόρθωση μιας ανακοίνωσης</h2>
+<p>Για να βρείτε μια ανακοίνωση που έχει ήδη δημοσιευτεί:</p>
+<div class="row"><figure class="shot" style="width:70mm"><img src="img/menou.png" alt=""><svg viewBox="0 0 282 100" preserveAspectRatio="none"><rect x="9" y="30" width="263" height="32" rx="3" class="box"/><circle cx="17" cy="46" r="15" class="dot"/><text x="17" y="52" class="num">1</text></svg></figure>
+<div style="padding-top:4mm"><ol class="legend"><li><span>1</span><p>Πατήστε <span class='ui'>Περιεχόμενο</span> πάνω αριστερά. Σε μικρή οθόνη πατήστε πρώτα το ☰ για να εμφανιστεί.</p></li></ol></div></div>
+<figure class="shot" style="width:140mm"><img src="img/lista.png" alt=""><svg viewBox="0 0 702 300" preserveAspectRatio="none"><rect x="12" y="49" width="325" height="32" rx="3" class="box"/><circle cx="17" cy="65" r="15" class="dot"/><text x="17" y="71" class="num">2</text><rect x="371" y="90" width="311" height="200" rx="3" class="box"/><circle cx="352" cy="190" r="15" class="dot"/><text x="352" y="196" class="num">3</text></svg></figure>
+<ol class="legend"><li><span>2</span><p>Πατήστε <b>Κοσμητολογία</b> και μετά <span class='ui'>Ανακοινώσεις</span>.</p></li><li><span>3</span><p>Πατήστε την ανακοίνωση που θέλετε. Ανοίγει δεξιά, όπως όταν τη γράψατε.</p></li></ol>
+<p style="margin-top:4mm">Κάντε τη διόρθωση και πατήστε ξανά <span class="ui">Publish</span>. Μέχρι να πατήσετε Publish, το site δείχνει την παλιά εκδοχή.</p>
+<p class="note">Μετανιώσατε μια αλλαγή πριν το Publish; Στο μενού με τις τρεις τελείες δίπλα στο Publish (επόμενη σελίδα) πατήστε <span class="ui">Discard changes</span>: η ανακοίνωση γυρίζει όπως ήταν.</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Αλλαγή</p><h2>Διαγραφή μιας ανακοίνωσης</h2>
+<p>Ανοίξτε την ανακοίνωση (όπως στην προηγούμενη σελίδα) και πατήστε τις <b>τρεις τελείες</b> δίπλα στο Publish.</p>
+<div class="row"><figure class="shot" style="width:76mm"><img src="img/menouDiagrafi.png" alt=""><svg viewBox="0 0 380 240" preserveAspectRatio="none"><rect x="192" y="165" width="168" height="25" rx="3" class="box"/><circle cx="173" cy="177.5" r="15" class="dot"/><text x="173" y="183.5" class="num">1</text><rect x="192" y="89" width="168" height="26" rx="3" class="box"/></svg></figure>
+<div style="padding-top:6mm"><ol class="legend"><li><span>1</span><p>Πατήστε <span class='ui'>Delete</span> (κόκκινο, τελευταίο).</p></li></ol><p class="muted" style="margin-top:3mm">Το <span class="ui">Discard changes</span> από πάνω ακυρώνει μόνο τις αλλαγές που δεν έχουν δημοσιευτεί.</p></div></div>
+<figure class="shot" style="width:120mm"><img src="img/diagrafi.png" alt=""><svg viewBox="0 0 640 240" preserveAspectRatio="none"><rect x="493" y="188" width="123" height="25" rx="3" class="box"/><circle cx="554.5" cy="169" r="15" class="dot"/><text x="554.5" y="175" class="num">2</text></svg></figure>
+<ol class="legend"><li><span>2</span><p>Το Studio ρωτά αν είστε σίγουροι. Πατήστε <span class='ui'>Delete document</span>. Σε 1–2 λεπτά η ανακοίνωση φεύγει και από το site.</p></li></ol>
+<p class="note">Η διαγραφή δεν αναιρείται. Αν μια ανακοίνωση απλώς έχει παλιώσει, μπορείτε να την αφήσετε: οι νεότερες φαίνονται πάντα πρώτες.</p>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+<section class="page "><p class="label">Χρήσιμα</p><h2>Τα αγγλικά του Studio</h2>
+<p>Μερικά κουμπιά του Studio είναι στα αγγλικά. Τι σημαίνουν:</p>
+<table>
+<tr><td>Publish</td><td>Δημοσίευση στο site.</td></tr>
+<tr><td>Draft</td><td>Πρόχειρο. Αποθηκεύεται, αλλά δεν φαίνεται στο site.</td></tr>
+<tr><td>Published</td><td>Δημοσιευμένο. Φαίνεται στο site.</td></tr>
+<tr><td>Saving… / Saved</td><td>Αποθηκεύεται / Αποθηκεύτηκε (μόνο του).</td></tr>
+<tr><td>Discard changes</td><td>Ακύρωση των αλλαγών που δεν δημοσιεύτηκαν.</td></tr>
+<tr><td>Delete</td><td>Διαγραφή.</td></tr>
+<tr><td>Upload</td><td>Ανέβασμα αρχείου από τον υπολογιστή.</td></tr>
+<tr><td>Drag or paste file here</td><td>Σύρετε το αρχείο εδώ.</td></tr>
+<tr><td>Search list</td><td>Αναζήτηση στη λίστα.</td></tr>
+<tr><td>Empty</td><td>Κενό (δεν έχει γραφτεί τίποτα ακόμα).</td></tr>
+</table>
+<div class="faq">
+<h3>Πάτησα Publish, αλλά δεν τη βλέπω στο site.</h3>
+<p>Περιμένετε 2 λεπτά και πατήστε F5. Αν πάλι δεν φαίνεται, ελέγξτε ότι πάνω αριστερά γράφει πράσινο <span class="ui">Published</span> και ότι στο «ΠΜΣ» είναι επιλεγμένη η Κοσμητολογία.</p>
+<h3>Το Publish είναι γκρίζο και δεν πατιέται.</h3>
+<p>Κάτι λείπει (συνήθως ο τίτλος ή μία από τις ημερομηνίες αιτήσεων). Κοιτάξτε για κόκκινο μήνυμα στη φόρμα.</p>
+<h3>Έγραψα κάτι λάθος και το δημοσίευσα.</h3>
+<p>Διορθώστε το και πατήστε ξανά Publish. Το site ενημερώνεται σε 1–2 λεπτά.</p>
+<h3>Κατά λάθος έγραψα στο κουτί άλλου ΠΜΣ.</h3>
+<p>Στο πεδίο «ΠΜΣ» διαλέξτε Κοσμητολογία και πατήστε Publish.</p>
+</div>
+<footer>Οδηγός ανακοινώσεων · ΠΜΣ Κοσμητολογία</footer></section>
+
+</body></html>
