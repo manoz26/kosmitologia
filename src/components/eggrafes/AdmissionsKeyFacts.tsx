@@ -16,7 +16,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
-import { CalendarPlus, Download, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarPlus, Download, Mail, Phone } from "lucide-react";
 
 import { cycleLabel, latestAdmissions as call, type AdmissionsStatus } from "@/data/announcements";
 import {
@@ -29,6 +29,7 @@ import {
   telHref,
 } from "@/data/program";
 import { useAdmissionsStatus } from "@/lib/use-admissions-status";
+import { onlineApplication } from "@/data/online-application";
 import { buildDeadlineIcs } from "@/lib/ics";
 import { StatusTag, buttonClass } from "@/components/home/lib/primitives";
 
@@ -118,6 +119,19 @@ export function KeyFactsLight({ buildStatus = null }: { buildStatus?: Admissions
 
         {/* The form and the Secretariat */}
         <div className="rule-card flex flex-col gap-5 pt-6">
+          {/* The client's online application (src/data/online-application.ts):
+              off until it opens without a Google sign-in. */}
+          {onlineApplication.ready && status === "open" && (
+            <a
+              href={onlineApplication.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass({ className: "w-full justify-center sm:w-fit" })}
+            >
+              Ηλεκτρονική υποβολή
+              <ArrowUpRight size={18} aria-hidden />
+            </a>
+          )}
           <a
             href={form.href}
             download="aitisi.docx"
@@ -126,6 +140,11 @@ export function KeyFactsLight({ buildStatus = null }: { buildStatus?: Admissions
             <Download size={18} aria-hidden />
             Κατέβασμα αίτησης (DOCX, {form.size})
           </a>
+          {onlineApplication.ready && (
+            <a href={onlineApplication.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} text-small`}>
+              Έλεγχος ή επανυποβολή αίτησης
+            </a>
+          )}
           <ul className="flex flex-col gap-2 text-small text-text-secondary">
             <li className="flex items-center gap-2.5">
               <Phone size={16} aria-hidden className="shrink-0 opacity-70" />

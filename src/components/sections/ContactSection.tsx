@@ -144,7 +144,7 @@ export function ContactSection() {
               sizes="(min-width: 1024px) 62vw, 100vw"
               className="object-cover"
             />
-            <span className="absolute bottom-2 right-2 bg-white/85 px-1.5 py-0.5 text-[11px] text-text-secondary">
+            <span className="absolute bottom-2 right-2 bg-white/85 px-1.5 py-0.5 text-xs text-text-secondary">
               © OpenStreetMap
             </span>
           </div>

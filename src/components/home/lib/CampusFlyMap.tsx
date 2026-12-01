@@ -583,7 +583,7 @@ export default function CampusFlyMap({ className }: { className?: string }) {
         )}
         <span
           aria-hidden
-          className="bg-black/45 px-2.5 py-1.5 text-[11px] font-medium tabular-nums text-white/90 backdrop-blur-md"
+          className="bg-black/45 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white/90 backdrop-blur-md"
         >
           Υψόμετρο <span ref={altitudeRef}>—</span>
         </span>

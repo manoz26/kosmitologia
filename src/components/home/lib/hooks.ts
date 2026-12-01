@@ -9,7 +9,6 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 import {
-  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -22,7 +21,6 @@ import {
   useSpring,
   useReducedMotion,
   type MotionValue,
-  type SpringOptions,
 } from "framer-motion";
 
 /* Layout effect that is safe to import in SSR'd client components. */
@@ -175,108 +173,6 @@ export function useReduced(): boolean {
   const reduced = useReducedMotion();
   const mounted = useMounted();
   return mounted && !!reduced;
-}
-
-/* ────────────────────────────────────────────
-   Pointer-driven 3D tilt
-   ──────────────────────────────────────────────
-   Returns spring-smoothed rotateX / rotateY / glare position values plus
-   handlers to spread on the target element. The card rotates toward the
-   pointer; leaving resets it to rest.
-   ──────────────────────────────────────────── */
-
-export interface TiltOptions {
-  /** Maximum rotation in degrees on each axis. */
-  max?: number;
-  /** Spring config for the smoothing. */
-  spring?: SpringOptions;
-  /** Disable entirely (reduced motion / touch). */
-  disabled?: boolean;
-  /** Scale applied while hovering. */
-  hoverScale?: number;
-}
-
-export interface TiltState {
-  rotateX: MotionValue<number>;
-  rotateY: MotionValue<number>;
-  scale: MotionValue<number>;
-  glareX: MotionValue<number>;
-  glareY: MotionValue<number>;
-  glareOpacity: MotionValue<number>;
-  onPointerMove: (e: React.PointerEvent<HTMLElement>) => void;
-  onPointerEnter: () => void;
-  onPointerLeave: () => void;
-}
-
-const DEFAULT_TILT_SPRING: SpringOptions = {
-  stiffness: 150,
-  damping: 18,
-  mass: 0.4,
-};
-
-export function useTilt(options: TiltOptions = {}): TiltState {
-  const {
-    max = 12,
-    spring = DEFAULT_TILT_SPRING,
-    disabled = false,
-    hoverScale = 1.03,
-  } = options;
-
-  const rotateXRaw = useMotionValue(0);
-  const rotateYRaw = useMotionValue(0);
-  const scaleRaw = useMotionValue(1);
-  const glareXRaw = useMotionValue(50);
-  const glareYRaw = useMotionValue(50);
-  const glareORaw = useMotionValue(0);
-
-  const rotateX = useSpring(rotateXRaw, spring);
-  const rotateY = useSpring(rotateYRaw, spring);
-  const scale = useSpring(scaleRaw, { stiffness: 200, damping: 20 });
-  const glareX = useSpring(glareXRaw, spring);
-  const glareY = useSpring(glareYRaw, spring);
-  const glareOpacity = useSpring(glareORaw, { stiffness: 120, damping: 20 });
-
-  const onPointerMove = useCallback(
-    (e: React.PointerEvent<HTMLElement>) => {
-      if (disabled) return;
-      const el = e.currentTarget;
-      const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width; // 0..1
-      const py = (e.clientY - rect.top) / rect.height; // 0..1
-      rotateYRaw.set((px - 0.5) * 2 * max);
-      rotateXRaw.set(-(py - 0.5) * 2 * max);
-      glareXRaw.set(px * 100);
-      glareYRaw.set(py * 100);
-    },
-    [disabled, max, rotateXRaw, rotateYRaw, glareXRaw, glareYRaw],
-  );
-
-  const onPointerEnter = useCallback(() => {
-    if (disabled) return;
-    scaleRaw.set(hoverScale);
-    glareORaw.set(0.35);
-  }, [disabled, hoverScale, scaleRaw, glareORaw]);
-
-  const onPointerLeave = useCallback(() => {
-    rotateXRaw.set(0);
-    rotateYRaw.set(0);
-    scaleRaw.set(1);
-    glareORaw.set(0);
-    glareXRaw.set(50);
-    glareYRaw.set(50);
-  }, [rotateXRaw, rotateYRaw, scaleRaw, glareORaw, glareXRaw, glareYRaw]);
-
-  return {
-    rotateX,
-    rotateY,
-    scale,
-    glareX,
-    glareY,
-    glareOpacity,
-    onPointerMove,
-    onPointerEnter,
-    onPointerLeave,
-  };
 }
 
 /* ────────────────────────────────────────────

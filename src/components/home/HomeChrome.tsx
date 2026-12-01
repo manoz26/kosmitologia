@@ -85,12 +85,13 @@ export function HomeChrome() {
       {/* (The desktop scroll-spy dock on the right was removed in Βήμα 3,
           27/11/2026: «Φεύγει». The mobile bottom dock stays.) */}
 
-      {/* mobile bottom dock */}
+      {/* mobile bottom dock: a flat night bar on the bottom edge (Βήμα 10
+          cleanup, DESIGN.md: no glass, no pills, no gradients, no 9px text) */}
       <nav
         aria-label="Γρήγορη πλοήγηση"
-        className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 xl:hidden"
+        className="night fixed inset-x-0 bottom-0 z-40 bg-night pb-[env(safe-area-inset-bottom)] text-night-ink xl:hidden"
       >
-        <ul className="mx-auto flex max-w-md items-center justify-between rounded-2xl border border-white/50 bg-white/65 p-1.5 shadow-xl backdrop-blur-md">
+        <ul className="mx-auto flex max-w-md items-center justify-between px-2">
           {MOBILE_TARGETS.map((id) => {
             const target = navTargets.find((t) => t.id === id);
             if (!target) return null;
@@ -102,12 +103,12 @@ export function HomeChrome() {
                   aria-label={target.label}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "flex w-full flex-col items-center gap-0.5 rounded-xl px-1 py-2 transition-all duration-300",
-                    isActive ? "bg-gradient-to-br from-ihu-green to-ihu-green-dark text-white shadow" : "text-ihu-green-dark/70",
+                    "flex w-full flex-col items-center gap-1 px-1 pb-2 pt-2.5 transition-colors duration-300",
+                    isActive ? "text-hero-lime" : "text-night-ink/75",
                   )}
                 >
                   <Icon name={target.icon} size={18} />
-                  <span className="text-[9px] font-bold leading-none">{target.label}</span>
+                  <span className="text-xs font-semibold leading-none">{target.label}</span>
                 </button>
               </li>
             );
@@ -124,7 +125,7 @@ export function HomeChrome() {
             exit={{ opacity: 0, scale: 0.6, y: 12 }}
             onClick={() => scrollToId("top")}
             aria-label="Επιστροφή στην κορυφή"
-            className="fixed bottom-6 right-6 z-40 hidden h-12 w-12 items-center justify-center rounded-full bg-ihu-green-dark text-white shadow-xl transition-transform hover:-translate-y-0.5 xl:flex"
+            className="fixed bottom-6 right-6 z-40 hidden h-12 w-12 items-center justify-center rounded-md bg-night text-night-ink transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ihu-green-dark xl:flex"
           >
             <ArrowUp size={20} />
           </motion.button>

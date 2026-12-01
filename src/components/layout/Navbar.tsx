@@ -10,12 +10,21 @@ import Image from "next/image";
 import { contact, telHref } from "@/data/program";
 import { mainNavItems as navLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import { onlineApplication } from "@/data/online-application";
+import { useAdmissionsStatus } from "@/lib/use-admissions-status";
 import { SiteSearch } from "./SiteSearch";
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  /* «Υποβολή αίτησης»: the Admissions page, or the client's online
+     application while applications are open (src/data/online-application.ts). */
+  const admissions = useAdmissionsStatus();
+  const applyLink =
+    onlineApplication.ready && admissions === "open"
+      ? { href: onlineApplication.url, target: "_blank", rel: "noopener noreferrer" }
+      : { href: "/eggrafes" };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -112,7 +121,7 @@ export function Navbar() {
           {/* The way in (Βήμα 3: the home hero lost its buttons, so it lives
               here, on every page). White over the photo, deep green after. */}
           <Link
-            href="/eggrafes"
+            {...applyLink}
             className={cn(
               "hidden rounded-md px-4 py-2 text-small font-semibold transition-colors xl:inline-flex",
               overDark ? "bg-white text-night hover:bg-hero-lime" : "bg-ihu-green-dark text-white hover:bg-text-primary",
@@ -174,7 +183,7 @@ export function Navbar() {
                 })}
               </ul>
               <Link
-                href="/eggrafes"
+                {...applyLink}
                 onClick={() => setOpen(false)}
                 className="mt-6 rounded-md bg-hero-lime p-3 text-center text-sm font-semibold text-night"
               >

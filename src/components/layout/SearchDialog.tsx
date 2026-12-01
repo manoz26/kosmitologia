@@ -79,7 +79,7 @@ function Highlight({ text, ranges }: { text: string; ranges: [number, number][] 
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-ihu-green-dark/15 bg-white px-1 font-sans text-[10px] font-semibold text-ihu-green-dark/80">
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-ihu-green-dark/15 bg-white px-1 font-sans text-xs font-semibold text-ihu-green-dark/80">
       {children}
     </kbd>
   );
@@ -395,7 +395,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
             </div>
 
             {/* key hints */}
-            <div className="hidden shrink-0 items-center justify-between gap-4 border-t border-ihu-green-dark/10 bg-lachani-mist/60 px-5 py-2.5 text-[11px] text-text-secondary sm:flex">
+            <div className="hidden shrink-0 items-center justify-between gap-4 border-t border-ihu-green-dark/10 bg-lachani-mist/60 px-5 py-2.5 text-xs text-text-secondary sm:flex">
               <span className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
                   <Kbd>↑</Kbd>

@@ -96,7 +96,7 @@ function Signature() {
       ) : (
         <span
           aria-hidden
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-ihu-green to-ihu-green-dark font-heading text-lg font-bold text-white shadow-md"
+          className="flex h-14 w-14 shrink-0 items-center justify-center bg-night font-heading text-lg font-bold text-night-ink"
         >
           {initialsOf(name)}
         </span>

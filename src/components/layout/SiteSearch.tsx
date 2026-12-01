@@ -93,7 +93,7 @@ export function SiteSearch({ onDark = false }: { onDark?: boolean }) {
           Αναζήτηση…
         </span>
         <kbd
-          className={`hidden h-6 items-center rounded-md border px-1.5 font-sans text-[11px] font-semibold lg:inline-flex ${
+          className={`hidden h-6 items-center rounded-md border px-1.5 font-sans text-xs font-semibold lg:inline-flex ${
             onDark
               ? "border-white/30 bg-white/15 text-white"
               : "border-ihu-green-dark/15 bg-lachani-mist text-ihu-green-dark/80"

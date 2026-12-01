@@ -9,12 +9,7 @@
 
 import React, { createElement } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useMotionTemplate,
-  type MotionValue,
-  type Variants,
-} from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   Sprout,
@@ -73,7 +68,6 @@ import {
 
 import { cn } from "@/lib/utils";
 import type { IconKey } from "./data";
-import { useTilt } from "./hooks";
 
 /* ────────────────────────────────────────────
    Icon resolver
@@ -217,22 +211,6 @@ export function Reveal({
     </MotionTag>
   );
 }
-
-/* ────────────────────────────────────────────
-   Stagger container helper
-   ──────────────────────────────────────────── */
-
-export const staggerParent: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.09, delayChildren: 0.05 },
-  },
-};
-
-export const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
-};
 
 /* ────────────────────────────────────────────
    Section label (kicker chip)
@@ -482,228 +460,6 @@ export function SectionHeading({
           <ArrowLink href={action.href} onNight={onNight}>{action.label}</ArrowLink>
         </Reveal>
       )}
-    </div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Glass panel
-   ──────────────────────────────────────────── */
-
-export function GlassPanel({
-  children,
-  className,
-  deep = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  deep?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        deep ? "glass-lachani-deep" : "glass-lachani",
-        "rounded-3xl",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Chip
-   ──────────────────────────────────────────── */
-
-/* Since Βήμα 3 (δ3) a "chip" is plain text: no pill, no ring. Only state
-   gets a tag — see StatusTag. */
-export function Chip({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  accent?: string;
-}) {
-  return <span className={cn("text-small text-text-secondary", className)}>{children}</span>;
-}
-
-/* ────────────────────────────────────────────
-   TiltCard — pointer-reactive 3D card with glare
-   ──────────────────────────────────────────── */
-
-export function TiltCard({
-  children,
-  className,
-  innerClassName,
-  max = 10,
-  glare = true,
-  disabled = false,
-  style,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  innerClassName?: string;
-  max?: number;
-  glare?: boolean;
-  disabled?: boolean;
-  style?: React.CSSProperties;
-}) {
-  const tilt = useTilt({ max, disabled });
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,0.9), rgba(255,255,255,0) 55%)`;
-
-  return (
-    <motion.div
-      onPointerMove={tilt.onPointerMove}
-      onPointerEnter={tilt.onPointerEnter}
-      onPointerLeave={tilt.onPointerLeave}
-      style={{
-        rotateX: tilt.rotateX,
-        rotateY: tilt.rotateY,
-        scale: tilt.scale,
-        transformStyle: "preserve-3d",
-        transformPerspective: 1100,
-        ...style,
-      }}
-      className={cn("relative [transform-style:preserve-3d]", className)}
-    >
-      <div
-        className={cn("relative h-full w-full overflow-hidden", innerClassName)}
-        style={{ transform: "translateZ(0px)" }}
-      >
-        {children}
-        {glare && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 mix-blend-soft-light"
-            style={{
-              opacity: tilt.glareOpacity,
-              background: glareBackground,
-            }}
-          />
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Soft floating layer (parallax helper)
-   ──────────────────────────────────────────── */
-
-export function ParallaxLayer({
-  children,
-  y,
-  x,
-  className,
-  style,
-}: {
-  children?: React.ReactNode;
-  y?: MotionValue<number>;
-  x?: MotionValue<number>;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <motion.div style={{ x, y, ...style }} className={className} aria-hidden>
-      {children}
-    </motion.div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   IconBadge — since Βήμα 3 no gradient square: just the line icon in the
-   deep green, for the few callers left (live sections drop it entirely).
-   ──────────────────────────────────────────── */
-
-export function IconBadge({
-  icon,
-  size = "md",
-  className,
-  style,
-}: {
-  icon: IconKey;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-  from?: string;
-  to?: string;
-  style?: React.CSSProperties;
-}) {
-  const iconSize = size === "sm" ? 18 : size === "lg" ? 26 : 22;
-  return (
-    <span className={cn("inline-flex shrink-0 text-ihu-green-dark", className)} style={style}>
-      <Icon name={icon} size={iconSize} />
-    </span>
-  );
-}
-
-/* ────────────────────────────────────────────
-   MiniStat — compact label/value pill
-   ──────────────────────────────────────────── */
-
-export function MiniStat({
-  value,
-  label,
-  className,
-}: {
-  value: React.ReactNode;
-  label: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("text-center", className)}>
-      <p className="font-heading text-3xl font-extrabold text-ihu-green-dark md:text-4xl">{value}</p>
-      <p className="mt-1 text-xs font-medium text-text-secondary">{label}</p>
-    </div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Divider — dotted / gradient separators
-   ──────────────────────────────────────────── */
-
-export function Divider({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex items-center justify-center gap-2", className)} aria-hidden>
-      <span className="h-px w-12 bg-gradient-to-r from-transparent to-ihu-green-dark/30" />
-      <span className="h-1.5 w-1.5 rotate-45 bg-ihu-green" />
-      <span className="h-2 w-2 rotate-45 bg-ihu-green-dark" />
-      <span className="h-1.5 w-1.5 rotate-45 bg-ihu-green" />
-      <span className="h-px w-12 bg-gradient-to-l from-transparent to-ihu-green-dark/30" />
-    </div>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Decorative divider wave
-   ──────────────────────────────────────────── */
-
-export function WaveDivider({
-  className,
-  flip = false,
-  color = "rgba(255,255,255,0.5)",
-}: {
-  className?: string;
-  flip?: boolean;
-  color?: string;
-}) {
-  return (
-    <div
-      aria-hidden
-      className={cn("pointer-events-none w-full overflow-hidden leading-[0]", className)}
-      style={{ transform: flip ? "rotate(180deg)" : undefined }}
-    >
-      <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="h-[60px] w-full md:h-[100px]"
-      >
-        <path
-          fill={color}
-          d="M0,64 C240,120 480,8 720,40 C960,72 1200,120 1440,64 L1440,120 L0,120 Z"
-        />
-      </svg>
     </div>
   );
 }
