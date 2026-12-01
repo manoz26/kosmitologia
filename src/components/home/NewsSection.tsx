@@ -28,6 +28,7 @@ import {
 } from "@/data/announcements";
 import { formatDate, formatDateLong, formatDateShort } from "@/data/program";
 import { useAdmissionsStatus } from "@/lib/use-admissions-status";
+import { AnnouncementBody } from "@/components/ui/AnnouncementBody";
 import { Reveal, StatusTag, buttonClass } from "./lib/primitives";
 import { ZigZag } from "./lib/ZigZag";
 
@@ -56,7 +57,7 @@ function Row({ item, i }: { item: Announcement; i: number }) {
               {formatDate(item.admissions.closes)}
             </p>
           )}
-          <p className="mt-3 max-w-[64ch] text-body text-text-secondary">{item.text}</p>
+          <AnnouncementBody item={item} className="mt-3 max-w-[64ch] text-body text-text-secondary" />
         </div>
       </article>
     </Reveal>
@@ -71,8 +72,8 @@ function Featured({ item }: { item: AdmissionsAnnouncement }) {
     status === "closed"
       ? "Οι αιτήσεις έκλεισαν. Τις ημερομηνίες του επόμενου κύκλου θα τις ανακοινώσει η Γραμματεία."
       : status === "open"
-        ? `Ανοιχτές έως ${formatDateLong(w.closes)}. ${item.text}`
-        : item.text;
+        ? `Ανοιχτές έως ${formatDateLong(w.closes)}.`
+        : null;
   const sameYear = w.opens.slice(0, 4) === w.closes.slice(0, 4);
 
   return (
@@ -94,7 +95,10 @@ function Featured({ item }: { item: AdmissionsAnnouncement }) {
         </time>{" "}
         – <time dateTime={w.closes}>{formatDateShort(w.closes)}</time> {w.closes.slice(0, 4)}
       </p>
-      <p className="mt-5 max-w-xl text-small text-night-ink/75">{note}</p>
+      {note && <p className="mt-5 max-w-xl text-small font-semibold text-night-ink">{note}</p>}
+      {status !== "closed" && (
+        <AnnouncementBody item={item} onNight className="mt-4 max-w-xl text-small text-night-ink/75" />
+      )}
       <Link href="/eggrafes" className={buttonClass({ onNight: true, className: "mt-8" })}>
         Δικαιολογητικά και αίτηση
         <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

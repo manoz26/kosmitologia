@@ -24,6 +24,7 @@ import {
   cycleLabel,
   formatPublished,
   latestAdmissions as call,
+  summary,
   type AdmissionsStatus,
 } from "@/data/announcements";
 import { formatDateLong, formatDateShort } from "@/data/program";
@@ -69,8 +70,8 @@ function AdmissionsCard() {
     status === "closed"
       ? `Οι αιτήσεις έκλεισαν. ${NEXT_CYCLE_NOTE}`
       : status === "open"
-        ? `Ανοιχτές έως ${formatDateLong(w.closes)}. ${call.text}`
-        : call.text;
+        ? `Ανοιχτές έως ${formatDateLong(w.closes)}. ${summary(call.text)}`
+        : summary(call.text);
 
   return (
     <article className="night flex h-full flex-col bg-night p-7 text-night-ink md:p-10">
@@ -82,11 +83,16 @@ function AdmissionsCard() {
       </div>
 
       {/* The window, big and on one line (Βήμα 4: «μεγάλη ημερομηνία») */}
-      <h3 className="mt-7 font-display text-[clamp(1.85rem,2.7vw,2.9rem)] font-light leading-none tabular-nums sm:whitespace-nowrap">
+      <h3 className="mt-7 font-display text-[clamp(1.85rem,2.7vw,2.9rem)] font-light leading-[1.1] tabular-nums">
         <span className="sr-only">Αιτήσεις: </span>
-        <time dateTime={w.opens}>{formatDateShort(w.opens)}
-          {w.opens.slice(0, 4) !== w.closes.slice(0, 4) && ` ${w.opens.slice(0, 4)}`}</time> –{" "}
-        <time dateTime={w.closes}>{formatDateShort(w.closes)}</time> {w.closes.slice(0, 4)}
+        {/* Each date stays whole; a window across two years wraps after the dash. */}
+        <span className="whitespace-nowrap">
+          <time dateTime={w.opens}>{formatDateShort(w.opens)}
+            {w.opens.slice(0, 4) !== w.closes.slice(0, 4) && ` ${w.opens.slice(0, 4)}`}</time> –
+        </span>{" "}
+        <span className="whitespace-nowrap">
+          <time dateTime={w.closes}>{formatDateShort(w.closes)}</time> {w.closes.slice(0, 4)}
+        </span>
       </h3>
 
       <p className="mt-5 max-w-md text-small text-night-ink/75">{note}</p>

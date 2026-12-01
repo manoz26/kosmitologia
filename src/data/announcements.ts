@@ -1,21 +1,20 @@
 /* ══════════════════════════════════════════════════════════════════════════
    announcements.ts — οι ανακοινώσεις του ΠΜΣ
    ──────────────────────────────────────────────────────────────────────────
+   Πηγή (Βήμα 10, 01/12/2026): το κοινό Sanity της Γραμματείας για τα τρία
+   ΠΜΣ (Studio https://grammateia-pms.sanity.studio, programme "msc-cos").
+   Ο Διευθυντής γράφει εκεί· το scripts/sanity-snapshot.mjs τις φέρνει πριν
+   από κάθε build στο announcements.sanity.json και το site μένει στατικό.
+   Αν το Sanity δεν απαντά, μένει το τελευταίο αντίγραφο του git.
+
    Οι ημερομηνίες αιτήσεων ΔΕΝ γράφονται πουθενά στο site με το χέρι. Τις
-   φέρνει μια ανακοίνωση της Γραμματείας με πεδίο `admissions`, και η αρχική,
-   το /eggrafes και το /nea διαβάζουν την πιο πρόσφατη τέτοια ανακοίνωση.
+   φέρνει μια ανακοίνωση με συμπληρωμένες «Ημερομηνίες αιτήσεων», και η
+   αρχική, το /eggrafes και το /nea διαβάζουν την πιο πρόσφατη τέτοια.
    Χωρίς ανακοίνωση, το site γράφει μόνο ότι τις ημερομηνίες τις ανακοινώνει
    η Γραμματεία.
-
-   Νέος κύκλος = νέα ανακοίνωση στην αρχή της λίστας. Τίποτε άλλο δεν αλλάζει.
-
-   Προσωρινή πηγή: αυτό το αρχείο. Εκκρεμεί η απόφαση για το πώς θα γράφουν
-   η Γραμματεία και ο Διευθυντής τις ανακοινώσεις (email 06/10/2026). Όταν
-   αποφασιστεί, η λίστα θα έρχεται από εκεί με το ίδιο σχήμα.
    ══════════════════════════════════════════════════════════════════════════ */
 
-const OLD_SITE_REGISTER = "cosm.ihu.gr/register/ (ενημέρωση 21/08/2026)";
-const KEPT_PLACEHOLDER = "Placeholder — διατηρήθηκε με απόφαση 01/10/2026";
+import fromSanity from "./announcements.sanity.json";
 
 export interface AdmissionsWindow {
   /** π.χ. "2026–2027" */
@@ -27,6 +26,14 @@ export interface AdmissionsWindow {
   closes: string;
 }
 
+/** Κείμενο Sanity: παράγραφοι και λίστες, με έντονα, πλάγια και συνδέσμους. */
+export interface TextBlock {
+  _key: string;
+  listItem?: "bullet" | "number";
+  children: { _key: string; text: string; marks: string[] }[];
+  markDefs: { _key: string; href: string }[];
+}
+
 export interface Announcement {
   /** Μοναδικό, με λατινικούς χαρακτήρες: γίνεται anchor στο /nea#id. */
   id: string;
@@ -34,57 +41,43 @@ export interface Announcement {
   published: string;
   tag: string;
   title: string;
-  /** Το κείμενο. Οι ημερομηνίες αιτήσεων μπαίνουν στο `admissions`, όχι εδώ. */
+  /** Όλο το κείμενο σε μία γραμμή (περιλήψεις, αναζήτηση). */
   text: string;
+  /** Το κείμενο όπως γράφτηκε στο Studio (παράγραφοι, λίστες, σύνδεσμοι). */
+  body?: TextBlock[];
   /** Μόνο στις προσκλήσεις: το διάστημα υποβολής αιτήσεων. */
   admissions?: AdmissionsWindow;
+  /** Συνημμένο PDF, πάντα από το cdn.sanity.io. */
+  attachment?: { url: string; size: number; name: string };
+  /** «Να μένει πρώτη» στο Studio. */
+  pinned?: boolean;
   source: string;
 }
 
-const list: Announcement[] = [
-  {
-    id: "aitiseis-2026-27-b",
-    published: "2026-08",
-    tag: "Αιτήσεις",
-    title: "Αιτήσεις για το 2026–2027 (β΄ κύκλος)",
-    text: "Ο φάκελος με τα δικαιολογητικά κατατίθεται στη Γραμματεία του ΠΜΣ ή αποστέλλεται με email.",
-    admissions: { cycle: "2026–2027", round: "β΄ κύκλος", opens: "2026-08-20", closes: "2026-09-15" },
-    source: OLD_SITE_REGISTER,
-  },
-  {
-    id: "prosklisi-2025-26",
-    published: "2025-09",
-    tag: "Ανακοίνωση",
-    title: "Πρόσκληση Εκδήλωσης Ενδιαφέροντος Ακαδ. Έτους 2025-2026",
-    text: "Το Τμήμα Επιστημών Διατροφής και Διαιτολογίας ανακοινώνει την έναρξη του νέου κύκλου σπουδών του ΠΜΣ «Κοσμητολογία».",
-    source: KEPT_PLACEHOLDER,
-  },
-  {
-    id: "imerida-fysika-kallyntika",
-    published: "2025-10",
-    tag: "Εκδήλωση",
-    title: "Ημερίδα: Καινοτομία στα Φυσικά Καλλυντικά",
-    text: "Ανοιχτή ημερίδα με ομιλητές από τον ακαδημαϊκό χώρο και τη βιομηχανία για τις νέες τάσεις στα προϊόντα φυσικής προέλευσης.",
-    source: KEPT_PLACEHOLDER,
-  },
-  {
-    id: "synergasia-diplomatikes",
-    published: "2025-11",
-    tag: "Έρευνα",
-    title: "Νέα συνεργασία για διπλωματικές εργασίες",
-    text: "Διεύρυνση του δικτύου συνεργαζόμενων εταιρειών για εκπόνηση διπλωματικών και πρακτική άσκηση φοιτητών.",
-    source: KEPT_PLACEHOLDER,
-  },
-];
-
-/** Νεότερη πρώτη. */
-export const announcements = [...list].sort((a, b) => b.published.localeCompare(a.published));
+/** Καρφιτσωμένες πρώτα, μετά οι νεότερες (η σειρά έρχεται έτοιμη από το Sanity). */
+export const announcements: Announcement[] = fromSanity as Announcement[];
 
 export type AdmissionsAnnouncement = Announcement & { admissions: AdmissionsWindow };
 
-/** Η πιο πρόσφατη πρόσκληση, ή null αν η Γραμματεία δεν έχει βγάλει καμία. */
-export const latestAdmissions =
-  (announcements.find((a) => a.admissions) as AdmissionsAnnouncement | undefined) ?? null;
+/** Η πιο πρόσφατη πρόσκληση (αυτή που ανοίγει τελευταία), ή null αν η Γραμματεία δεν έχει βγάλει καμία. */
+export const latestAdmissions: AdmissionsAnnouncement | null =
+  announcements
+    .filter((a): a is AdmissionsAnnouncement => !!a.admissions)
+    .sort((a, b) => b.admissions.opens.localeCompare(a.admissions.opens))[0] ?? null;
+
+/** Για την κάρτα της αρχικής: ως ~170 χαρακτήρες, κομμένο σε ολόκληρη λέξη. */
+export function summary(text: string, max = 170) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:·.s]+$/, "")}…`;
+}
+
+/** "PDF, 240 KB" */
+export function formatFileSize(bytes: number) {
+  return bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toLocaleString("el-GR", { maximumFractionDigits: 1 })} MB`
+    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
 
 export type AdmissionsStatus = "upcoming" | "open" | "closed";
 
