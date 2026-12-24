@@ -17,7 +17,7 @@
      • LatestAnnouncements . «Ανακοινώσεις»: admissions call + latest news (→ /nea)
      • StudyAtAGlance ...... «Πρόγραμμα σπουδών»: 2 specialisations & key numbers (→ /programma)
      • CareerIndex ......... «Επαγγελματική αποκατάσταση»: five directions + a photo (→ /programma#karieres)
-     • DirectorMessage ..... a short letter from the director (draft, program.ts)
+     • DirectorMessage ..... the director's own letter (program.ts)
      • FacultyStrip ........ «Διδάσκοντες», a compact centred block (→ /sxetika#didaskontes)
      • ApplySteps .......... how to apply in 3 steps (→ /eggrafes)
    Between the announcements and the programme: a full-width lab photo.

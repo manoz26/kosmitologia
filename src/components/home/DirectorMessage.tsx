@@ -3,27 +3,25 @@
 /* ══════════════════════════════════════════════════════════════════════════
    DirectorMessage — «Μήνυμα του Διευθυντή»
    ──────────────────────────────────────────────────────────────────────────
-   A short letter between "where graduates work" and "who teaches": the one
-   place on the home page where the programme speaks in a person's voice.
-   Laid out like a letter rather than another info block — the heading and,
-   under it, a large portrait with the signature hold the left column (sticky
-   beside the letter), the quote and two short paragraphs the right; on
-   phones it reads top to bottom, signature last.
+   The director's own letter, between "where graduates work" and "who
+   teaches": the one place on the home page where the programme speaks in a
+   person's voice. Heading and portrait hold the left column (sticky beside
+   the letter); the letter runs down the right, its first sentence large, and
+   ends with his signature (Μάνος, 24/12/2026: «1, η αρχή με μεγάλα»).
 
-   The single motion moment: the quote inks in word by word as it scrolls
+   The single motion moment: the opening inks in word by word as it scrolls
    through the viewport (function-based transforms, see the WAAPI note in
-   memory); with reduced motion it is simply printed. Greek guillemets («)
-   are the mark, not an English “.
+   memory); with reduced motion it is simply printed.
 
-   Data: directorMessage in src/data/program.ts — a DRAFT pending the
-   director's approval. The portrait is src/data/photos.ts → director;
-   without one, initials stand in (same convention as FacultyStrip).
+   Data: directorMessage in src/data/program.ts, verbatim from the client.
+   The portrait is src/data/photos.ts → director; without one, initials stand
+   in (same convention as FacultyStrip).
    ══════════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
-import { directorMessage, program } from "@/data/program";
+import { directorMessage } from "@/data/program";
 import { initialsOf } from "@/data/faculty";
 import { photoOf } from "@/data/photos";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
@@ -79,42 +77,35 @@ function InkQuote({ text }: { text: string }) {
   );
 }
 
+function Portrait() {
+  /* The only portrait we have is 212 px wide, so the frame stays at half
+     that: sharp on a 2x screen. Initials if it is ever missing. */
+  return photoOf("director") ? (
+    <PhotoSlot photo="director" drift={false} sizes="106px" className="aspect-[212/232] w-[106px] shrink-0" />
+  ) : (
+    <span
+      aria-hidden
+      className="flex h-14 w-14 shrink-0 items-center justify-center bg-night font-heading text-lg font-bold text-night-ink"
+    >
+      {initialsOf(directorMessage.signature.name)}
+    </span>
+  );
+}
+
 function Signature() {
-  const { name } = directorMessage.signedBy;
+  const { name, rank, role } = directorMessage.signature;
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-end lg:flex-col lg:items-stretch">
-      {/* The portrait (src/data/photos.ts → director); initials until there is
-          one. The only portrait we have is 212 px wide, so the frame stays at
-          half that: sharp on a 2x screen. A larger one is asked of the client. */}
-      {photoOf("director") ? (
-        <PhotoSlot
-          photo="director"
-          drift={false}
-          sizes="106px"
-          className="aspect-[212/232] w-[106px] shrink-0"
-        />
-      ) : (
-        <span
-          aria-hidden
-          className="flex h-14 w-14 shrink-0 items-center justify-center bg-night font-heading text-lg font-bold text-night-ink"
-        >
-          {initialsOf(name)}
-        </span>
-      )}
-      <div className="min-w-0">
-        <p className="font-heading text-base font-bold leading-snug text-text-primary">{name}</p>
-        <p className="mt-0.5 text-sm font-semibold text-ihu-green-dark">
-          Διευθυντής του ΠΜΣ «Κοσμητολογία»
-        </p>
-        <p className="mt-0.5 text-sm leading-snug text-text-secondary">
-          {program.department.value}, ΔΙΠΑΕ
-        </p>
-      </div>
+    <div className="mt-8 text-text-secondary">
+      <p>{directorMessage.closing}</p>
+      <p className="mt-3 font-heading text-lg font-bold leading-snug text-text-primary">{name}</p>
+      <p className="mt-0.5 text-sm leading-snug">{rank}</p>
+      <p className="mt-0.5 text-sm font-semibold leading-snug text-ihu-green-dark">{role}</p>
     </div>
   );
 }
 
 export function DirectorMessage() {
+  const m = directorMessage;
   return (
     <section
       id="minima"
@@ -123,43 +114,37 @@ export function DirectorMessage() {
     >
       {/* Two thirds on the left, white space on the right — a letter on a page */}
       <ZigZag side="left" className="relative z-10">
-        <article className="glass-lachani grid grid-cols-1 gap-y-10 edge-top px-6 py-10 sm:px-10 md:px-14 md:py-16 lg:grid-cols-12 lg:gap-x-10">
-          {/* Left column: the heading with the portrait and signature right
-              under it, sticky so they stay beside the letter while it scrolls
-              (overflow-clip on the section, not -hidden, keeps sticky working).
-              On phones both wrappers dissolve (display: contents) and the
-              signature moves after the letter. */}
-          <div className="contents lg:col-span-4 lg:block">
-            <div className="contents lg:sticky lg:top-28 lg:block">
+        <article className="glass-lachani grid grid-cols-1 gap-y-8 edge-top px-6 py-10 sm:px-10 md:px-14 md:py-16 lg:grid-cols-12 lg:gap-x-10">
+          {/* Sticky needs overflow-clip on the section, not -hidden */}
+          <div className="lg:col-span-4">
+            <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:gap-8">
               <h2
                 id="minima-title"
                 className="font-heading text-2xl font-extrabold leading-tight tracking-tight text-text-primary md:text-3xl"
               >
                 Μήνυμα του Διευθυντή
               </h2>
-              <div className="order-last border-t border-ihu-green-dark/15 pt-8 lg:mt-8 lg:border-t-0 lg:pt-0">
-                <Signature />
-              </div>
+              <Portrait />
             </div>
           </div>
 
-          {/* right column: the letter */}
           <div className="lg:col-span-8">
-            <span
-              aria-hidden
-              className="-ml-1 block select-none font-heading text-[4.5rem] font-extrabold leading-[0.7] text-ihu-green md:text-[6rem]"
-            >
-              «
-            </span>
-            <blockquote className="mt-4 md:mt-6">
-              <InkQuote text={directorMessage.quote} />
-            </blockquote>
-
-            <div className="mt-10 max-w-[62ch] space-y-4 border-t border-ihu-green-dark/15 pt-8 text-base leading-relaxed text-text-secondary md:text-[1.0625rem]">
-              {directorMessage.paragraphs.map((p) => (
+            <InkQuote text={m.opening} />
+            <div className="mt-8 max-w-[62ch] space-y-4 text-base leading-relaxed text-text-secondary md:text-[1.0625rem]">
+              <p>{m.goal}</p>
+              <p>{m.directionsLead}</p>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-ihu-green-dark">
+                {m.directions.map((d) => (
+                  <li key={d} className="font-semibold text-text-primary">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+              {m.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <Signature />
           </div>
         </article>
       </ZigZag>

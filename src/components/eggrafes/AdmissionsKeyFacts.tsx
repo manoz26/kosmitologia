@@ -119,8 +119,7 @@ export function KeyFactsLight({ buildStatus = null }: { buildStatus?: Admissions
 
         {/* The form and the Secretariat */}
         <div className="rule-card flex flex-col gap-5 pt-6">
-          {/* The client's online application (src/data/online-application.ts):
-              off until it opens without a Google sign-in. */}
+          {/* The client's online application (src/data/online-application.ts). */}
           {onlineApplication.ready && status === "open" && (
             <a
               href={onlineApplication.url}

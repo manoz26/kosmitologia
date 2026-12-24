@@ -28,7 +28,7 @@ export const faculty: FacultyMember[] = [
   { name: "Μουρτζίνος Ιωάννης", email: "mourtzinos@agro.auth.gr", role: "Καθηγητής Χημείας Τροφίμων", institution: "ΑΠΘ", initials: "ΜΙ" },
   { name: "Παγκάλος Ιωάννης", email: "ipagkalos@ihu.gr", role: "Επίκουρος Καθηγητής", institution: "ΔιΠΑΕ", initials: "ΠΙ" },
   { name: "Παπαγεωργίου Σπυρίδων", email: "spapage@uniwa.gr", role: "Καθηγητής Κοσμητολογίας", institution: "ΠΑΔΑ", initials: "ΠΣ" },
-  { name: "Παπαδόπουλος Αθανάσιος", email: "papadnas@ihu.gr", role: "Αναπληρωτής Καθηγητής Διατροφής", institution: "ΔιΠΑΕ", initials: "ΠΑ", photo: { src: "/photos/didaskontes/papadopoulos-a.jpg", size: 212 } },
+  { name: "Παπαδόπουλος Αθανάσιος", email: "papadnas@ihu.gr", role: "Καθηγητής Διατροφής", institution: "ΔιΠΑΕ", initials: "ΠΑ", photo: { src: "/photos/didaskontes/papadopoulos-a.jpg", size: 212 } },
   { name: "Παπαδόπουλος Ιορδάνης", email: "driordanis@ihu.gr", role: "Καθηγητής Δερματολογίας", institution: "ΔιΠΑΕ", initials: "ΠΙ" },
   { name: "Ριτζούλης Χρήστος", email: "critzou@ihu.gr", role: "Καθηγητής Φυσικοχημείας", institution: "ΔιΠΑΕ", initials: "ΡΧ" },
   { name: "Σαρηγιάννης Ιωάννης", email: "sarigiannis.i@unic.ac.cy", role: "Καθηγητής Τοξικολογίας", institution: "UNIC", initials: "ΣΙ" },

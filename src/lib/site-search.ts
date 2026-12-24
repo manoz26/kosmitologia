@@ -268,7 +268,7 @@ function buildEntries(): SearchEntry[] {
       href: "/#apofoitoi",
       keywords: "απόφοιτοι εργασία δουλειά καριέρα εργοδότες κλάδοι",
     },
-    { id: "s-minima", kind: "section", title: "Μήνυμα του Διευθυντή", hint: directorMessage.signedBy.name, href: "/#minima", keywords: "διευθυντής" },
+    { id: "s-minima", kind: "section", title: "Μήνυμα του Διευθυντή", hint: directorMessage.signature.name, href: "/#minima", keywords: "διευθυντής" },
     { id: "s-tautotita", kind: "section", title: "Το Τμήμα και το Ίδρυμα", hint: program.department.value, href: "/sxetika#about", keywords: "τμήμα ίδρυμα πανεπιστήμιο ιστορία ορόσημα 1985 2019" },
     { id: "s-journey", kind: "section", title: "Από το συστατικό στο προϊόν", hint: "Το Τμήμα · το ταξίδι ενός καλλυντικού", href: "/sxetika#journey", keywords: "ταξίδι καλλυντικού επιστήμη" },
     { id: "s-ergastiria", kind: "section", title: "Στο εργαστήριο", hint: "Παρασκευή, ενόργανη ανάλυση, αξιολόγηση δέρματος", href: "/sxetika#ergastiria", keywords: "εργαστήριο εργαστήρια υποδομές ζωή κοινότητα" },

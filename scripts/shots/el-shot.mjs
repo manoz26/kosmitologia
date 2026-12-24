@@ -35,7 +35,7 @@ await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-m
 const loaded = new Promise((r) => listeners.push((m) => m.method === "Page.loadEventFired" && r()));
 await send("Page.navigate", { url: BASE + p });
 await loaded; await sleep(2500);
-await evaluate(`document.documentElement.style.scrollBehavior='auto'; document.querySelectorAll('nextjs-portal').forEach(e=>e.remove()); if (!${process.env.KEEP_NAV ? "true" : "false"}) { const st=document.createElement('style'); st.textContent='body > header, header.fixed, nav.fixed{visibility:hidden!important}'; document.head.appendChild(st); }`);
+await evaluate(`document.documentElement.style.scrollBehavior='auto'; document.querySelectorAll('nextjs-portal').forEach(e=>e.remove()); if (!${process.env.KEEP_NAV ? "true" : "false"}) { const st=document.createElement('style'); st.textContent='body > header, header.fixed, nav.fixed{visibility:hidden!important}'; document.head.appendChild(st); document.querySelectorAll('body *').forEach(e=>{ if(getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().height<120) e.style.visibility='hidden'; }); }`);
 const H = await evaluate(`document.documentElement.scrollHeight`);
 for (let y = 0; y < H; y += 400) { await evaluate(`scrollTo(0, ${y})`); await sleep(120); }
 await sleep(1200);
